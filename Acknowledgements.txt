@@ -1,0 +1,35 @@
+# Acknowledgements
+
+This file contains acknowledgements for all third-party libraries, assets, and copyrighted content used in the CampusSpend project. 
+The purpose of this document is to ensure compliance with the respective licenses of these open-source and proprietary materials.
+
+## Front-end Libraries and Frameworks
+This project's front-end uses the following open-source software and libraries:
+- React (MIT License) - https://reactjs.org/
+- Vite (MIT License) - https://vitejs.dev/
+- Tailwind CSS (MIT License) - https://tailwindcss.com/
+- Material UI (MUI) (MIT License) - https://mui.com/
+- Radix UI (MIT License) - https://www.radix-ui.com/
+- Axios (MIT License) - https://axios-http.com/
+- Recharts (MIT License) - https://recharts.org/
+- Framer Motion (MIT License) - https://www.framer.com/motion/
+- Tesseract.js (Apache License 2.0) - https://tesseract.projectnaptha.com/
+- jsPDF (MIT License) - https://parall.ax/products/jspdf
+
+## Back-end Libraries and Frameworks
+This project's back-end uses the following open-source software and libraries:
+- Node.js & Express.js (MIT License) - https://expressjs.com/
+- PostgreSQL (PostgreSQL License) - https://www.postgresql.org/
+- Google Generative AI (Apache License 2.0) - https://ai.google.dev/
+- jsonwebtoken (MIT License) - https://github.com/auth0/node-jsonwebtoken
+- bcryptjs (MIT License) - https://github.com/dcodeIO/bcrypt.js
+- multer (MIT License) - https://github.com/expressjs/multer
+- node-cron (ISC License) - https://github.com/node-cron/node-cron
+
+## Assets, Fonts, and Media
+(Please fill this section if you use any specific images, icons, or fonts that require attribution)
+- Lucide React (Icons) (ISC License) - https://lucide.dev/
+- Material Icons (Apache License 2.0) - https://fonts.google.com/icons
+
+## Disclaimer
+All trademarks, logos, and brand names are the property of their respective owners. All company, product, and service names used in this website are for identification purposes only. Use of these names, trademarks, and brands does not imply endorsement.
