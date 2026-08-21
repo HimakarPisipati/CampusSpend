@@ -145,13 +145,13 @@ export function PrivacyPolicyPage({ onNavigate, userMode = "student", onModeChan
           <span className={`text-xs font-bold uppercase tracking-widest ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'}`}>Your Privacy Matters</span>
         </div>
         <h1 className="text-5xl lg:text-7xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-6">
-          Privacy Policy.<br/>
+          Privacy Policy & Terms.<br/>
           <span className={`bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-500' : 'from-purple-600 to-blue-500'} bg-clip-text text-transparent`}>
             Built on Trust.
           </span>
         </h1>
         <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-          We are committed to protecting your personal information. Here's everything you need to know about how we handle and protect your financial data.
+          We are committed to protecting your personal information and providing a secure platform. Here are our terms of service and details on how we handle your data.
         </p>
         <p className="text-sm text-gray-400 dark:text-gray-500 mt-6 font-medium">
           Last updated: May 8, 2026
@@ -178,13 +178,13 @@ export function PrivacyPolicyPage({ onNavigate, userMode = "student", onModeChan
           >
             <p>
               CampusSpend ("we", "our", or "us") is a personal finance management application 
-              designed for students and working professionals. This Privacy Policy explains how 
-              we collect, use, disclose, and safeguard your information when you use our 
-              web application.
+              designed for students and working professionals. This document contains our Privacy Policy 
+              and Terms of Service, explaining our rules of usage, how we collect, use, disclose, and 
+              safeguard your information when you use our web application.
             </p>
             <p>
-              By using CampusSpend, you agree to the collection and use of information in 
-              accordance with this policy. If you do not agree with our policies, please do 
+              By using CampusSpend, you agree to these Terms of Service and the collection and use of information in 
+              accordance with this policy. If you do not agree with our policies or terms, please do 
               not use the application.
             </p>
           </PolicySection>
@@ -282,7 +282,7 @@ export function PrivacyPolicyPage({ onNavigate, userMode = "student", onModeChan
             <ul className="list-disc list-inside space-y-2 ml-2 mt-2">
               <li>
                 <strong>Receipt Scanning:</strong> When you upload a receipt, the image is processed 
-                to extract text and data. This data is only used to pre-fill your transaction form.
+                using Tesseract.js and Google Gemini AI to extract text and data. This data is only used to pre-fill your transaction form. Please ensure you do not upload receipts containing highly sensitive PII.
               </li>
               <li>
                 <strong>Conversational AI:</strong> Chat queries about your expenses are processed 
@@ -294,9 +294,8 @@ export function PrivacyPolicyPage({ onNavigate, userMode = "student", onModeChan
                 and is never shared with third parties for marketing.
               </li>
               <li className="text-amber-700 dark:text-amber-400 font-medium">
-                <strong>Data Usage Disclosure:</strong> Since we utilize the Gemini API Free tier, 
-                Google may use the data (your receipt text or chat messages) to help train and 
-                improve their AI models.
+                <strong>Data Usage Disclosure:</strong> Since we utilize the Gemini API, 
+                Google may process the data (your receipt text or chat messages) strictly under their API terms of service. You agree not to use the AI features to generate or process illegal content, spam, or misleading information.
               </li>
             </ul>
           </PolicySection>
@@ -312,11 +311,11 @@ export function PrivacyPolicyPage({ onNavigate, userMode = "student", onModeChan
               over your data:
             </p>
             <ul className="list-disc list-inside space-y-2 ml-2 mt-2">
-              <li>You can delete individual transactions, budgets, goals, and reminders at any time</li>
-              <li>You can export your data as PDF reports before deletion</li>
+              <li>You can delete individual transactions, budgets, goals, and reminders at any time.</li>
+              <li>You can export your data as PDF reports before deletion.</li>
               <li>
                 You can permanently delete your account through the Settings page, which will 
-                remove all your data from our servers
+                remove all your data from our servers.
               </li>
             </ul>
             <p className="mt-3 text-sm bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 p-3 rounded-lg">
@@ -325,10 +324,26 @@ export function PrivacyPolicyPage({ onNavigate, userMode = "student", onModeChan
             </p>
           </PolicySection>
 
+          {/* DPDPA Compliance */}
+          <PolicySection
+            icon={<Shield className={`w-5 h-5 ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'}`} />}
+            title="6. India DPDPA (2023) Compliance"
+            isEmp={isEmp}
+          >
+            <p>
+              In accordance with the Digital Personal Data Protection Act (DPDPA), 2023 of India, we affirm the following:
+            </p>
+            <ul className="list-disc list-inside space-y-2 ml-2 mt-2">
+              <li><strong>Notice & Consent:</strong> We only collect data that is strictly necessary for providing the CampusSpend service. By signing up, you provide explicit consent for data collection as outlined in this policy.</li>
+              <li><strong>Right to Access & Correction:</strong> You have the right to access and update your personal data at any time via your account settings.</li>
+              <li><strong>Right to Erasure:</strong> You can completely erase your data by deleting your account.</li>
+              <li><strong>Data Fiduciary:</strong> CampusSpend acts as the Data Fiduciary. We do not sell your personal data to any third party.</li>
+            </ul>
+
           {/* Cookies & Local Storage */}
           <PolicySection
             icon={<Eye className={`w-5 h-5 ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'}`} />}
-            title="6. Cookies & Local Storage"
+            title="7. Cookies & Local Storage"
             isEmp={isEmp}
           >
             <p>CampusSpend uses browser local storage for:</p>
@@ -346,7 +361,7 @@ export function PrivacyPolicyPage({ onNavigate, userMode = "student", onModeChan
           {/* Email Communications */}
           <PolicySection
             icon={<Mail className={`w-5 h-5 ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'}`} />}
-            title="7. Email Communications"
+            title="8. Email Communications"
             isEmp={isEmp}
           >
             <p>We may send you emails for:</p>
@@ -364,7 +379,7 @@ export function PrivacyPolicyPage({ onNavigate, userMode = "student", onModeChan
           {/* Children's Privacy */}
           <PolicySection
             icon={<Shield className={`w-5 h-5 ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'}`} />}
-            title="8. Children's Privacy"
+            title="9. Children's Privacy"
             isEmp={isEmp}
           >
             <p>
@@ -377,7 +392,24 @@ export function PrivacyPolicyPage({ onNavigate, userMode = "student", onModeChan
           {/* Changes to This Policy */}
           <PolicySection
             icon={<Eye className={`w-5 h-5 ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'}`} />}
-            title="9. Changes to This Policy"
+            title="10. Terms of Service & Acceptable Use"
+            isEmp={isEmp}
+          >
+            <p>
+              By using CampusSpend, you agree to the following terms of acceptable use:
+            </p>
+            <ul className="list-disc list-inside space-y-2 ml-2 mt-2">
+              <li><strong>Lawful Use:</strong> You will not use the service for any illegal or unauthorized purpose.</li>
+              <li><strong>Account Responsibility:</strong> You are responsible for maintaining the security of your account and password. We cannot and will not be liable for any loss or damage from your failure to comply with this security obligation.</li>
+              <li><strong>Fair Usage:</strong> You will not attempt to hack, destabilize, or abuse the API limits of the application or its third-party services (such as Google Gemini).</li>
+              <li><strong>Termination:</strong> We reserve the right to modify or terminate the CampusSpend service or your account for any reason, without notice at any time, especially in cases of abuse or terms violation.</li>
+            </ul>
+          </PolicySection>
+
+          {/* Changes to This Policy */}
+          <PolicySection
+            icon={<Eye className={`w-5 h-5 ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'}`} />}
+            title="11. Changes to This Policy"
             isEmp={isEmp}
           >
             <p>
