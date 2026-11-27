@@ -68,16 +68,16 @@ export function ForgotPasswordPage({ onNavigate, userMode }: ForgotPasswordPageP
     const isEmp = userMode === 'employee';
     const { criteria, score, label, colorClass, textColorClass } = checkPasswordStrength(newPassword);
     const showStrengthPanel = isPasswordFocused || newPassword.length > 0;
-    const bgGradient = isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-purple-50 via-blue-50 to-green-50';
-    const gradient = isEmp ? 'from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700' : 'from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700';
-    const iconGradient = isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500';
-    const accentText = isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400';
-    const accentHover = isEmp ? 'hover:text-blue-700 dark:hover:text-blue-300' : 'hover:text-purple-700 dark:hover:text-purple-300';
-    const focusRing = isEmp ? 'focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800' : 'focus:border-purple-500 focus:ring-2 focus:ring-purple-200 dark:focus:ring-purple-800';
+    const bgGradient = isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-[var(--accent-from)]/10 via-[var(--accent-to)]/5 to-transparent';
+    const gradient = isEmp ? 'from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700' : 'from-[var(--accent-primary)] to-[var(--accent-hover)] hover:opacity-90';
+    const iconGradient = isEmp ? 'from-blue-500 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]';
+    const accentText = isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--accent-primary)]';
+    const accentHover = isEmp ? 'hover:text-blue-700 dark:hover:text-blue-300' : 'hover:text-[var(--accent-primary)] dark:hover:text-[var(--accent-primary)]';
+    const focusRing = isEmp ? 'focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800' : 'focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-glow)] dark:focus:ring-[var(--accent-glow)]';
 
-    const focusRingInput = isEmp ? 'focus:ring-blue-100 dark:focus:ring-blue-900/20' : 'focus:ring-purple-100 dark:focus:ring-purple-900/20';
-    const focusBorderInput = isEmp ? 'focus:border-blue-500' : 'focus:border-purple-500';
-    const focusIconInput = isEmp ? 'group-focus-within:text-blue-500' : 'group-focus-within:text-purple-500';
+    const focusRingInput = isEmp ? 'focus:ring-blue-100 dark:focus:ring-blue-900/20' : 'focus:ring-accent-glow-subtle dark:focus:ring-[var(--accent-glow)]';
+    const focusBorderInput = isEmp ? 'focus:border-blue-500' : 'focus:border-[var(--accent-primary)]';
+    const focusIconInput = isEmp ? 'group-focus-within:text-blue-500' : 'group-focus-within:text-[var(--accent-primary)]';
 
     useEffect(() => {
         if (resendCooldown > 0) {

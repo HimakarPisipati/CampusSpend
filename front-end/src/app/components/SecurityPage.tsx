@@ -20,7 +20,7 @@ export function SecurityPage({ onNavigate, userMode = 'student' }: SecurityPageP
     {
       title: "Secure Cloud Database",
       desc: "We use Neon Serverless Postgres with isolated environments and encrypted storage to ensure your data is always safe and highly available.",
-      icon: <Database className="w-8 h-8 text-purple-500" />,
+      icon: <Database className="w-8 h-8 text-[var(--accent-primary)]" />,
       tag: "Database"
     },
     {
@@ -44,11 +44,11 @@ export function SecurityPage({ onNavigate, userMode = 'student' }: SecurityPageP
   ];
 
   const theme = {
-    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600',
-    text: isEmp ? 'text-blue-600' : 'text-purple-600',
-    bg: isEmp ? 'bg-blue-50' : 'bg-purple-50',
-    border: isEmp ? 'border-blue-100' : 'border-purple-100',
-    accent: isEmp ? 'text-blue-500' : 'text-purple-500'
+    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]',
+    text: isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]',
+    bg: isEmp ? 'bg-blue-50' : 'bg-accent-glow-subtle',
+    border: isEmp ? 'border-blue-100' : 'border-accent-glow-subtle',
+    accent: isEmp ? 'text-blue-500' : 'text-[var(--accent-primary)]'
   };
 
   return (
@@ -56,7 +56,7 @@ export function SecurityPage({ onNavigate, userMode = 'student' }: SecurityPageP
       {/* Background Decorative Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className={`absolute top-0 left-1/4 w-96 h-96 bg-blue-400/10 rounded-full blur-[120px] animate-pulse`}></div>
-        <div className={`absolute bottom-0 right-1/4 w-96 h-96 ${isEmp ? 'bg-cyan-400/10' : 'bg-purple-400/10'} rounded-full blur-[120px] animate-pulse delay-700`}></div>
+        <div className={`absolute bottom-0 right-1/4 w-96 h-96 ${isEmp ? 'bg-cyan-400/10' : 'bg-[var(--accent-primary)]/10'} rounded-full blur-[120px] animate-pulse delay-700`}></div>
       </div>
 
       {/* Navigation Header */}
@@ -81,7 +81,7 @@ export function SecurityPage({ onNavigate, userMode = 'student' }: SecurityPageP
           {/* Hero Section */}
           <div className="text-center mb-24 animate-fade-in">
             <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-gray-900 shadow-xl border border-gray-100 dark:border-gray-800 mb-8`}>
-              <Fingerprint className="w-5 h-5 text-purple-500" />
+              <Fingerprint className="w-5 h-5 text-[var(--accent-primary)]" />
               <span className="text-xs font-black uppercase tracking-widest text-gray-500">Your Privacy, Our Priority</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white mb-8 tracking-tighter">
@@ -152,7 +152,7 @@ export function SecurityPage({ onNavigate, userMode = 'student' }: SecurityPageP
                   <h4 className="font-bold text-sm">Privacy First</h4>
                 </div>
                 <div className="p-8 rounded-3xl bg-white/5 border border-white/10 text-center hover:bg-white/10 transition-colors">
-                  <RefreshCcw className="w-10 h-10 text-purple-400 mx-auto mb-4" />
+                  <RefreshCcw className="w-10 h-10 text-[var(--accent-primary)] mx-auto mb-4" />
                   <h4 className="font-bold text-sm">Instant Sync</h4>
                 </div>
                 <div className="p-8 rounded-3xl bg-white/5 border border-white/10 text-center hover:bg-white/10 transition-colors">

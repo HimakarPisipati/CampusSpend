@@ -82,11 +82,11 @@ export function ChangelogPage({ onNavigate, userMode = 'student' }: ChangelogPag
   ];
 
   const theme = {
-    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600',
-    text: isEmp ? 'text-blue-600' : 'text-purple-600',
-    bg: isEmp ? 'bg-blue-50' : 'bg-purple-50',
-    border: isEmp ? 'border-blue-100' : 'border-purple-100',
-    accent: isEmp ? 'bg-blue-500' : 'bg-purple-500'
+    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]',
+    text: isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]',
+    bg: isEmp ? 'bg-blue-50' : 'bg-accent-glow-subtle',
+    border: isEmp ? 'border-blue-100' : 'border-accent-glow-subtle',
+    accent: isEmp ? 'bg-blue-500' : 'bg-accent-glow-subtle0'
   };
 
   return (
@@ -141,7 +141,7 @@ export function ChangelogPage({ onNavigate, userMode = 'student' }: ChangelogPag
               {changelogData.map((item, index) => (
                 <div key={index} className="relative">
                   {/* Timeline Dot */}
-                  <div className={`absolute left-0 sm:left-1/2 top-0 w-4 h-4 rounded-full ${theme.accent} border-4 border-white dark:border-gray-900 -translate-x-1/2 z-10 hidden sm:block shadow-lg shadow-purple-500/20`}></div>
+                  <div className={`absolute left-0 sm:left-1/2 top-0 w-4 h-4 rounded-full ${theme.accent} border-4 border-white dark:border-gray-900 -translate-x-1/2 z-10 hidden sm:block shadow-lg shadow-accent-glow-subtle`}></div>
 
                   <div className={`flex flex-col ${index % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'} items-start sm:items-center`}>
                     <div className="w-full sm:w-1/2 px-0 sm:px-12">
@@ -163,7 +163,7 @@ export function ChangelogPage({ onNavigate, userMode = 'student' }: ChangelogPag
                           {item.updates.map((update, idx) => (
                             <div key={idx} className="flex items-start gap-3">
                               <div className={`mt-1 p-1 rounded-md ${
-                                update.type === 'feature' ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-600' :
+                                update.type === 'feature' ? 'bg-accent-glow-subtle text-[var(--accent-primary)]' :
                                 update.type === 'security' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600' :
                                 'bg-green-100 dark:bg-green-900/30 text-green-600'
                               }`}>

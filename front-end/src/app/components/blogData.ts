@@ -30,7 +30,7 @@ export const posts: BlogPost[] = [
     readTime: "5 min",
     date: "May 10, 2026",
     image: "/student-budget.png",
-    accent: "from-blue-500 to-purple-500",
+    accent: "from-blue-500 to-cyan-500",
     content: {
       introduction: "The transition to university life marks a critical milestone: the beginning of true financial independence. However, balancing academic responsibilities with financial realities is notoriously challenging. For many students, the word \"budget\" evokes feelings of restriction and sacrifice. In reality, effective money management is simply resource allocation. It is about creating a system that covers essential costs while intentionally making room for the experiences that define the college years.\n\nSurviving on a student income does not require adopting an austere lifestyle; it requires strategy. Here are five proven strategies to master the student budget and build lasting financial habits.",
       sections: [
@@ -82,7 +82,7 @@ export const posts: BlogPost[] = [
     readTime: "8 min",
     date: "May 8, 2026",
     image: "/ai-finance.png",
-    accent: "from-purple-500 to-pink-500",
+    accent: "from-rose-500 to-pink-500",
     isFeatured: true,
     content: {
       introduction: "The landscape of personal finance is undergoing a fundamental transformation. For years, managing money required significant manual effort. Users relied on standard expense tracking applications, meticulously inputting transactions to generate basic dashboard summaries and manually tracking their upcoming dues. While these tools provided essential visibility, they were ultimately reactive. Today, as we navigate 2026, the technology driving our financial lives has evolved from passive record-keeping to proactive intelligence. Artificial intelligence is now an active participant in everyday money management, fundamentally changing how students and working professionals approach their financial futures.",

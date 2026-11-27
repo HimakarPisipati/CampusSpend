@@ -168,7 +168,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
 
   const categories = [
     {
-      icon: <Wallet className="w-6 h-6 text-purple-600" />,
+      icon: <Wallet className="w-6 h-6 text-[var(--accent-primary)]" />,
       title: "Getting Started",
       description: "Learn the basics of tracking your expenses and setting up budgets.",
       count: faqs.filter(f => f.category === "Getting Started").length
@@ -230,7 +230,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
   });
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-purple-50 via-blue-50 to-green-50'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300`}>
+    <div className={`min-h-screen bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-[var(--accent-from)]/10 via-[var(--accent-to)]/5 to-transparent'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300`}>
       {/* Navbar */}
       <nav className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -248,10 +248,10 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
                 className="flex items-center gap-2 cursor-pointer"
                 onClick={() => onNavigate("landing")}
               >
-                <div className={`w-10 h-10 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500'} rounded-xl flex items-center justify-center`}>
+                <div className={`w-10 h-10 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]'} rounded-xl flex items-center justify-center`}>
                   <Wallet className="w-6 h-6 text-white" />
                 </div>
-                <span className={`text-xl font-bold bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} bg-clip-text text-transparent`}>
+                <span className={`text-xl font-bold bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]'} bg-clip-text text-transparent`}>
                   {isEmp ? 'CampusSpend Pro' : 'CampusSpend'}
                 </span>
               </div>
@@ -262,7 +262,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
               <button
                 onClick={() => onModeChange && onModeChange('student')}
                 className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${!isEmp 
-                  ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-md transform scale-105' 
+                  ? 'bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-hover)] text-white shadow-md transform scale-105' 
                   : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'}`}
               >
                 Student
@@ -311,7 +311,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
                 }}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300
                   ${searchQuery === topic.label 
-                    ? `bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} text-white shadow-lg scale-105` 
+                    ? `bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]'} text-white shadow-lg scale-105` 
                     : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700"
                   }`}
               >
@@ -334,7 +334,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
 
         {/* Decorative elements */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-          <div className={`absolute -top-24 -left-24 w-96 h-96 ${isEmp ? 'bg-blue-500/10' : 'bg-purple-500/10'} rounded-full blur-3xl`}></div>
+          <div className={`absolute -top-24 -left-24 w-96 h-96 ${isEmp ? 'bg-blue-500/10' : 'bg-accent-glow-subtle0/10'} rounded-full blur-3xl`}></div>
           <div className={`absolute -bottom-24 -right-24 w-96 h-96 ${isEmp ? 'bg-cyan-500/10' : 'bg-blue-500/10'} rounded-full blur-3xl`}></div>
         </div>
       </section>
@@ -354,7 +354,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
                     faqSection?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className={`p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm group cursor-pointer ${
-                    selectedCategory === cat.title ? "border-purple-500 shadow-purple-500/20" : "border-transparent"
+                    selectedCategory === cat.title ? "border-[var(--accent-primary)] shadow-accent-glow-subtle" : "border-transparent"
                   }`}
                 >
                   <div className="w-12 h-12 rounded-2xl bg-gray-50 dark:bg-gray-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -362,7 +362,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">{cat.title}</h3>
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">{cat.description}</p>
-                  <span className={`text-xs font-semibold ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'}`}>{cat.count} articles</span>
+                  <span className={`text-xs font-semibold ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--accent-primary)]'}`}>{cat.count} articles</span>
                 </Card>
               ))}
             </div>
@@ -384,7 +384,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
             <div className="lg:col-span-2" id="faq-section">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
-                  <HelpCircle className={`w-7 h-7 ${isEmp ? 'text-blue-600' : 'text-purple-600'}`} />
+                  <HelpCircle className={`w-7 h-7 ${isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]'}`} />
                   {selectedCategory ? `${selectedCategory} Articles` : "Frequently Asked Questions"}
                 </h2>
                 {selectedCategory && (
@@ -392,7 +392,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
                     variant="ghost" 
                     size="sm" 
                     onClick={() => setSelectedCategory(null)}
-                    className={`${isEmp ? 'text-blue-600 dark:text-blue-400 hover:text-blue-700' : 'text-purple-600 dark:text-purple-400 hover:text-purple-700'} font-semibold`}
+                    className={`${isEmp ? 'text-blue-600 dark:text-blue-400 hover:text-blue-700' : 'text-[var(--accent-primary)] hover:text-[var(--accent-primary)]'} font-semibold`}
                   >
                     View All Articles
                   </Button>
@@ -411,7 +411,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
                     </p>
                     <button 
                       onClick={() => setSearchQuery("")}
-                      className={`mt-4 ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'} font-semibold hover:underline`}
+                      className={`mt-4 ${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--accent-primary)]'} font-semibold hover:underline`}
                     >
                       Clear search
                     </button>
@@ -427,11 +427,11 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
                 Contact Support
               </h2>
               
-              <Card className={`p-6 border-0 shadow-lg bg-gradient-to-br ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} text-white`}>
+              <Card className={`p-6 border-0 shadow-lg bg-gradient-to-br ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]'} text-white`}>
                 <h3 className="text-xl font-bold mb-4">Still need help?</h3>
-                <p className={`${isEmp ? 'text-blue-50' : 'text-purple-50'} mb-6`}>Our support team is always here to help you with any issues or questions.</p>
+                <p className={`${isEmp ? 'text-blue-50' : 'text-[var(--accent-primary)]'} mb-6`}>Our support team is always here to help you with any issues or questions.</p>
                 <a href="mailto:campusspend@gmail.com" className="block">
-                  <Button className={`w-full bg-white ${isEmp ? 'text-blue-600' : 'text-purple-600'} hover:bg-gray-100 font-bold h-12`}>
+                  <Button className={`w-full bg-white ${isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]'} hover:bg-gray-100 font-bold h-12`}>
                     <Mail className="w-4 h-4 mr-2" />
                     Email Support
                   </Button>
@@ -441,15 +441,15 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
               <Card className="p-6 border-0 shadow-lg bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
                 <h3 className="font-bold text-gray-900 dark:text-white mb-4">Quick Links</h3>
                 <div className="space-y-3">
-                  <button onClick={() => onNavigate('privacy-policy')} className={`flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 ${isEmp ? 'hover:text-blue-600 dark:hover:text-blue-400' : 'hover:text-purple-600 dark:hover:text-purple-400'} transition-colors`}>
+                  <button onClick={() => onNavigate('privacy-policy')} className={`flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 ${isEmp ? 'hover:text-blue-600 dark:hover:text-blue-400' : 'hover:text-[var(--accent-primary)] dark:hover:text-[var(--accent-primary)]'} transition-colors`}>
                     <Book className="w-4 h-4" />
                     Privacy Policy
                   </button>
-                  <button onClick={() => onNavigate('contact-us')} className={`flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 ${isEmp ? 'hover:text-blue-600 dark:hover:text-blue-400' : 'hover:text-purple-600 dark:hover:text-purple-400'} transition-colors`}>
+                  <button onClick={() => onNavigate('contact-us')} className={`flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 ${isEmp ? 'hover:text-blue-600 dark:hover:text-blue-400' : 'hover:text-[var(--accent-primary)] dark:hover:text-[var(--accent-primary)]'} transition-colors`}>
                     <Mail className="w-4 h-4" />
                     Contact Us
                   </button>
-                  <button className={`flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 ${isEmp ? 'hover:text-blue-600 dark:hover:text-blue-400' : 'hover:text-purple-600 dark:hover:text-purple-400'} transition-colors`}>
+                  <button className={`flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 ${isEmp ? 'hover:text-blue-600 dark:hover:text-blue-400' : 'hover:text-[var(--accent-primary)] dark:hover:text-[var(--accent-primary)]'} transition-colors`}>
                     <User className="w-4 h-4" />
                     Terms of Service
                   </button>
@@ -465,7 +465,7 @@ export function HelpCenterPage({ onNavigate, userMode = "student", onModeChange 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="flex justify-center items-center gap-2 mb-4">
-              <div className={`w-8 h-8 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500'} rounded-lg flex items-center justify-center`}>
+              <div className={`w-8 h-8 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]'} rounded-lg flex items-center justify-center`}>
                 <Wallet className="w-5 h-5 text-white" />
               </div>
               <span className="font-bold text-white">{isEmp ? 'CampusSpend Pro' : 'CampusSpend'}</span>

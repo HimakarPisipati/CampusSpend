@@ -23,7 +23,7 @@ export function TutorialOverlay({ onComplete, onNavigate, userMode }: TutorialOv
 
   const theme = isEmployee 
     ? { gradient: 'from-blue-600 to-cyan-600', text: 'text-blue-600' }
-    : { gradient: 'from-purple-600 to-blue-600', text: 'text-purple-600' };
+    : { gradient: 'from-[var(--accent-primary)] to-[var(--accent-hover)]', text: 'text-[var(--accent-primary)]' };
 
   const steps: Step[] = [
     {
@@ -260,7 +260,7 @@ export function TutorialOverlay({ onComplete, onNavigate, userMode }: TutorialOv
       >
         <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-6 border border-gray-100 dark:border-gray-700">
           <div className="flex items-start justify-between mb-4">
-            <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${theme.gradient} flex items-center justify-center shadow-lg shadow-purple-500/20`}>
+            <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${theme.gradient} flex items-center justify-center shadow-lg shadow-accent-glow-subtle`}>
               <Info className="w-6 h-6 text-white" />
             </div>
             <button 

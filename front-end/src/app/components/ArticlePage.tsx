@@ -26,9 +26,9 @@ export function ArticlePage({ article, onNavigate, userMode = 'student' }: Artic
   const isEmp = userMode === 'employee';
 
   const theme = {
-    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600',
-    text: isEmp ? 'text-blue-600' : 'text-purple-600',
-    bg: isEmp ? 'bg-blue-50' : 'bg-purple-50',
+    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]',
+    text: isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]',
+    bg: isEmp ? 'bg-blue-50' : 'bg-accent-glow-subtle',
   };
 
   return (
@@ -94,7 +94,7 @@ export function ArticlePage({ article, onNavigate, userMode = 'student' }: Artic
         {/* Content Section */}
         <div className="max-w-3xl mx-auto px-4">
            <div className="prose prose-lg dark:prose-invert max-w-none animate-fade-in" style={{ animationDelay: '400ms', animationFillMode: 'forwards' }}>
-              <p className="text-xl leading-relaxed text-gray-600 dark:text-gray-300 font-medium italic border-l-4 border-purple-500 pl-6 mb-12">
+              <p className="text-xl leading-relaxed text-gray-600 dark:text-gray-300 font-medium italic border-l-4 border-[var(--accent-primary)] pl-6 mb-12">
                  "{article.excerpt}"
               </p>
 
@@ -124,8 +124,8 @@ export function ArticlePage({ article, onNavigate, userMode = 'student' }: Artic
                              </h3>
                              <ul className="space-y-4 list-none pl-0">
                                 {article.content.keyTakeaways.map((takeaway, tIdx) => {
-                                   const dotColors = ["bg-green-500", "bg-blue-500", "bg-purple-500", "bg-amber-500", "bg-rose-500"];
-                                   const bgColors = ["bg-green-500/20", "bg-blue-500/20", "bg-purple-500/20", "bg-amber-500/20", "bg-rose-500/20"];
+                                   const dotColors = ["bg-green-500", "bg-blue-500", "bg-accent-glow-subtle0", "bg-amber-500", "bg-rose-500"];
+                                   const bgColors = ["bg-green-500/20", "bg-blue-500/20", "bg-accent-glow-subtle0/20", "bg-amber-500/20", "bg-rose-500/20"];
                                    const colorIndex = tIdx % dotColors.length;
                                    return (
                                       <li key={tIdx} className="flex gap-3">
@@ -178,8 +178,8 @@ export function ArticlePage({ article, onNavigate, userMode = 'student' }: Artic
                                 <span>Set a hard limit on your "Fun & Leisure" category.</span>
                              </li>
                              <li className="flex gap-3">
-                                <div className="w-6 h-6 rounded-full bg-purple-500/20 flex items-center justify-center shrink-0 mt-1">
-                                   <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                <div className="w-6 h-6 rounded-full bg-accent-glow-subtle0/20 flex items-center justify-center shrink-0 mt-1">
+                                   <div className="w-2 h-2 bg-accent-glow-subtle0 rounded-full"></div>
                                 </div>
                                 <span>Review your analytics weekly, not just monthly.</span>
                              </li>

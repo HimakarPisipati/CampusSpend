@@ -2,6 +2,11 @@
   import { createRoot } from "react-dom/client";
   import App from "./app/App.tsx";
   import "./styles/index.css";
+  import { AccentProvider } from "./context/AccentContext";
 
-  createRoot(document.getElementById("root")!).render(<App />);
+  createRoot(document.getElementById("root")!).render(
+    <AccentProvider>
+      <App />
+    </AccentProvider>
+  );
   

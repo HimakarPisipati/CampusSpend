@@ -31,6 +31,13 @@
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0.625rem;
+  --accent-primary: #FF5A5F;
+  --accent-hover: #E0484D;
+  --accent-glow: rgba(255, 90, 95, 0.25);
+  --accent-rgb: 255, 90, 95;
+  --accent-from: #FF5A5F;
+  --accent-to: #FF7E40;
+  --accent-gradient: linear-gradient(135deg, #FF5A5F, #FF7E40);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: #030213;
@@ -93,6 +100,11 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-from: var(--accent-from);
+  --color-accent-to: var(--accent-to);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);

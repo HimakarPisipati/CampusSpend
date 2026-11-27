@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "./ui/button";
+import { AccentColorPicker } from "./ui/AccentColorPicker";
 import {
   Wallet,
   PieChart,
@@ -77,7 +78,7 @@ const TiltCard = ({ feature, isEmp }: { feature: any, isEmp: boolean }) => {
         className={`relative p-10 rounded-3xl transition-all duration-300 ease-out shadow-2xl flex flex-col justify-between overflow-hidden
           bg-white/40 dark:bg-gray-900/60 backdrop-blur-xl border border-white/50 dark:border-gray-700/60
           hover:shadow-[0_30px_60px_rgba(0,0,0,0.15)] min-h-[350px]
-          ${isEmp ? 'hover:shadow-blue-500/30' : 'hover:shadow-purple-500/30'}`}
+          ${isEmp ? 'hover:shadow-blue-500/30' : 'hover:shadow-[var(--accent-glow)]'}`}
         style={{
           transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(${isHovering ? 1.05 : 1}, ${isHovering ? 1.05 : 1}, 1)`,
           transformStyle: "preserve-3d",
@@ -96,14 +97,14 @@ const TiltCard = ({ feature, isEmp }: { feature: any, isEmp: boolean }) => {
         {/* Deep background gradient pushing backwards */}
         <div 
           className={`absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none 
-            bg-gradient-to-br ${isEmp ? 'from-blue-600/10 to-cyan-400/5' : 'from-purple-600/10 to-blue-400/5'}`}
+            bg-gradient-to-br ${isEmp ? 'from-blue-600/10 to-cyan-400/5' : 'from-[var(--accent-from)]/10 to-[var(--accent-to)]/5'}`}
           style={{ transform: "translateZ(-40px)" }}
         ></div>
 
         {/* 3D Floating Icon Container */}
         <div className="mb-6 relative z-10" style={{ transform: "translateZ(80px)", transition: "transform 0.2s ease-out" }}>
           <div className={`p-5 rounded-2xl inline-block shadow-[0_10px_30px_rgba(0,0,0,0.15)] backdrop-blur-md border border-white/50 dark:border-gray-600/50
-            ${isEmp ? 'bg-gradient-to-br from-blue-100/90 to-cyan-50/50 dark:from-blue-900/80 dark:to-cyan-900/40' : 'bg-gradient-to-br from-purple-100/90 to-blue-50/50 dark:from-purple-900/80 dark:to-blue-900/40'}`}>
+            ${isEmp ? 'bg-gradient-to-br from-blue-100/90 to-cyan-50/50 dark:from-blue-900/80 dark:to-cyan-900/40' : 'bg-accent-glow-subtle'}`}>
             <div style={{ filter: "drop-shadow(0px 8px 8px rgba(0,0,0,0.25))" }}>
               {feature.icon}
             </div>
@@ -117,7 +118,7 @@ const TiltCard = ({ feature, isEmp }: { feature: any, isEmp: boolean }) => {
               {feature.title}
             </h3>
             {feature.isAI && (
-              <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-[10px] font-black text-white uppercase tracking-widest shadow-sm">
+              <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] text-[10px] font-black text-white uppercase tracking-widest shadow-sm">
                 PRO AI
               </span>
             )}
@@ -136,14 +137,14 @@ const TiltCard = ({ feature, isEmp }: { feature: any, isEmp: boolean }) => {
         
         <div 
           className={`absolute -left-6 -bottom-6 w-20 h-20 rounded-full blur-xl opacity-0 group-hover:opacity-40 transition-all duration-700 delay-100
-          ${isEmp ? 'bg-blue-500' : 'bg-purple-500'}`}
+          ${isEmp ? 'bg-blue-500' : 'bg-accent-glow-subtle0'}`}
           style={{ transform: "translateZ(100px)" }}
         ></div>
         
         {/* Extreme Depth Border Layer inside the card */}
         <div 
            className={`absolute inset-6 rounded-2xl border-2 opacity-0 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none
-           ${isEmp ? 'border-cyan-300/50' : 'border-purple-300/50'}`}
+           ${isEmp ? 'border-cyan-300/50' : 'border-accent-glow-subtle/50'}`}
            style={{ transform: "translateZ(40px)" }}
         ></div>
       </div>
@@ -169,7 +170,7 @@ export function FeaturesPage({ onNavigate, userMode, onModeChange }: FeaturesPag
       isAI: true
     },
     {
-      icon: <MessageSquare className="w-10 h-10 text-purple-600 dark:text-purple-400" />,
+      icon: <MessageSquare className="w-10 h-10 text-[var(--accent-primary)]" />,
       title: "CampusSense Chat",
       description: "Talk to your money. Ask CampusSense about your spending habits, affordability predictions, and personalized saving tips.",
       isAI: true
@@ -191,7 +192,7 @@ export function FeaturesPage({ onNavigate, userMode, onModeChange }: FeaturesPag
   const studentFeatures = [
     ...aiFeatures,
     {
-      icon: <Wallet className="w-10 h-10 text-purple-600 dark:text-purple-400" />,
+      icon: <Wallet className="w-10 h-10 text-[var(--accent-primary)]" />,
       title: "Smart Budgets",
       description: "Set personalized monthly limits for food, entertainment, and more. Get warned before you overspend so you always stay within your pocket money."
     },
@@ -244,7 +245,7 @@ export function FeaturesPage({ onNavigate, userMode, onModeChange }: FeaturesPag
   }, []);
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-purple-50 via-blue-50 to-green-50'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-500`}>
+    <div className={`min-h-screen bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-[var(--accent-from)]/10 via-[var(--accent-to)]/5 to-transparent'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-500`}>
       
       {/* Top Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-800/50">
@@ -263,35 +264,38 @@ export function FeaturesPage({ onNavigate, userMode, onModeChange }: FeaturesPag
                 className="flex items-center gap-2 cursor-pointer"
                 onClick={() => onNavigate("landing")}
               >
-                <div className={`w-10 h-10 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500'} rounded-xl flex items-center justify-center`}>
+                <div className={`w-10 h-10 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]'} rounded-xl flex items-center justify-center`}>
                   <Wallet className="w-6 h-6 text-white" />
                 </div>
-                <span className={`text-xl font-bold bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} bg-clip-text text-transparent`}>
+                <span className={`text-xl font-bold bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]'} bg-clip-text text-transparent`}>
                   {isEmp ? 'CampusSpend Pro' : 'CampusSpend'}
                 </span>
               </div>
             </div>
 
             {/* Mode Toggle Switch */}
-            <div className="flex items-center bg-white/50 dark:bg-gray-800/50 backdrop-blur-md rounded-full p-1 border border-gray-200/50 dark:border-gray-700/50 shadow-sm">
-              <button
-                onClick={() => toggleMode('student')}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${!isEmp 
-                  ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-md transform scale-105' 
-                  : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'}`}
-              >
-                <GraduationCap className="w-4 h-4" />
-                Student
-              </button>
-              <button
-                onClick={() => toggleMode('employee')}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${isEmp 
-                  ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-md transform scale-105' 
-                  : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'}`}
-              >
-                <Briefcase className="w-4 h-4" />
-                Professional
-              </button>
+            <div className="flex items-center gap-3">
+              <AccentColorPicker align="right" />
+              <div className="flex items-center bg-white/50 dark:bg-gray-800/50 backdrop-blur-md rounded-full p-1 border border-gray-200/50 dark:border-gray-700/50 shadow-sm">
+                <button
+                  onClick={() => toggleMode('student')}
+                  className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${!isEmp 
+                    ? 'bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-hover)] text-white shadow-md transform scale-105' 
+                    : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'}`}
+                >
+                  <GraduationCap className="w-4 h-4" />
+                  Student
+                </button>
+                <button
+                  onClick={() => toggleMode('employee')}
+                  className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${isEmp 
+                    ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-md transform scale-105' 
+                    : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'}`}
+                >
+                  <Briefcase className="w-4 h-4" />
+                  Professional
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -301,7 +305,7 @@ export function FeaturesPage({ onNavigate, userMode, onModeChange }: FeaturesPag
       <div className="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center relative z-10">
         <h1 className="text-5xl lg:text-7xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-6">
           Powerful Features.<br/>
-          <span className={`bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-500' : 'from-purple-600 to-blue-500'} bg-clip-text text-transparent`}>
+          <span className={`bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]'} bg-clip-text text-transparent`}>
             Designed for You.
           </span>
         </h1>
@@ -322,7 +326,7 @@ export function FeaturesPage({ onNavigate, userMode, onModeChange }: FeaturesPag
       {/* Background Decorative Elements */}
       <div className="fixed inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
         <div className={`absolute top-0 -left-[10%] w-[50vw] h-[50vw] rounded-full blur-[120px] opacity-20 
-          ${isEmp ? 'bg-blue-400' : 'bg-purple-400'}`}></div>
+          ${isEmp ? 'bg-blue-400' : 'bg-[var(--accent-primary)]'}`}></div>
         <div className={`absolute top-[40%] -right-[10%] w-[60vw] h-[60vw] rounded-full blur-[120px] opacity-20 
           ${isEmp ? 'bg-cyan-400' : 'bg-blue-400'}`}></div>
       </div>
@@ -333,7 +337,7 @@ export function FeaturesPage({ onNavigate, userMode, onModeChange }: FeaturesPag
           size="lg"
           onClick={() => onNavigate('signup')}
           className={`h-16 px-12 text-lg rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300
-            bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700' : 'from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700'}`}
+            bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700' : 'from-[var(--accent-primary)] to-[var(--accent-hover)] hover:opacity-90'}`}
         >
           Get Started for Free
         </Button>

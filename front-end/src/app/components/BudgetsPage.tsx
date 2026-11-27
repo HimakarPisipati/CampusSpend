@@ -20,12 +20,12 @@ interface BudgetsPageProps {
 
 export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
   const isEmployee = userMode === 'employee';
-  const gradient = isEmployee ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600';
-  const accentText = isEmployee ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400';
-  const accentBg = isEmployee ? 'bg-blue-100 dark:bg-blue-900/30' : 'bg-purple-100 dark:bg-purple-900/30';
-  const accentLight = isEmployee ? 'text-blue-100' : 'text-purple-100';
-  const btnWhiteText = isEmployee ? 'text-blue-600' : 'text-purple-600';
-  const progressBg = isEmployee ? 'bg-blue-800' : 'bg-purple-800';
+  const gradient = isEmployee ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]';
+  const accentText = isEmployee ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--accent-primary)]';
+  const accentBg = isEmployee ? 'bg-blue-100 dark:bg-blue-900/30' : 'bg-accent-glow-subtle';
+  const accentLight = isEmployee ? 'text-blue-100' : 'text-[var(--accent-primary)]';
+  const btnWhiteText = isEmployee ? 'text-blue-600' : 'text-[var(--accent-primary)]';
+  const progressBg = isEmployee ? 'bg-blue-800' : 'bg-[var(--accent-primary)]';
 
   const [budgets, setBudgets] = useState<any[]>([]);
   const [transactions, setTransactions] = useState<any[]>([]);
@@ -435,7 +435,7 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
                    </div>
                 ) : (
                   <select
-                    className="w-full p-3 rounded-xl border bg-white dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none transition-all [color-scheme:light] dark:[color-scheme:dark]"
+                    className="w-full p-3 rounded-xl border bg-white dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:ring-2 focus:ring-[var(--accent-glow)] outline-none transition-all [color-scheme:light] dark:[color-scheme:dark]"
                     value={category}
                     disabled={category.toLowerCase() === "general" && editingId !== null}
                     onChange={(e) => setCategory(e.target.value)}

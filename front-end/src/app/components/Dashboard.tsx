@@ -20,6 +20,8 @@ import {
 } from "../../api/services";
 import { TutorialOverlay } from './TutorialOverlay';
 import { CategoryIcon } from './CategoryIcon';
+import { AccentColorPicker } from "./ui/AccentColorPicker";
+import { useAccent } from "../../context/AccentContext";
 
 interface DashboardProps {
   onNavigate: (page: string) => void;
@@ -36,7 +38,8 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
       return user.role === 'admin';
     } catch { return false; }
   });
-  const accentColor = isAdmin ? 'slate' : (isEmployee ? 'blue' : 'purple');
+  const { currentTheme } = useAccent();
+  const accentColor = isAdmin ? 'slate' : (isEmployee ? 'blue' : currentTheme.id);
 
   // Theme colors based on mode and role
   const theme = useMemo(() => {
@@ -65,15 +68,15 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
     }
 
     return {
-      gradient: 'from-purple-500 to-blue-500',
-      gradientHover: 'from-purple-600 to-blue-600',
-      sidebarActive: 'bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-lg',
-      textGradient: 'from-purple-600 to-blue-600',
-      bgGradient: 'from-purple-50 via-blue-50 to-green-50',
+      gradient: 'from-[var(--accent-from)] to-[var(--accent-to)]',
+      gradientHover: 'from-[var(--accent-primary)] to-[var(--accent-hover)]',
+      sidebarActive: 'text-white shadow-lg',
+      textGradient: 'from-[var(--accent-primary)] to-[var(--accent-hover)]',
+      bgGradient: 'from-gray-50 via-white to-gray-50',
       label: 'CampusSpend',
-      accent: 'purple'
+      accent: currentTheme.id
     };
-  }, [isEmployee, isAdmin]);
+  }, [isEmployee, isAdmin, currentTheme]);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // ✅ State for Real Data
@@ -294,16 +297,35 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
     };
   }, [transactions, totalBudget]);
 
-  // Spend by payment method
+  // Spend by payment method (Current Month Breakdown)
   const spendByPayment = useMemo(() => {
-    const map: { [key: string]: number } = { upi: 0, cash: 0, card: 0 };
-    transactions.forEach((t) => {
-      if (t.type === 'expense') {
-        const pm = (t.paymentMethod || 'cash').toLowerCase();
-        if (map[pm] !== undefined) map[pm] += Number(t.amount) || 0;
-      }
+    const currentMonth = new Date().getMonth();
+    const currentYear = new Date().getFullYear();
+
+    const monthlyTransactions = transactions.filter((t) => {
+      const tDate = new Date(t.date);
+      return (
+        tDate.getMonth() === currentMonth &&
+        tDate.getFullYear() === currentYear &&
+        t.type === 'expense'
+      );
     });
-    return map;
+
+    const getMode = (t: any) => ((t.paymentMethod || t.mode || 'cash') as string).toUpperCase();
+
+    const upi = monthlyTransactions
+      .filter((t) => getMode(t) === 'UPI')
+      .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+
+    const cash = monthlyTransactions
+      .filter((t) => getMode(t) === 'CASH')
+      .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+
+    const card = monthlyTransactions
+      .filter((t) => getMode(t) === 'CARD')
+      .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+
+    return { upi, cash, card };
   }, [transactions]);
 
   // Dues summary
@@ -364,13 +386,13 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
       <aside className="hidden lg:block fixed left-0 top-0 h-screen w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 z-40 transition-colors duration-300">
         <div className="flex flex-col h-full">
           {/* Logo */}
-          <div className="p-6 pb-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className={`w-10 h-10 bg-gradient-to-br ${theme.gradient} rounded-xl flex items-center justify-center`}>
-                <Wallet className="w-6 h-6 text-white" />
+          <div className="pt-6 px-6 pb-4">
+            <div className="flex items-center gap-3 shrink-0">
+              <div className={`w-10 h-10 bg-gradient-to-br ${theme.gradient} rounded-xl flex items-center justify-center shrink-0 shadow-md ring-1 ring-black/5 dark:ring-white/10`}>
+                <Wallet className="w-5 h-5 text-white" />
               </div>
-              <div className="flex flex-col">
-                <span className={`text-lg font-bold bg-gradient-to-r ${theme.textGradient} bg-clip-text text-transparent leading-none`}>
+              <div className="flex flex-col min-w-0">
+                <span className={`text-lg font-bold bg-gradient-to-r ${theme.textGradient} bg-clip-text text-transparent leading-tight truncate`}>
                   CampusSpend
                 </span>
                 {isAdmin && (
@@ -402,9 +424,13 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
                   whileTap={{ scale: 0.98 }}
                   onClick={() => onNavigate(item.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all relative group ${isActive
-                    ? theme.sidebarActive
+                    ? 'text-white shadow-lg'
                     : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                     }`}
+                  style={isActive ? {
+                    background: 'linear-gradient(135deg, var(--accent-from), var(--accent-to))',
+                    boxShadow: '0 4px 16px var(--accent-glow)'
+                  } : undefined}
                 >
                   {isActive && (
                     <motion.div
@@ -450,9 +476,13 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
                         setIsSidebarOpen(false);
                       }}
                       className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${isActive
-                        ? theme.sidebarActive
+                        ? 'text-white shadow-lg'
                         : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
                         }`}
+                      style={isActive ? {
+                        background: 'linear-gradient(135deg, var(--accent-from), var(--accent-to))',
+                        boxShadow: '0 4px 16px var(--accent-glow)'
+                      } : undefined}
                     >
                       <Icon className="w-5 h-5" />
                       <span>{item.label}</span>
@@ -529,7 +559,13 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
                         <div className="flex items-center gap-2">
                           <h3 className="font-bold text-gray-900 dark:text-white">Notifications</h3>
                           {unreadCount > 0 && (
-                            <Badge className="bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400 border-0">
+                            <Badge
+                              style={{
+                                backgroundColor: "rgba(var(--accent-rgb), 0.15)",
+                                color: "var(--accent-primary)"
+                              }}
+                              className="border-0 font-bold"
+                            >
                               {unreadCount} New
                             </Badge>
                           )}
@@ -537,7 +573,8 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
                         {unreadCount > 0 && (
                           <button 
                             onClick={handleMarkAllRead}
-                            className="text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline"
+                            style={{ color: "var(--accent-primary)" }}
+                            className="text-xs font-semibold hover:underline"
                           >
                             Mark all as read
                           </button>
@@ -550,10 +587,14 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
                             <div 
                               key={n.id}
                               onClick={() => !n.is_read && handleMarkAsRead(n.id)}
-                              className={`p-4 border-b border-gray-50 dark:border-gray-700/50 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer relative ${!n.is_read ? 'bg-purple-50/30 dark:bg-purple-900/10' : ''}`}
+                              style={!n.is_read ? { backgroundColor: "rgba(var(--accent-rgb), 0.06)" } : undefined}
+                              className={`p-4 border-b border-gray-50 dark:border-gray-700/50 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer relative`}
                             >
                               {!n.is_read && (
-                                <div className="absolute left-0 top-0 bottom-0 w-1 bg-purple-500"></div>
+                                <div
+                                  style={{ backgroundColor: "var(--accent-primary)" }}
+                                  className="absolute left-0 top-0 bottom-0 w-1"
+                                ></div>
                               )}
                               <div className="flex gap-3">
                                 <div className={`mt-1 shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${
@@ -612,6 +653,9 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
                   </>
                 )}
               </div>
+
+              {/* Accent Color Picker */}
+              <AccentColorPicker align="right" />
 
               <div className="relative group">
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -745,28 +789,41 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
             <div className="grid lg:grid-cols-2 gap-6 mb-8">
               {/* Spend Mode */}
               <Card className="p-6 bg-white/80 dark:bg-gray-800 backdrop-blur-sm border-0 shadow-lg">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">Spend Mode</h3>
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Spend Mode</h3>
+                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">This month's breakdown</p>
+                  </div>
+                </div>
                 <div className="grid grid-cols-3 gap-3">
                   <motion.div whileHover={{ scale: 1.05 }} className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50 border border-gray-100 dark:border-gray-600 transition-colors hover:border-blue-200 dark:hover:border-blue-800">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold text-blue-500 uppercase">UPI</span>
                       <Smartphone className="w-5 h-5 text-blue-500" />
                     </div>
-                    <p className="text-xl font-bold text-gray-900 dark:text-white">{getCurrencySymbol()}{spendByPayment.upi.toLocaleString()}</p>
+                    <p className="text-xl font-bold text-gray-900 dark:text-white">{getCurrencySymbol()}{spendByPayment.upi.toLocaleString('en-IN')}</p>
                   </motion.div>
                   <motion.div whileHover={{ scale: 1.05 }} className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50 border border-gray-100 dark:border-gray-600 transition-colors hover:border-green-200 dark:hover:border-green-800">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold text-green-500 uppercase">Cash</span>
                       <Banknote className="w-5 h-5 text-green-500" />
                     </div>
-                    <p className="text-xl font-bold text-gray-900 dark:text-white">{getCurrencySymbol()}{spendByPayment.cash.toLocaleString()}</p>
+                    <p className="text-xl font-bold text-gray-900 dark:text-white">{getCurrencySymbol()}{spendByPayment.cash.toLocaleString('en-IN')}</p>
                   </motion.div>
-                  <motion.div whileHover={{ scale: 1.05 }} className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50 border border-gray-100 dark:border-gray-600 transition-colors hover:border-purple-200 dark:hover:border-purple-800">
+                  <motion.div whileHover={{ scale: 1.05 }} className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50 border border-gray-100 dark:border-gray-600 transition-colors">
                     <div className="flex items-center justify-between mb-2">
-                      <span className={`text-xs font-bold uppercase ${isAdmin ? 'text-slate-500' : (isEmployee ? 'text-cyan-500' : 'text-purple-500')}`}>Card</span>
-                      <CreditCard className={`w-5 h-5 ${isAdmin ? 'text-slate-500' : (isEmployee ? 'text-cyan-500' : 'text-purple-500')}`} />
+                      <span
+                        style={!isAdmin && !isEmployee ? { color: "var(--accent-primary)" } : undefined}
+                        className={`text-xs font-bold uppercase ${isAdmin ? 'text-slate-500' : (isEmployee ? 'text-cyan-500' : '')}`}
+                      >
+                        Card
+                      </span>
+                      <CreditCard
+                        style={!isAdmin && !isEmployee ? { color: "var(--accent-primary)" } : undefined}
+                        className={`w-5 h-5 ${isAdmin ? 'text-slate-500' : (isEmployee ? 'text-cyan-500' : '')}`}
+                      />
                     </div>
-                    <p className="text-xl font-bold text-gray-900 dark:text-white">{getCurrencySymbol()}{spendByPayment.card.toLocaleString()}</p>
+                    <p className="text-xl font-bold text-gray-900 dark:text-white">{getCurrencySymbol()}{spendByPayment.card.toLocaleString('en-IN')}</p>
                   </motion.div>
                 </div>
               </Card>
@@ -775,13 +832,17 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
               <Card className="p-6 bg-white/80 dark:bg-gray-800 backdrop-blur-sm border-0 shadow-lg">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <HandCoins className={`w-5 h-5 ${isAdmin ? 'text-slate-500' : (isEmployee ? 'text-blue-500' : 'text-purple-500')}`} />
+                    <HandCoins
+                      style={!isAdmin && !isEmployee ? { color: "var(--accent-primary)" } : undefined}
+                      className={`w-5 h-5 ${isAdmin ? 'text-slate-500' : (isEmployee ? 'text-blue-500' : '')}`}
+                    />
                     <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">{isEmployee ? 'Active EMIs' : 'Pending Dues'}</h3>
                   </div>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className={`${isAdmin ? 'text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300' : (isEmployee ? 'text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300' : 'text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300')}`}
+                    style={!isAdmin && !isEmployee ? { color: "var(--accent-primary)" } : undefined}
+                    className={`${isAdmin ? 'text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300' : (isEmployee ? 'text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300' : '')}`}
                     onClick={() => onNavigate('dues')}
                   >
                     View All
@@ -955,9 +1016,9 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
                     <Line
                       type="monotone"
                       dataKey="amount"
-                      stroke={isEmployee ? '#3b82f6' : '#8b5cf6'}
+                      stroke={isEmployee ? '#3b82f6' : 'var(--accent-primary)'}
                       strokeWidth={3}
-                      dot={{ fill: isEmployee ? '#3b82f6' : '#8b5cf6', r: 5 }}
+                      dot={{ fill: isEmployee ? '#3b82f6' : 'var(--accent-primary)', r: 5 }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
@@ -968,12 +1029,16 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
             <Card id="tutorial-reminders" className="p-6 bg-white/80 dark:bg-gray-800 backdrop-blur-sm border-0 shadow-lg mb-8">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <CalendarDays className={`w-5 h-5 ${isEmployee ? 'text-blue-500' : 'text-purple-500'}`} />
+                  <CalendarDays
+                    style={!isEmployee ? { color: "var(--accent-primary)" } : undefined}
+                    className={`w-5 h-5 ${isEmployee ? 'text-blue-500' : ''}`}
+                  />
                   <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Upcoming Reminders</h3>
                 </div>
                 <Button
                   variant="ghost" size="sm"
-                  className={`${isEmployee ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'}`}
+                  style={!isEmployee ? { color: "var(--accent-primary)" } : undefined}
+                  className={`${isEmployee ? 'text-blue-600 dark:text-blue-400' : ''}`}
                   onClick={() => onNavigate('reminders')}
                 >
                   View All <ChevronRight className="w-4 h-4 ml-1" />
@@ -986,13 +1051,26 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
                     return (
                       <div key={r._id} className="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50 border border-gray-100 dark:border-gray-600">
                         <div className="flex items-center gap-3">
-                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isOverdue ? 'bg-red-100 dark:bg-red-900/30' : 'bg-purple-100 dark:bg-purple-900/30'}`}>
-                            <CalendarDays className={`w-4 h-4 ${isOverdue ? 'text-red-500' : 'text-purple-500'}`} />
+                          <div
+                            style={!isOverdue ? {
+                              backgroundColor: "rgba(var(--accent-rgb), 0.15)"
+                            } : undefined}
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center ${isOverdue ? 'bg-red-100 dark:bg-red-900/30' : ''}`}
+                          >
+                            <CalendarDays
+                              style={!isOverdue ? { color: "var(--accent-primary)" } : undefined}
+                              className={`w-4 h-4 ${isOverdue ? 'text-red-500' : ''}`}
+                            />
                           </div>
                           <div>
                             <p className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-1.5">
                               {r.title}
-                              {r.isRecurring && <RepeatIcon className="w-3 h-3 text-purple-400" />}
+                              {r.isRecurring && (
+                                <RepeatIcon
+                                  style={{ color: "var(--accent-primary)" }}
+                                  className="w-3 h-3 opacity-75"
+                                />
+                              )}
                             </p>
                             <p className="text-xs text-gray-500 dark:text-gray-400">
                               {new Date(r.reminderDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
@@ -1000,7 +1078,10 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
                             </p>
                           </div>
                         </div>
-                        <p className={`font-bold text-base ${isOverdue ? 'text-red-500' : 'text-purple-600 dark:text-purple-400'}`}>
+                        <p
+                          style={!isOverdue ? { color: "var(--accent-primary)" } : undefined}
+                          className={`font-bold text-base ${isOverdue ? 'text-red-500' : ''}`}
+                        >
                           {getCurrencySymbol()}{Number(r.amount).toLocaleString()}
                         </p>
                       </div>

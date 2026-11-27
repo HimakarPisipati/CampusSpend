@@ -16,12 +16,12 @@ export function RoadmapPage({ onNavigate, userMode = 'student' }: RoadmapPagePro
       quarter: "Q2 2026",
       status: "Completed",
       title: "The AI Revolution",
-      accent: "from-purple-600 to-indigo-600",
+      accent: "from-[var(--accent-primary)] to-[var(--accent-hover)]",
       items: [
         { 
           title: "AI Receipt Scanner", 
           desc: "OCR-powered extraction of transaction data from photos.", 
-          icon: <Scan className="w-6 h-6 text-purple-500" /> 
+          icon: <Scan className="w-6 h-6 text-[var(--accent-primary)]" /> 
         },
         { 
           title: "CampusSense Chatbot", 
@@ -55,12 +55,12 @@ export function RoadmapPage({ onNavigate, userMode = 'student' }: RoadmapPagePro
       quarter: "Q4 2026",
       status: "Next Up",
       title: "Intelligent Insights",
-      accent: "from-purple-500 to-blue-500",
+      accent: "from-[var(--accent-from)] to-[var(--accent-to)]",
       items: [
         { 
           title: "Voice-Activated Logging", 
           desc: "Add expenses just by speaking to the app.", 
-          icon: <Smartphone className="w-6 h-6 text-purple-500" />,
+          icon: <Smartphone className="w-6 h-6 text-[var(--accent-primary)]" />,
           isNew: true 
         },
         { 
@@ -111,10 +111,10 @@ export function RoadmapPage({ onNavigate, userMode = 'student' }: RoadmapPagePro
   ];
 
   const theme = {
-    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600',
-    text: isEmp ? 'text-blue-600' : 'text-purple-600',
-    bg: isEmp ? 'bg-blue-50' : 'bg-purple-50',
-    border: isEmp ? 'border-blue-100' : 'border-purple-100',
+    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]',
+    text: isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]',
+    bg: isEmp ? 'bg-blue-50' : 'bg-accent-glow-subtle',
+    border: isEmp ? 'border-blue-100' : 'border-accent-glow-subtle',
   };
 
   return (
@@ -130,7 +130,7 @@ export function RoadmapPage({ onNavigate, userMode = 'student' }: RoadmapPagePro
             <span className="font-medium">Back</span>
           </button>
           <div className="flex items-center gap-2">
-            <Rocket className={`w-5 h-5 ${isEmp ? 'text-blue-500' : 'text-purple-500'}`} />
+            <Rocket className={`w-5 h-5 ${isEmp ? 'text-blue-500' : 'text-[var(--accent-primary)]'}`} />
             <span className="font-bold text-gray-900 dark:text-white">Roadmap</span>
           </div>
         </div>

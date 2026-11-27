@@ -23,16 +23,16 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
   const [adminOTP, setAdminOTP] = useState("");
 
   const isEmp = selectedMode === 'employee';
-  const gradient = isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600';
-  const gradientHover = isEmp ? 'hover:from-blue-700 hover:to-cyan-700' : 'hover:from-purple-700 hover:to-blue-700';
-  const iconGradient = isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500';
-  const accentText = isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400';
-  const accentHover = isEmp ? 'hover:text-blue-700 dark:hover:text-blue-300' : 'hover:text-purple-700 dark:hover:text-purple-300';
+  const gradient = isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]';
+  const gradientHover = isEmp ? 'hover:from-blue-700 hover:to-cyan-700' : 'hover:opacity-90';
+  const iconGradient = isEmp ? 'from-blue-500 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]';
+  const accentText = isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--accent-primary)]';
+  const accentHover = isEmp ? 'hover:text-blue-700 dark:hover:text-blue-300' : 'hover:text-[var(--accent-primary)] dark:hover:text-[var(--accent-primary)]';
   const brandName = isEmp ? 'CampusSpend Pro' : 'CampusSpend';
 
-  const focusRing = isEmp ? 'focus:ring-blue-100 dark:focus:ring-blue-900/20' : 'focus:ring-purple-100 dark:focus:ring-purple-900/20';
-  const focusBorder = isEmp ? 'focus:border-blue-500' : 'focus:border-purple-500';
-  const focusIcon = isEmp ? 'group-focus-within:text-blue-500' : 'group-focus-within:text-purple-500';
+  const focusRing = isEmp ? 'focus:ring-blue-100 dark:focus:ring-blue-900/20' : 'focus:ring-accent-glow-subtle dark:focus:ring-[var(--accent-glow)]';
+  const focusBorder = isEmp ? 'focus:border-blue-500' : 'focus:border-[var(--accent-primary)]';
+  const focusIcon = isEmp ? 'group-focus-within:text-blue-500' : 'group-focus-within:text-[var(--accent-primary)]';
 
 
 
@@ -92,7 +92,7 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
 
 
   return (
-    <div className={`min-h-screen relative overflow-hidden bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-purple-50 via-blue-50 to-green-50'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 flex items-start justify-center p-4 pt-20 transition-colors duration-500`}>
+    <div className={`min-h-screen relative overflow-hidden bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-[var(--accent-from)]/10 via-[var(--accent-to)]/5 to-transparent'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 flex items-start justify-center p-4 pt-20 transition-colors duration-500`}>
       
       {/* Back Button - Positioned in the absolute corner */}
       <div className="absolute top-6 left-6 z-50">
@@ -220,12 +220,12 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
                         type="button"
                         onClick={() => setSelectedMode("student")}
                         className={`p-4 rounded-2xl border-2 transition-all flex items-center gap-3 justify-center ${selectedMode === "student"
-                            ? "border-purple-500 bg-purple-50/50 dark:bg-purple-900/30 ring-4 ring-purple-100 dark:ring-purple-900/20"
+                            ? "border-[var(--accent-primary)] bg-accent-glow-subtle/50 dark:bg-accent-glow-subtle ring-4 ring-accent-glow-subtle dark:ring-accent-glow-subtle"
                             : "border-gray-100 dark:border-gray-700 hover:border-gray-200 dark:hover:border-gray-600 bg-gray-50/30 dark:bg-gray-800/50"
                           }`}
                       >
-                        <GraduationCap className={`w-6 h-6 ${selectedMode === "student" ? "text-purple-600 dark:text-purple-400" : "text-gray-400"}`} />
-                        <span className={`font-bold ${selectedMode === "student" ? "text-purple-700 dark:text-purple-300" : "text-gray-500 dark:text-gray-400"}`}>Student</span>
+                        <GraduationCap className={`w-6 h-6 ${selectedMode === "student" ? "text-[var(--accent-primary)]" : "text-gray-400"}`} />
+                        <span className={`font-bold ${selectedMode === "student" ? "text-[var(--accent-primary)] dark:text-[var(--accent-primary)]" : "text-gray-500 dark:text-gray-400"}`}>Student</span>
                       </motion.button>
                       <motion.button
                         whileHover={{ scale: 1.02 }}

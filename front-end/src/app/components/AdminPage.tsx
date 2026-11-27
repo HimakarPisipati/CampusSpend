@@ -313,7 +313,7 @@ export const AdminPage = () => {
             <StatCard 
               title="Platform Volume" 
               value={`₹${(parseInt(stats?.records?.transactions || "0") * 450).toLocaleString()}`} 
-              icon={<Globe className="w-6 h-6 text-purple-400" />}
+              icon={<Globe className="w-6 h-6 text-[var(--accent-primary)]" />}
               trend="+8%"
               trendUp={true}
             />
@@ -489,7 +489,7 @@ export const AdminPage = () => {
                     </td>
                     <td className="px-6 py-4">
                       <span className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase ${
-                        user.user_mode === 'employee' ? 'bg-purple-500/10 text-purple-400' : 'bg-blue-500/10 text-blue-400'
+                        user.user_mode === 'employee' ? 'bg-accent-glow-subtle0/10 text-[var(--accent-primary)]' : 'bg-blue-500/10 text-blue-400'
                       }`}>
                         {user.user_mode}
                       </span>

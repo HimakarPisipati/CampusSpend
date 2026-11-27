@@ -52,18 +52,18 @@ interface SavingsPageProps {
 
 export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
   const isEmployee = userMode === 'employee';
-  const accentGradient = isEmployee ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600';
-  const accentBg = isEmployee ? 'bg-blue-100 dark:bg-blue-900' : 'bg-purple-100 dark:bg-purple-900';
-  const accentBorder = isEmployee ? 'border-blue-300 dark:border-blue-700' : 'border-purple-300 dark:border-purple-700';
+  const accentGradient = isEmployee ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]';
+  const accentBg = isEmployee ? 'bg-blue-100 dark:bg-blue-900' : 'bg-accent-glow-subtle dark:bg-accent-glow-subtle';
+  const accentBorder = isEmployee ? 'border-blue-300 dark:border-blue-700' : 'border-accent-glow-subtle dark:border-accent-glow-subtle';
   const motivBg = isEmployee
     ? 'from-blue-100 to-cyan-100 dark:from-blue-900/30 dark:to-cyan-900/30 border-blue-200 dark:border-blue-800'
-    : 'from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30 border-purple-200 dark:border-purple-800';
-  const motivText = isEmployee ? 'text-blue-900 dark:text-blue-200' : 'text-purple-900 dark:text-purple-200';
+    : 'from-[var(--accent-from)]/15 to-[var(--accent-to)]/10 border-accent-glow-subtle';
+  const motivText = isEmployee ? 'text-blue-900 dark:text-blue-200' : 'text-[var(--accent-primary)]';
   const newGoalHover = isEmployee
     ? 'hover:border-blue-500 dark:hover:border-blue-500 hover:bg-blue-50/50 dark:hover:bg-blue-900/20'
-    : 'hover:border-purple-500 dark:hover:border-purple-500 hover:bg-purple-50/50 dark:hover:bg-purple-900/20';
-  const newGoalIconBg = isEmployee ? 'bg-blue-100 dark:bg-blue-900/30' : 'bg-purple-100 dark:bg-purple-900/30';
-  const newGoalIconColor = isEmployee ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400';
+    : 'hover:border-[var(--accent-primary)] dark:hover:border-[var(--accent-primary)] hover:bg-accent-glow-subtle/50 dark:hover:bg-accent-glow-subtle';
+  const newGoalIconBg = isEmployee ? 'bg-blue-100 dark:bg-blue-900/30' : 'bg-accent-glow-subtle';
+  const newGoalIconColor = isEmployee ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--accent-primary)]';
 
   const [goals, setGoals] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);

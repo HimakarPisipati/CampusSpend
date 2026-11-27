@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { categories } from "../data/mockData";
 import { getTransactions, getBudgets } from "../../api/services";
+import { useAccent } from "../../context/AccentContext";
 
 interface AnalyticsPageProps {
   userMode?: string;
@@ -18,11 +19,12 @@ interface AnalyticsPageProps {
 
 export function AnalyticsPage({ userMode = 'student' }: AnalyticsPageProps) {
   const isEmployee = userMode === 'employee';
-  const headerGradient = isEmployee ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500';
-  const headerLight = isEmployee ? 'text-blue-100' : 'text-purple-100';
-  const spinnerColor = isEmployee ? 'text-blue-600' : 'text-purple-600';
-  const barColor = isEmployee ? '#3b82f6' : '#8b5cf6';
-  const barLightColor = isEmployee ? '#bfdbfe' : '#e9d5ff';
+  const { currentTheme } = useAccent();
+  const headerGradient = isEmployee ? 'from-blue-500 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]';
+  const headerLight = isEmployee ? 'text-blue-100' : 'text-white/80';
+  const spinnerColor = isEmployee ? 'text-blue-600' : 'text-[var(--accent-primary)]';
+  const barColor = isEmployee ? '#3b82f6' : currentTheme.primary;
+  const barLightColor = isEmployee ? '#bfdbfe' : 'rgba(var(--accent-rgb), 0.25)';
 
   const [transactions, setTransactions] = useState<any[]>([]);
   const [totalBudget, setTotalBudget] = useState(0);
@@ -126,7 +128,7 @@ export function AnalyticsPage({ userMode = 'student' }: AnalyticsPageProps) {
 
   const COLORS = isEmployee
     ? ['#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#ec4899', '#14b8a6', '#64748b']
-    : ['#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#ec4899', '#14b8a6', '#64748b'];
+    : [currentTheme.primary, '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#ec4899', '#14b8a6', '#64748b'];
 
   if (loading) {
     return <div className="flex h-[50vh] items-center justify-center"><Loader2 className={`w-8 h-8 animate-spin ${spinnerColor}`} /></div>;

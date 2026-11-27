@@ -4,28 +4,79 @@
 
 /* Hide scrollbar but keep scroll functionality */
 .scrollbar-hide {
-  -ms-overflow-style: none;  /* IE/Edge */
-  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
+
 .scrollbar-hide::-webkit-scrollbar {
-  display: none;             /* Chrome/Safari */
+  display: none;
+  /* Chrome/Safari */
 }
 
 /* Custom Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
 }
+
 .custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #cbd5e0;
   border-radius: 10px;
 }
+
 .dark .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #4a5568;
 }
+
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #a0aec0;
 }
 
+/* Accent Dynamic Theme Helpers */
+.bg-accent-dynamic {
+  background-color: var(--accent-primary) !important;
+}
+
+.text-accent-dynamic {
+  color: var(--accent-primary) !important;
+}
+
+.border-accent-dynamic {
+  border-color: var(--accent-primary) !important;
+}
+
+.hover-bg-accent-dynamic:hover {
+  background-color: var(--accent-hover) !important;
+}
+
+.ring-accent-dynamic {
+  --tw-ring-color: var(--accent-primary) !important;
+}
+
+.glow-accent-dynamic {
+  box-shadow: 0 4px 20px -2px var(--accent-glow) !important;
+}
+
+.gradient-accent-dynamic {
+  background-image: var(--accent-gradient, linear-gradient(135deg, var(--accent-from), var(--accent-to))) !important;
+}
+
+.text-gradient-accent-dynamic {
+  background-image: var(--accent-gradient, linear-gradient(135deg, var(--accent-from), var(--accent-to))) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+.bg-accent-glow-subtle {
+  background-color: rgba(var(--accent-rgb), 0.1) !important;
+}
+
+.border-accent-glow-subtle {
+  border-color: rgba(var(--accent-rgb), 0.25) !important;
+}

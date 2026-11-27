@@ -77,14 +77,10 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
-  // ✅ Dynamic tab title + favicon based on mode
+  // ✅ Dynamic tab title based on mode
   useEffect(() => {
     const isEmployee = userMode === "employee";
     document.title = isEmployee ? "CampusSpend Pro" : "CampusSpend";
-    const favicon = document.getElementById("favicon") as HTMLLinkElement | null;
-    if (favicon) {
-      favicon.href = isEmployee ? "/logo-employee.png" : "/logo-student.png";
-    }
   }, [userMode]);
 
   const protectedPages = [

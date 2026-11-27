@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
+import { AccentColorPicker } from "./ui/AccentColorPicker";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import {
@@ -126,7 +127,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
 
   const contactMethods = [
     {
-      icon: <Mail className={`w-6 h-6 ${isEmp ? 'text-blue-600' : 'text-purple-600'}`} />,
+      icon: <Mail className={`w-6 h-6 ${isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]'}`} />,
       title: "Email Us",
       value: "campusspend@gmail.com",
       description: "Our support team usually responds within 24 hours.",
@@ -142,7 +143,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
   ];
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-purple-50 via-blue-50 to-green-50'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300`}>
+    <div className={`min-h-screen bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-[var(--accent-from)]/10 via-[var(--accent-to)]/5 to-transparent'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300`}>
       {/* Navbar */}
       <nav className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800 transition-colors">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -159,10 +160,10 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
               </Button>
               <div className="h-6 w-px bg-gray-300 dark:bg-gray-700" />
               <div className="flex items-center gap-2">
-                <div className={`w-8 h-8 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500'} rounded-lg flex items-center justify-center`}>
+                <div className={`w-8 h-8 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]'} rounded-lg flex items-center justify-center`}>
                   <Wallet className="w-5 h-5 text-white" />
                 </div>
-                <span className={`text-lg font-bold bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} bg-clip-text text-transparent`}>
+                <span className={`text-lg font-bold bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]'} bg-clip-text text-transparent`}>
                   {isEmp ? 'CampusSpend Pro' : 'CampusSpend'}
                 </span>
               </div>
@@ -174,6 +175,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
             >
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
+            <AccentColorPicker align="right" />
           </div>
         </div>
       </nav>
@@ -192,7 +194,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
 
         {/* Decorative elements */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-          <div className={`absolute -top-24 -left-24 w-96 h-96 ${isEmp ? 'bg-blue-500/10' : 'bg-purple-500/10'} rounded-full blur-3xl`}></div>
+          <div className={`absolute -top-24 -left-24 w-96 h-96 ${isEmp ? 'bg-blue-500/10' : 'bg-accent-glow-subtle0/10'} rounded-full blur-3xl`}></div>
           <div className={`absolute -bottom-24 -right-24 w-96 h-96 ${isEmp ? 'bg-cyan-500/10' : 'bg-blue-500/10'} rounded-full blur-3xl`}></div>
         </div>
       </section>
@@ -213,7 +215,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                       </div>
                       <div>
                         <h3 className="font-bold text-gray-900 dark:text-white mb-1">{method.title}</h3>
-                        <a href={method.link} className={`${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'} font-medium hover:underline block mb-1`}>
+                        <a href={method.link} className={`${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--accent-primary)]'} font-medium hover:underline block mb-1`}>
                           {method.value}
                         </a>
                         <p className="text-sm text-gray-600 dark:text-gray-400">{method.description}</p>
@@ -223,10 +225,10 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                 ))}
               </div>
 
-              <Card className={`p-8 border-0 shadow-lg bg-gradient-to-br ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} text-white overflow-hidden relative group`}>
+              <Card className={`p-8 border-0 shadow-lg bg-gradient-to-br ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]'} text-white overflow-hidden relative group`}>
                 <div className="relative z-10">
                   <h3 className="text-xl font-bold mb-4">Connect on Social</h3>
-                  <p className={`${isEmp ? 'text-blue-50' : 'text-purple-50'} mb-6 text-sm`}>Follow us for financial tips, updates, and student stories.</p>
+                  <p className={`${isEmp ? 'text-blue-50' : 'text-[var(--accent-primary)]'} mb-6 text-sm`}>Follow us for financial tips, updates, and student stories.</p>
                   <div className="flex gap-4">
                     <a href="#" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/40 transition-colors">
                       <Linkedin className="w-5 h-5" />
@@ -256,7 +258,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                     onClick={() => setActiveTab("send")}
                     className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${
                       activeTab === "send"
-                        ? `bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} text-white shadow-md`
+                        ? `bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]'} text-white shadow-md`
                         : "text-gray-600 dark:text-gray-400 hover:bg-white dark:hover:bg-gray-700"
                     }`}
                   >
@@ -266,7 +268,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                     onClick={() => setActiveTab("tickets")}
                     className={`px-6 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 ${
                       activeTab === "tickets"
-                        ? `bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} text-white shadow-md`
+                        ? `bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]'} text-white shadow-md`
                         : "text-gray-600 dark:text-gray-400 hover:bg-white dark:hover:bg-gray-700"
                     }`}
                   >
@@ -282,13 +284,13 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                 {activeTab === "tickets" ? (
                   <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
                     <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                      <Shield className={`w-6 h-6 ${isEmp ? 'text-blue-600' : 'text-purple-600'}`} />
+                      <Shield className={`w-6 h-6 ${isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]'}`} />
                       Support History
                     </h2>
                     
                     {isLoadingTickets ? (
                       <div className="py-12 flex justify-center">
-                        <div className={`w-10 h-10 border-4 ${isEmp ? 'border-blue-500/20 border-t-blue-500' : 'border-purple-500/20 border-t-purple-500'} rounded-full animate-spin`}></div>
+                        <div className={`w-10 h-10 border-4 ${isEmp ? 'border-blue-500/20 border-t-blue-500' : 'border-[var(--accent-primary)]/20 border-t-[var(--accent-primary)]'} rounded-full animate-spin`}></div>
                       </div>
                     ) : (myTickets || []).length === 0 ? (
                       <div className="py-12 text-center text-gray-500">
@@ -298,7 +300,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                     ) : (
                       <div className="space-y-4 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
                         {(myTickets || []).map((ticket) => (
-                          <div key={ticket.id} className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700 hover:border-purple-500/30 transition-all">
+                          <div key={ticket.id} className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700 hover:border-[var(--accent-primary)]/30 transition-all">
                             <div className="flex justify-between items-start mb-3">
                               <div className="flex items-center gap-2">
                                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
@@ -313,10 +315,10 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                             <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">{ticket.message}</p>
                             
                             {ticket.admin_response && (
-                              <div className={`p-4 rounded-xl ${isEmp ? 'bg-blue-500/5 border-blue-500/10' : 'bg-purple-500/5 border-purple-500/10'} border mt-2 animate-in slide-in-from-top-2 duration-300`}>
+                              <div className={`p-4 rounded-xl ${isEmp ? 'bg-blue-500/5 border-blue-500/10' : 'bg-accent-glow-subtle0/5 border-[var(--accent-primary)]/10'} border mt-2 animate-in slide-in-from-top-2 duration-300`}>
                                 <div className="flex items-center gap-2 mb-2">
-                                  <Shield className={`w-3 h-3 ${isEmp ? 'text-blue-500' : 'text-purple-500'}`} />
-                                  <span className={`text-[10px] font-bold uppercase ${isEmp ? 'text-blue-500' : 'text-purple-500'}`}>Support Team Response</span>
+                                  <Shield className={`w-3 h-3 ${isEmp ? 'text-blue-500' : 'text-[var(--accent-primary)]'}`} />
+                                  <span className={`text-[10px] font-bold uppercase ${isEmp ? 'text-blue-500' : 'text-[var(--accent-primary)]'}`}>Support Team Response</span>
                                 </div>
                                 <p className="text-sm text-gray-800 dark:text-gray-200 italic">"{ticket.admin_response}"</p>
                               </div>
@@ -346,7 +348,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                 ) : (
                   <>
                     <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                      <MessageSquare className={`w-6 h-6 ${isEmp ? 'text-blue-600' : 'text-purple-600'}`} />
+                      <MessageSquare className={`w-6 h-6 ${isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]'}`} />
                       Send a Message
                     </h2>
                     <form onSubmit={handleSubmit} className="space-y-6">
@@ -356,7 +358,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                           <Input
                             required
                             placeholder="Rahul Kumar"
-                            className="h-12 bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-700 focus:border-purple-500"
+                            className="h-12 bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-700 focus:border-[var(--accent-primary)]"
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           />
@@ -368,7 +370,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                             type="email"
                             readOnly={isLoggedIn}
                             placeholder="name@email.com"
-                            className={`h-12 ${isLoggedIn ? 'bg-gray-100 dark:bg-gray-800/50 cursor-not-allowed text-gray-500' : 'bg-gray-50 dark:bg-gray-700/50'} border-gray-200 dark:border-gray-700 focus:border-purple-500`}
+                            className={`h-12 ${isLoggedIn ? 'bg-gray-100 dark:bg-gray-800/50 cursor-not-allowed text-gray-500' : 'bg-gray-50 dark:bg-gray-700/50'} border-gray-200 dark:border-gray-700 focus:border-[var(--accent-primary)]`}
                             value={formData.email}
                             onChange={(e) => !isLoggedIn && setFormData({ ...formData, email: e.target.value })}
                           />
@@ -381,7 +383,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                       <div className="space-y-2">
                         <label className="text-sm font-semibold text-gray-700 dark:text-gray-300 ml-1">Subject</label>
                         <select
-                          className="w-full h-12 px-3 rounded-md bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-700 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-sm outline-none transition-all dark:text-white [color-scheme:light] dark:[color-scheme:dark]"
+                          className="w-full h-12 px-3 rounded-md bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-700 focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-glow)]/20 text-sm outline-none transition-all dark:text-white [color-scheme:light] dark:[color-scheme:dark]"
                           value={formData.subject}
                           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         >
@@ -398,7 +400,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                         <Textarea
                           required
                           placeholder="How can we help you today?"
-                          className="min-h-[160px] bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-700 focus:border-purple-500"
+                          className="min-h-[160px] bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-700 focus:border-[var(--accent-primary)]"
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         />
@@ -407,7 +409,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
                       <Button
                         type="submit"
                         disabled={isSubmitting}
-                        className={`w-full h-14 bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 shadow-blue-500/25' : 'from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-purple-500/25'} text-lg font-bold shadow-lg`}
+                        className={`w-full h-14 bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 shadow-blue-500/25' : 'from-[var(--accent-primary)] to-[var(--accent-hover)] hover:opacity-90 shadow-accent-glow-subtle'} text-lg font-bold shadow-lg`}
                       >
                         {isSubmitting ? (
                           <div className="flex items-center gap-2">
@@ -436,7 +438,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="flex justify-center items-center gap-2 mb-4">
-              <div className={`w-8 h-8 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500'} rounded-lg flex items-center justify-center`}>
+              <div className={`w-8 h-8 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]'} rounded-lg flex items-center justify-center`}>
                 <Wallet className="w-5 h-5 text-white" />
               </div>
               <span className="font-bold text-white">{isEmp ? 'CampusSpend Pro' : 'CampusSpend'}</span>

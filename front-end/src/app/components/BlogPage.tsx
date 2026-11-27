@@ -16,11 +16,11 @@ export function BlogPage({ onNavigate, userMode = 'student' }: BlogPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
   const theme = {
-    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600',
-    text: isEmp ? 'text-blue-600' : 'text-purple-600',
-    bg: isEmp ? 'bg-blue-50' : 'bg-purple-50',
-    border: isEmp ? 'border-blue-100' : 'border-purple-100',
-    accent: isEmp ? 'text-blue-500' : 'text-purple-500'
+    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]',
+    text: isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]',
+    bg: isEmp ? 'bg-blue-50' : 'bg-accent-glow-subtle',
+    border: isEmp ? 'border-blue-100' : 'border-accent-glow-subtle',
+    accent: isEmp ? 'text-blue-500' : 'text-[var(--accent-primary)]'
   };
 
   // Filter posts based on selected category
@@ -40,7 +40,7 @@ export function BlogPage({ onNavigate, userMode = 'student' }: BlogPageProps) {
     <div className="min-h-screen bg-slate-50 dark:bg-gray-950 transition-colors duration-500 overflow-x-hidden">
       {/* Background Decorative Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className={`absolute -top-20 -right-20 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] animate-pulse`}></div>
+        <div className={`absolute -top-20 -right-20 w-96 h-96 bg-accent-glow-subtle0/10 rounded-full blur-[100px] animate-pulse`}></div>
         <div className={`absolute -bottom-20 -left-20 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] animate-pulse delay-700`}></div>
       </div>
 
@@ -161,7 +161,7 @@ export function BlogPage({ onNavigate, userMode = 'student' }: BlogPageProps) {
                          <span className="opacity-30">|</span>
                          <span>{post.date}</span>
                       </div>
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-purple-500 transition-colors duration-300 leading-tight">
+                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-[var(--accent-primary)] transition-colors duration-300 leading-tight">
                         {post.title}
                       </h3>
                       <p className="text-gray-500 dark:text-gray-400 mb-8 leading-relaxed">

@@ -123,7 +123,7 @@ export function ChatPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[var(--accent-from)] to-[var(--accent-to)] flex items-center justify-center shadow-lg shadow-indigo-500/20">
             <Bot className="w-6 h-6 text-white" />
           </div>
           <div>
@@ -156,7 +156,7 @@ export function ChatPage() {
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-sm ${
                     msg.role === "user" 
                       ? "bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600" 
-                      : "bg-purple-100 dark:bg-purple-900/30 text-purple-600"
+                      : "bg-accent-glow-subtle text-[var(--accent-primary)]"
                   }`}>
                     {msg.role === "user" ? <User size={16} /> : <Bot size={16} />}
                   </div>
@@ -178,9 +178,9 @@ export function ChatPage() {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start">
               <div className="bg-white dark:bg-gray-900 p-4 rounded-2xl rounded-tl-none border border-gray-100 dark:border-gray-700 shadow-sm">
                 <div className="flex gap-1">
-                  <span className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" />
-                  <span className="w-2 h-2 bg-purple-400 rounded-full animate-bounce delay-100" />
-                  <span className="w-2 h-2 bg-purple-400 rounded-full animate-bounce delay-200" />
+                  <span className="w-2 h-2 bg-[var(--accent-primary)] rounded-full animate-bounce" />
+                  <span className="w-2 h-2 bg-[var(--accent-primary)] rounded-full animate-bounce delay-100" />
+                  <span className="w-2 h-2 bg-[var(--accent-primary)] rounded-full animate-bounce delay-200" />
                 </div>
               </div>
             </motion.div>
@@ -206,7 +206,7 @@ export function ChatPage() {
             <Button 
               onClick={() => handleSend(input)} 
               disabled={!input.trim() || isLoading}
-              className="w-12 h-12 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-lg shadow-indigo-500/25 shrink-0"
+              className="w-12 h-12 rounded-xl bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] hover:from-indigo-600 hover:opacity-90 text-white shadow-lg shadow-indigo-500/25 shrink-0"
             >
               <Send size={18} />
             </Button>

@@ -65,12 +65,12 @@ export function MobileAppPage({ onNavigate, userMode = 'student' }: MobileAppPag
   };
 
   const theme = {
-    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600',
-    text: isEmp ? 'text-blue-600' : 'text-purple-600',
-    bg: isEmp ? 'bg-blue-50' : 'bg-purple-50',
-    border: isEmp ? 'border-blue-100' : 'border-purple-100',
-    icon: isEmp ? 'text-blue-500' : 'text-purple-500',
-    badge: isEmp ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'
+    gradient: isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]',
+    text: isEmp ? 'text-blue-600' : 'text-[var(--accent-primary)]',
+    bg: isEmp ? 'bg-blue-50' : 'bg-accent-glow-subtle',
+    border: isEmp ? 'border-blue-100' : 'border-accent-glow-subtle',
+    icon: isEmp ? 'text-blue-500' : 'text-[var(--accent-primary)]',
+    badge: isEmp ? 'bg-blue-100 text-blue-700' : 'bg-accent-glow-subtle text-[var(--accent-primary)]'
   };
 
   const features = [
@@ -205,7 +205,7 @@ export function MobileAppPage({ onNavigate, userMode = 'student' }: MobileAppPag
                       <Apple className="w-4 h-4 opacity-50" />
                       <span className="text-xs font-bold text-gray-400">Download for iOS</span>
                     </Button>
-                    <div className="absolute -top-2 -right-1 bg-purple-500 text-white text-[8px] font-bold px-2 py-0.5 rounded-full shadow-lg">
+                    <div className="absolute -top-2 -right-1 bg-accent-glow-subtle0 text-white text-[8px] font-bold px-2 py-0.5 rounded-full shadow-lg">
                       Soon
                     </div>
                   </div>
@@ -283,7 +283,7 @@ export function MobileAppPage({ onNavigate, userMode = 'student' }: MobileAppPag
 
         {/* Global Access */}
         <section className="max-w-4xl mx-auto px-4 text-center py-20">
-          <div className={`w-20 h-20 bg-gradient-to-br ${theme.gradient} rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-xl shadow-purple-500/20`}>
+          <div className={`w-20 h-20 bg-gradient-to-br ${theme.gradient} rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-xl shadow-accent-glow-subtle`}>
             <Globe className="w-10 h-10 text-white" />
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">

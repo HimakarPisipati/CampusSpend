@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
+import { AccentColorPicker } from "./ui/AccentColorPicker";
+import { useAccent } from "../../context/AccentContext";
 import {
   Wallet,
   PieChart,
@@ -65,12 +67,6 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
     // Update browser tab title based on mode
     document.title = isEmp ? "CampusSpend Pro" : "CampusSpend";
 
-    // Update favicon based on mode
-    const favicon = document.getElementById("favicon") as HTMLLinkElement;
-    if (favicon) {
-      favicon.href = isEmp ? "/logo-employee.png" : "/logo-student.png";
-    }
-
     if (isDark) {
 
 
@@ -85,7 +81,7 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
 
   const studentFeatures = [
     {
-      icon: <ScanLine className="w-8 h-8 text-purple-500" />,
+      icon: <ScanLine className="w-8 h-8" style={{ color: "var(--accent-primary)" }} />,
       title: "AI Receipt Scanner",
       description: "Snap a photo and let CampusSense extract amounts, merchants, and items instantly."
     },
@@ -221,7 +217,12 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
 
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-purple-50 via-blue-50 to-green-50'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300`}>
+    <div
+      style={!isEmp ? {
+        backgroundImage: `linear-gradient(to bottom right, rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.02), transparent)`
+      } : undefined}
+      className={`min-h-screen ${isEmp ? 'bg-gradient-to-br from-blue-50 via-cyan-50 to-green-50' : ''} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300`}
+    >
       {/* Navbar */}
       <nav className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -229,10 +230,22 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
             {/* Logo Section */}
             <div className="flex-1 flex items-center">
               <div className="flex items-center gap-2">
-                <div className={`w-10 h-10 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500'} rounded-xl flex items-center justify-center`}>
+                <div
+                  style={!isEmp ? {
+                    background: "var(--accent-gradient, linear-gradient(135deg, var(--accent-from), var(--accent-to)))"
+                  } : undefined}
+                  className={`w-10 h-10 ${isEmp ? 'bg-gradient-to-br from-blue-500 to-cyan-500' : ''} rounded-xl flex items-center justify-center`}
+                >
                   <Wallet className="w-6 h-6 text-white" />
                 </div>
-                <span className={`text-xl font-bold bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} bg-clip-text text-transparent`}>
+                <span
+                  style={!isEmp ? {
+                    backgroundImage: "var(--accent-gradient, linear-gradient(135deg, var(--accent-from), var(--accent-to)))",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent"
+                  } : undefined}
+                  className={`text-xl font-bold ${isEmp ? 'bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent' : 'bg-clip-text text-transparent'}`}
+                >
                   {isEmp ? 'CampusSpend Pro' : 'CampusSpend'}
                 </span>
               </div>
@@ -253,8 +266,12 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
               <div className="flex items-center bg-gray-100 dark:bg-gray-800 rounded-full p-0.5">
                 <button
                   onClick={() => updateLandingMode('student')}
+                  style={!isEmp ? {
+                    backgroundColor: "var(--accent-primary)",
+                    boxShadow: "0 2px 8px var(--accent-glow)"
+                  } : undefined}
                   className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${!isEmp
-                    ? 'bg-purple-600 text-white shadow-sm'
+                    ? 'text-white'
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
                     }`}
                 >
@@ -282,6 +299,9 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
                 {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </button>
 
+              {/* Accent Color Picker */}
+              <AccentColorPicker align="right" />
+
               <Button
                 variant="ghost"
                 onClick={() => onNavigate('login')}
@@ -291,7 +311,11 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
               </Button>
               <Button
                 onClick={() => onNavigate('signup')}
-                className={`bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700' : 'from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700'}`}
+                style={{
+                  background: 'linear-gradient(135deg, var(--accent-from), var(--accent-to))',
+                  boxShadow: '0 4px 14px var(--accent-glow)'
+                }}
+                className="text-white font-medium hover:opacity-95 transition-all shadow-md active:scale-95"
               >
                 Get Started
               </Button>
@@ -309,13 +333,22 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
               {isEmp ? 'Manage your salary.' : 'Track every rupee.'}
               <br />
-              <span className={`bg-gradient-to-r ${isEmp ? 'from-blue-600 via-cyan-600 to-green-600' : 'from-purple-600 via-blue-600 to-green-600'} bg-clip-text text-transparent`}>
+              <span
+                style={{
+                  backgroundImage: isEmp
+                    ? 'linear-gradient(135deg, #2563EB, #06B6D4, #10B981)'
+                    : 'linear-gradient(135deg, var(--accent-from), var(--accent-to), #10B981)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+                className="bg-clip-text text-transparent"
+              >
                 Master every budget.
               </span>
             </h1>
 
             <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto">
-              Experience the future of finance with <strong className={isEmp ? "text-blue-600 dark:text-blue-400" : "text-purple-600 dark:text-purple-400"}>CampusSense</strong>.
+              Experience the future of finance with <strong style={{ color: isEmp ? '#2563EB' : 'var(--accent-primary)' }}>CampusSense</strong>.
               Scan bills instantly, chat with your expenses, and build better habits with AI-powered predictions.
             </p>
 
@@ -323,7 +356,15 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
               <Button
                 size="lg"
                 onClick={() => onNavigate('demo-login')}
-                className={`bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700' : 'from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700'} text-lg px-8 h-14`}
+                style={{
+                  background: isEmp
+                    ? 'linear-gradient(135deg, #2563EB, #06B6D4)'
+                    : 'linear-gradient(135deg, var(--accent-from), var(--accent-to))',
+                  boxShadow: isEmp
+                    ? '0 8px 24px rgba(37, 99, 235, 0.35)'
+                    : '0 8px 24px var(--accent-glow)'
+                }}
+                className="text-lg px-8 h-14 text-white font-semibold hover:opacity-95 hover:scale-105 transition-all shadow-xl"
               >
                 Try Demo
                 <ArrowRight className="w-5 h-5 ml-2" />
@@ -348,7 +389,10 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
                 <span>Secure & Private</span>
               </div>
               <div className="flex items-center gap-2">
-                <Target className={`w-5 h-5 ${isEmp ? 'text-blue-500' : 'text-purple-500'}`} />
+                <Target
+                  style={!isEmp ? { color: "var(--accent-primary)" } : undefined}
+                  className={`w-5 h-5 ${isEmp ? 'text-blue-500' : ''}`}
+                />
                 <span>{isEmp ? 'Professional Grade' : 'Student Focused'}</span>
               </div>
             </div>
@@ -356,8 +400,18 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
         </div>
 
         {/* Decorative gradients */}
-        <div className={`absolute top-0 left-1/4 w-96 h-96 ${isEmp ? 'bg-blue-300 dark:bg-blue-800' : 'bg-purple-300 dark:bg-purple-800'} rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-20 animate-pulse`}></div>
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-300 dark:bg-blue-800 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-20 animate-pulse delay-1000"></div>
+        <div
+          style={{
+            backgroundColor: isEmp ? "rgba(37, 99, 235, 0.25)" : "rgba(var(--accent-rgb), 0.25)"
+          }}
+          className="absolute top-0 left-1/4 w-96 h-96 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-20 animate-pulse"
+        ></div>
+        <div
+          style={{
+            backgroundColor: isEmp ? "rgba(6, 182, 212, 0.2)" : "rgba(var(--accent-rgb), 0.2)"
+          }}
+          className="absolute top-0 right-1/4 w-96 h-96 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-20 animate-pulse delay-1000"
+        ></div>
       </section>
 
       {/* Features Section */}
@@ -395,7 +449,13 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className={`py-20 bg-gradient-to-br ${isEmp ? 'from-blue-50 to-cyan-50' : 'from-purple-50 to-blue-50'} dark:from-gray-950 dark:to-gray-900 transition-colors`}>
+      <section
+        id="testimonials"
+        style={!isEmp ? {
+          backgroundImage: `linear-gradient(to bottom right, rgba(var(--accent-rgb), 0.05), rgba(var(--accent-rgb), 0.01))`
+        } : undefined}
+        className={`py-20 ${isEmp ? 'bg-gradient-to-br from-blue-50 to-cyan-50' : ''} dark:from-gray-950 dark:to-gray-900 transition-colors`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
@@ -425,8 +485,11 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
                       setIsReviewModalOpen(true);
                     }
                   }}
-
-                  className={`border-2 ${isEmp ? 'border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400' : 'border-purple-200 dark:border-purple-800 text-purple-600 dark:text-purple-400'} hover:bg-white dark:hover:bg-gray-800`}
+                  style={!isEmp ? {
+                    borderColor: "rgba(var(--accent-rgb), 0.3)",
+                    color: "var(--accent-primary)"
+                  } : undefined}
+                  className={`border-2 ${isEmp ? 'border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400' : ''} hover:bg-white dark:hover:bg-gray-800`}
                 >
                   Write a Review
                 </Button>
@@ -469,7 +532,11 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
                       <Button
                         type="submit"
                         disabled={submitting}
-                        className={`w-full bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'}`}
+                        style={!isEmp ? {
+                          background: "var(--accent-gradient, linear-gradient(135deg, var(--accent-from), var(--accent-to)))",
+                          boxShadow: "0 4px 14px var(--accent-glow)"
+                        } : undefined}
+                        className={`w-full ${isEmp ? 'bg-gradient-to-r from-blue-600 to-cyan-600' : ''} text-white font-medium`}
                       >
                         {submitting ? "Submitting..." : (editingReview ? "Update Review" : "Submit Review")}
                       </Button>
@@ -485,7 +552,8 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
                   <Button
                     variant="ghost"
                     onClick={() => setIsAllReviewsModalOpen(true)}
-                    className={`${isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400'} font-semibold hover:bg-white/50 dark:hover:bg-gray-800/50`}
+                    style={!isEmp ? { color: "var(--accent-primary)" } : undefined}
+                    className={`${isEmp ? 'text-blue-600 dark:text-blue-400' : ''} font-semibold hover:bg-white/50 dark:hover:bg-gray-800/50`}
                   >
                     See All Reviews ({reviews.length})
                   </Button>
@@ -598,11 +666,25 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
       {/* Mobile App Promotion */}
       <section className="py-20 bg-white dark:bg-gray-900 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`rounded-[2.5rem] bg-gradient-to-br ${isEmp ? 'from-blue-50 to-cyan-50 dark:from-blue-900/30 dark:to-cyan-900/30' : 'from-purple-50 to-blue-50 dark:from-purple-900/30 dark:to-blue-900/30'} p-12 md:p-20 flex flex-col md:flex-row items-center justify-between gap-16`}>
+          <div
+            style={!isEmp ? {
+              backgroundImage: `linear-gradient(to bottom right, rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.02))`
+            } : undefined}
+            className={`rounded-[2.5rem] ${isEmp ? 'bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/30 dark:to-cyan-900/30' : 'bg-gray-50/50 dark:bg-gray-800/40'} p-12 md:p-20 flex flex-col md:flex-row items-center justify-between gap-16`}
+          >
             <div className="md:w-1/2">
               <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-8">
                 Download CampusSpend <br />
-                <span className={`bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} bg-clip-text text-transparent`}>For Mobile</span>
+                <span
+                  style={!isEmp ? {
+                    backgroundImage: "var(--accent-gradient, linear-gradient(135deg, var(--accent-from), var(--accent-to)))",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent"
+                  } : undefined}
+                  className={`${isEmp ? 'bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent' : 'bg-clip-text text-transparent'}`}
+                >
+                  For Mobile
+                </span>
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 leading-relaxed max-w-xl">
                 Get the CampusSpend app to log expenses, track your budget, and stay on top of your finances anytime, anywhere. Download now for a seamless mobile experience.
@@ -610,14 +692,23 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
               <div className="flex flex-wrap gap-4">
                 <Button
                   onClick={() => onNavigate('mobile-app')}
-                  className={`rounded-2xl h-14 px-10 text-lg bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} text-white shadow-xl transition-transform hover:scale-105`}
+                  style={!isEmp ? {
+                    background: "var(--accent-gradient, linear-gradient(135deg, var(--accent-from), var(--accent-to)))",
+                    boxShadow: "0 8px 24px var(--accent-glow)"
+                  } : undefined}
+                  className={`rounded-2xl h-14 px-10 text-lg ${isEmp ? 'bg-gradient-to-r from-blue-600 to-cyan-600' : ''} text-white shadow-xl transition-transform hover:scale-105`}
                 >
                   Download Now
                 </Button>
               </div>
             </div>
             <div className="md:w-1/2 relative flex justify-end">
-              <div className={`absolute -inset-10 bg-gradient-to-r ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500'} rounded-full blur-[100px] opacity-10 animate-pulse`}></div>
+              <div
+                style={!isEmp ? {
+                  backgroundColor: "var(--accent-primary)"
+                } : undefined}
+                className={`absolute -inset-10 ${isEmp ? 'bg-gradient-to-r from-blue-500 to-cyan-500' : ''} rounded-full blur-[100px] opacity-10 animate-pulse`}
+              ></div>
               <img
                 src="/mobile-app-mockup.png"
                 alt="Mobile App"
@@ -629,12 +720,17 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
       </section>
 
       {/* CTA Section */}
-      <section className={`py-20 bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} text-white`}>
+      <section
+        style={!isEmp ? {
+          background: "var(--accent-gradient, linear-gradient(135deg, var(--accent-from), var(--accent-to)))"
+        } : undefined}
+        className={`py-20 ${isEmp ? 'bg-gradient-to-r from-blue-600 to-cyan-600' : ''} text-white`}
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl lg:text-4xl font-bold mb-6">
             {isEmp ? 'Ready to master your professional finances?' : 'Ready to take control of your money?'}
           </h2>
-          <p className={`text-xl mb-10 ${isEmp ? 'text-blue-100' : 'text-purple-100'}`}>
+          <p className="text-xl mb-10 text-white/90">
             {isEmp
               ? 'Join CampusSpend Pro and track salary, EMIs, and investments'
               : 'Join CampusSpend today and start your journey to smarter spending'
@@ -644,7 +740,8 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
             <Button
               size="lg"
               onClick={() => onNavigate('signup')}
-              className={`bg-white ${isEmp ? 'text-blue-600' : 'text-purple-600'} hover:bg-gray-100 text-lg px-8 h-14`}
+              style={!isEmp ? { color: "var(--accent-primary)" } : undefined}
+              className={`bg-white ${isEmp ? 'text-blue-600' : ''} hover:bg-gray-100 text-lg px-8 h-14 shadow-lg`}
             >
               Get Started Free
             </Button>
@@ -668,7 +765,12 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className={`w-8 h-8 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500'} rounded-lg flex items-center justify-center`}>
+                <div
+                  style={!isEmp ? {
+                    background: "var(--accent-gradient, linear-gradient(135deg, var(--accent-from), var(--accent-to)))"
+                  } : undefined}
+                  className={`w-8 h-8 ${isEmp ? 'bg-gradient-to-br from-blue-500 to-cyan-500' : ''} rounded-lg flex items-center justify-center`}
+                >
                   <Wallet className="w-5 h-5 text-white" />
                 </div>
                 <span className="font-bold text-white">{isEmp ? 'CampusSpend Pro' : 'CampusSpend'}</span>

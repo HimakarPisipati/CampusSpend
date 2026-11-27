@@ -20,28 +20,31 @@ async function sendOtpEmail(toEmail, otp, userName) {
         to: [{ email: toEmail }],
         subject: "Your CampusSpend Verification Code",
         htmlContent: `
-        <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 40px 20px;">
-          <div style="text-align: center; margin-bottom: 30px;">
-            <div style="display: inline-block; background: linear-gradient(135deg, #8b5cf6, #3b82f6); padding: 12px; border-radius: 16px;">
-              <span style="font-size: 28px; color: white; font-weight: bold;">💰</span>
+        <div style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 40px 24px; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);">
+          <div style="text-align: center; margin-bottom: 32px;">
+            <div style="display: inline-block; background: linear-gradient(135deg, #4f46e5, #3b82f6); padding: 14px; border-radius: 12px; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);">
+              <span style="font-size: 24px; color: white; font-weight: bold; line-height: 1;">🔒</span>
             </div>
-            <h1 style="color: #1f2937; margin-top: 16px; font-size: 24px;">CampusSpend</h1>
+            <h1 style="color: #111827; margin-top: 20px; font-size: 24px; font-weight: 700; letter-spacing: -0.5px;">CampusSpend Security</h1>
           </div>
           
-          <p style="color: #4b5563; font-size: 16px;">Hi ${userName || "there"},</p>
-          <p style="color: #4b5563; font-size: 16px;">Your verification code is:</p>
+          <p style="color: #374151; font-size: 16px; line-height: 1.6;">Dear ${userName || "User"},</p>
+          <p style="color: #374151; font-size: 16px; line-height: 1.6;">Please use the following One-Time Password (OTP) to securely verify your CampusSpend account:</p>
           
-          <div style="background: #f3f4f6; border-radius: 12px; padding: 24px; text-align: center; margin: 24px 0;">
-            <span style="font-size: 36px; font-weight: bold; letter-spacing: 8px; color: #1f2937;">${otp}</span>
+          <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; text-align: center; margin: 28px 0;">
+            <span style="font-size: 38px; font-weight: 800; letter-spacing: 12px; color: #1e293b;">${otp}</span>
           </div>
           
-          <p style="color: #6b7280; font-size: 14px;">This code expires in <strong>10 minutes</strong>.</p>
-          <p style="color: #6b7280; font-size: 14px;">If you didn't request this, please ignore this email.</p>
+          <p style="color: #475569; font-size: 14px; line-height: 1.6;">For your security, this code will expire in <strong>10 minutes</strong>.</p>
+          <p style="color: #475569; font-size: 14px; line-height: 1.6;">If you did not initiate this request, please ignore this email or contact our support team immediately.</p>
           
-          <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 30px 0;" />
-          <p style="color: #9ca3af; font-size: 12px; text-align: center;">CampusSpend — Student Expense Tracker</p>
+          <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 32px 0;" />
+          <div style="text-align: center;">
+            <p style="color: #94a3b8; font-size: 12px; margin-bottom: 4px;">CampusSpend &copy; ${new Date().getFullYear()}</p>
+            <p style="color: #94a3b8; font-size: 12px;">Empowering Your Financial Journey</p>
+          </div>
         </div>
-                `,
+        `,
       }),
     });
 
@@ -84,29 +87,34 @@ async function sendReminderEmail(toEmail, userName, title, amount, description, 
         to: [{ email: toEmail }],
         subject: `⏰ Reminder: ${title} — ₹${Number(amount).toLocaleString()}`,
         htmlContent: `
-        <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 500px; margin: 0 auto; padding: 40px 20px;">
-          <div style="text-align: center; margin-bottom: 30px;">
-            <div style="display: inline-block; background: linear-gradient(135deg, #8b5cf6, #3b82f6); padding: 12px; border-radius: 16px;">
-              <span style="font-size: 28px; color: white; font-weight: bold;">📅</span>
+        <div style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 40px 24px; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);">
+          <div style="text-align: center; margin-bottom: 32px;">
+            <div style="display: inline-block; background: linear-gradient(135deg, #4f46e5, #3b82f6); padding: 14px; border-radius: 12px; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);">
+              <span style="font-size: 24px; color: white; font-weight: bold; line-height: 1;">📅</span>
             </div>
-            <h1 style="color: #1f2937; margin-top: 16px; font-size: 24px;">CampusSpend Reminder</h1>
+            <h1 style="color: #111827; margin-top: 20px; font-size: 24px; font-weight: 700; letter-spacing: -0.5px;">Scheduled Reminder</h1>
           </div>
 
-          <p style="color: #4b5563; font-size: 16px;">Hi ${userName || "there"},</p>
-          <p style="color: #4b5563; font-size: 16px;">You have a scheduled expense reminder for today:</p>
+          <p style="color: #374151; font-size: 16px; line-height: 1.6;">Dear ${userName || "User"},</p>
+          <p style="color: #374151; font-size: 16px; line-height: 1.6;">This is an automated notification regarding a scheduled expense that requires your attention today.</p>
 
-          <div style="background: linear-gradient(135deg, #8b5cf626, #3b82f626); border: 1px solid #8b5cf640; border-radius: 16px; padding: 24px; margin: 24px 0;">
-            <h2 style="color: #1f2937; margin: 0 0 8px; font-size: 22px;">${title}</h2>
-            <p style="font-size: 32px; font-weight: bold; color: #7c3aed; margin: 0 0 8px;">₹${Number(amount).toLocaleString()}</p>
-            ${description ? `<p style="color: #6b7280; font-size: 14px; margin: 0 0 8px;">${description}</p>` : ""}
-            <p style="color: #6b7280; font-size: 14px; margin: 0;">📅 ${dateStr}</p>
-            ${isRecurring ? `<span style="display: inline-block; margin-top: 10px; padding: 4px 12px; background: #8b5cf620; color: #7c3aed; border-radius: 999px; font-size: 12px; font-weight: 600;">🔁 Monthly Recurring</span>` : ""}
+          <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #4f46e5; border-radius: 8px; padding: 24px; margin: 28px 0;">
+            <h2 style="color: #1e293b; margin: 0 0 10px; font-size: 20px; font-weight: 600;">${title}</h2>
+            <p style="font-size: 28px; font-weight: 700; color: #4f46e5; margin: 0 0 12px;">₹${Number(amount).toLocaleString()}</p>
+            ${description ? `<p style="color: #475569; font-size: 15px; margin: 0 0 12px; line-height: 1.5;">${description}</p>` : ""}
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px;">
+              <span style="color: #64748b; font-size: 14px; font-weight: 500;">📅 ${dateStr}</span>
+              ${isRecurring ? `<span style="padding: 4px 10px; background-color: #e0e7ff; color: #4338ca; border-radius: 6px; font-size: 12px; font-weight: 600;">🔁 Recurring</span>` : ""}
+            </div>
           </div>
 
-          <p style="color: #4b5563; font-size: 15px;">Please log in to <strong>CampusSpend</strong> and update your budget after making the payment.</p>
+          <p style="color: #374151; font-size: 15px; line-height: 1.6;">Please log in to your <strong>CampusSpend</strong> dashboard to review this item and update your records accordingly.</p>
 
-          <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 30px 0;" />
-          <p style="color: #9ca3af; font-size: 12px; text-align: center;">CampusSpend — Student Expense Tracker</p>
+          <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 32px 0;" />
+          <div style="text-align: center;">
+            <p style="color: #94a3b8; font-size: 12px; margin-bottom: 4px;">CampusSpend &copy; ${new Date().getFullYear()}</p>
+            <p style="color: #94a3b8; font-size: 12px;">Empowering Your Financial Journey</p>
+          </div>
         </div>
         `,
       }),
@@ -147,36 +155,42 @@ async function sendBudgetAlertEmail(toEmail, userName, category, threshold, spen
         to: [{ email: toEmail }],
         subject: `${emoji} ${title}`,
         htmlContent: `
-        <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 500px; margin: 0 auto; padding: 40px 20px;">
-          <div style="text-align: center; margin-bottom: 30px;">
-            <div style="display: inline-block; background: ${color}; padding: 12px; border-radius: 16px;">
-              <span style="font-size: 28px; color: white; font-weight: bold;">${emoji}</span>
+        <div style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 40px 24px; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);">
+          <div style="text-align: center; margin-bottom: 32px;">
+            <div style="display: inline-block; background: ${color}; padding: 14px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+              <span style="font-size: 24px; color: white; font-weight: bold; line-height: 1;">${emoji}</span>
             </div>
-            <h1 style="color: #1f2937; margin-top: 16px; font-size: 24px;">Budget Notification</h1>
+            <h1 style="color: #111827; margin-top: 20px; font-size: 24px; font-weight: 700; letter-spacing: -0.5px;">Budget Utilization Alert</h1>
           </div>
 
-          <p style="color: #4b5563; font-size: 16px;">Hi ${userName || "there"},</p>
-          <p style="color: #4b5563; font-size: 16px;">Your ${isGlobal ? 'overall monthly' : `<strong>${category}</strong>`} budget has reached <strong>${threshold}%</strong> usage.</p>
+          <p style="color: #374151; font-size: 16px; line-height: 1.6;">Dear ${userName || "User"},</p>
+          <p style="color: #374151; font-size: 16px; line-height: 1.6;">We are writing to inform you that your ${isGlobal ? 'overall monthly' : `<strong>${category}</strong>`} budget utilization has reached <strong>${threshold}%</strong> of your allocated limit.</p>
 
-          <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 24px; margin: 24px 0;">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-              <span style="color: #6b7280; font-size: 14px;">Spent</span>
-              <span style="color: #1f2937; font-weight: bold;">${currency}${Number(spent).toLocaleString()}</span>
+          <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; margin: 28px 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span style="color: #64748b; font-size: 15px; font-weight: 500;">Current Expenditure</span>
+              <span style="color: #0f172a; font-size: 16px; font-weight: 700;">${currency}${Number(spent).toLocaleString()}</span>
             </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
-              <span style="color: #6b7280; font-size: 14px;">Total Budget</span>
-              <span style="color: #1f2937; font-weight: bold;">${currency}${Number(limit).toLocaleString()}</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+              <span style="color: #64748b; font-size: 15px; font-weight: 500;">Allocated Limit</span>
+              <span style="color: #0f172a; font-size: 16px; font-weight: 700;">${currency}${Number(limit).toLocaleString()}</span>
             </div>
             
-            <div style="height: 12px; background: #e5e7eb; border-radius: 6px; overflow: hidden;">
-              <div style="height: 100%; width: ${Math.min(threshold, 100)}%; background: ${color};"></div>
+            <div style="height: 10px; background-color: #e2e8f0; border-radius: 5px; overflow: hidden;">
+              <div style="height: 100%; width: ${Math.min(threshold, 100)}%; background-color: ${color}; transition: width 0.3s ease;"></div>
+            </div>
+            <div style="text-align: right; margin-top: 8px;">
+              <span style="color: ${color}; font-size: 13px; font-weight: 600;">${threshold}% Used</span>
             </div>
           </div>
 
-          <p style="color: #4b5563; font-size: 15px;">Please log in to your dashboard to review your recent transactions and adjust your spending if needed.</p>
+          <p style="color: #374151; font-size: 15px; line-height: 1.6;">We recommend reviewing your recent transactions via your CampusSpend dashboard to ensure your spending remains aligned with your financial goals.</p>
 
-          <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 30px 0;" />
-          <p style="color: #9ca3af; font-size: 12px; text-align: center;">CampusSpend — Student Expense Tracker</p>
+          <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 32px 0;" />
+          <div style="text-align: center;">
+            <p style="color: #94a3b8; font-size: 12px; margin-bottom: 4px;">CampusSpend &copy; ${new Date().getFullYear()}</p>
+            <p style="color: #94a3b8; font-size: 12px;">Empowering Your Financial Journey</p>
+          </div>
         </div>
         `,
       }),

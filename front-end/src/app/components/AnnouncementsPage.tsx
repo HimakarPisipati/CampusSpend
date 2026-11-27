@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
+import { AccentColorPicker } from "./ui/AccentColorPicker";
 import { 
   ArrowLeft, 
   Megaphone, 
@@ -63,12 +64,12 @@ export function AnnouncementsPage({ onNavigate, userMode = "student" }: Announce
       case 'success': return <CheckCircle2 className="w-5 h-5 text-green-500" />;
       case 'warning': return <AlertTriangle className="w-5 h-5 text-orange-500" />;
       case 'error': return <XCircle className="w-5 h-5 text-red-500" />;
-      default: return <Info className={`w-5 h-5 ${isEmp ? 'text-blue-500' : 'text-purple-500'}`} />;
+      default: return <Info className={`w-5 h-5 ${isEmp ? 'text-blue-500' : 'text-[var(--accent-primary)]'}`} />;
     }
   };
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-purple-50 via-blue-50 to-green-50'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300`}>
+    <div className={`min-h-screen bg-gradient-to-br ${isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-[var(--accent-from)]/10 via-[var(--accent-to)]/5 to-transparent'} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300`}>
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-800/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,10 +87,10 @@ export function AnnouncementsPage({ onNavigate, userMode = "student" }: Announce
                 className="flex items-center gap-2 cursor-pointer"
                 onClick={() => onNavigate("settings")}
               >
-                <div className={`w-10 h-10 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500'} rounded-xl flex items-center justify-center`}>
+                <div className={`w-10 h-10 bg-gradient-to-br ${isEmp ? 'from-blue-500 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]'} rounded-xl flex items-center justify-center`}>
                   <Wallet className="w-6 h-6 text-white" />
                 </div>
-                <span className={`text-xl font-bold bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600'} bg-clip-text text-transparent`}>
+                <span className={`text-xl font-bold bg-gradient-to-r ${isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]'} bg-clip-text text-transparent`}>
                   {isEmp ? 'CampusSpend Pro' : 'CampusSpend'}
                 </span>
               </div>
@@ -102,6 +103,9 @@ export function AnnouncementsPage({ onNavigate, userMode = "student" }: Announce
             >
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
+
+            {/* Accent Color Picker */}
+            <AccentColorPicker align="right" />
           </div>
         </div>
       </nav>
@@ -109,8 +113,8 @@ export function AnnouncementsPage({ onNavigate, userMode = "student" }: Announce
       <div className="max-w-4xl mx-auto px-4 py-32">
         {/* Header */}
         <div className="mb-12 text-center relative">
-          <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-32 h-32 ${isEmp ? 'bg-blue-500/10' : 'bg-purple-500/10'} rounded-full blur-3xl`} />
-          <div className={`w-16 h-16 ${isEmp ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600' : 'bg-purple-100 dark:bg-purple-900/30 text-purple-600'} rounded-2xl flex items-center justify-center mx-auto mb-6 relative z-10`}>
+          <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-32 h-32 ${isEmp ? 'bg-blue-500/10' : 'bg-accent-glow-subtle0/10'} rounded-full blur-3xl`} />
+          <div className={`w-16 h-16 ${isEmp ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600' : 'bg-accent-glow-subtle text-[var(--accent-primary)]'} rounded-2xl flex items-center justify-center mx-auto mb-6 relative z-10`}>
             <Megaphone className="w-8 h-8" />
           </div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Community Announcements</h1>
@@ -121,7 +125,7 @@ export function AnnouncementsPage({ onNavigate, userMode = "student" }: Announce
         <div className="space-y-6">
           {loading ? (
             <div className="py-20 flex justify-center">
-              <div className={`w-10 h-10 border-4 ${isEmp ? 'border-blue-500/20 border-t-blue-500' : 'border-purple-500/20 border-t-purple-500'} rounded-full animate-spin`} />
+              <div className={`w-10 h-10 border-4 ${isEmp ? 'border-blue-500/20 border-t-blue-500' : 'border-[var(--accent-primary)]/20 border-t-[var(--accent-primary)]'} rounded-full animate-spin`} />
             </div>
           ) : announcements.length === 0 ? (
             <Card className="p-12 text-center border-0 shadow-xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
@@ -139,7 +143,7 @@ export function AnnouncementsPage({ onNavigate, userMode = "student" }: Announce
                     item.type === 'warning' ? 'bg-orange-500' :
                     item.type === 'error' ? 'bg-red-500' :
                     item.type === 'success' ? 'bg-green-500' :
-                    (isEmp ? 'bg-blue-500' : 'bg-purple-500')
+                    (isEmp ? 'bg-blue-500' : 'bg-accent-glow-subtle0')
                   }`} />
                   <div className="p-6 w-full">
                     <div className="flex justify-between items-start mb-4">
@@ -148,7 +152,7 @@ export function AnnouncementsPage({ onNavigate, userMode = "student" }: Announce
                           item.type === 'warning' ? 'bg-orange-50 dark:bg-orange-900/20' :
                           item.type === 'error' ? 'bg-red-50 dark:bg-red-900/20' :
                           item.type === 'success' ? 'bg-green-50 dark:bg-green-900/20' :
-                          (isEmp ? 'bg-blue-50 dark:bg-blue-900/20' : 'bg-purple-50 dark:bg-purple-900/20')
+                          (isEmp ? 'bg-blue-50 dark:bg-blue-900/20' : 'bg-accent-glow-subtle dark:bg-accent-glow-subtle')
                         }`}>
                           {getTypeIcon(item.type)}
                         </div>

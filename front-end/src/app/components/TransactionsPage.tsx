@@ -62,9 +62,9 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
   });
   const activeCategories = getCategories(userMode);
   const isEmployee = userMode === 'employee';
-  const gradient = isAdmin ? 'from-slate-700 to-slate-900' : (isEmployee ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600');
-  const gradientHover = isAdmin ? 'hover:from-slate-800 hover:to-slate-950' : (isEmployee ? 'hover:from-blue-700 hover:to-cyan-700' : 'hover:from-purple-700 hover:to-blue-700');
-  const paymentSelected = isAdmin ? 'border-slate-500 bg-slate-50 dark:bg-slate-900/30' : (isEmployee ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30' : 'border-purple-500 bg-purple-50 dark:bg-purple-900/30');
+  const gradient = isAdmin ? 'from-slate-700 to-slate-900' : (isEmployee ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]');
+  const gradientHover = isAdmin ? 'hover:from-slate-800 hover:to-slate-950' : (isEmployee ? 'hover:from-blue-700 hover:to-cyan-700' : 'hover:opacity-90');
+  const paymentSelected = isAdmin ? 'border-slate-500 bg-slate-50 dark:bg-slate-900/30' : (isEmployee ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30' : 'border-[var(--accent-primary)] bg-accent-glow-subtle');
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<BackendTransaction | null>(null);
   const [filterType, setFilterType] = useState<"all" | "expense" | "income">("all");
@@ -426,9 +426,20 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
     try {
       const doc = new jsPDF();
       const now = new Date();
-      const primaryColor = isEmployee ? [23, 37, 84] : [102, 51, 153]; // Dark Blue for Employee, Purple for Student
-      const accentColor = isEmployee ? [8, 145, 178] : [128, 90, 213]; // Cyan for Employee, Light Purple for Student
-      const secondaryColor = isEmployee ? [240, 247, 255] : [245, 240, 255];
+      // Extract accent RGB if available or fallback
+      let customRgb = [255, 90, 95];
+      try {
+        const rootRgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+        if (rootRgb) {
+          const parts = rootRgb.split(',').map(n => parseInt(n.trim(), 10));
+          if (parts.length === 3 && !parts.some(isNaN)) customRgb = parts;
+        }
+      } catch (e) {
+        // fallback
+      }
+      const primaryColor = isEmployee ? [23, 37, 84] : customRgb; // Dark Blue for Employee, Dynamic Accent for Student
+      const accentColor = isEmployee ? [8, 145, 178] : customRgb;
+      const secondaryColor = isEmployee ? [240, 247, 255] : [248, 248, 250];
 
       // --- Header Branding ---
       doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
@@ -488,7 +499,7 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
       
       doc.setFillColor(235, 245, 255); // Pale Blue bg
       doc.rect(14 + 2 * (boxWidth + spacing), 60, boxWidth, 25, 'F');
-      doc.setTextColor(85, 45, 145); // Purple text
+      doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]); // Accent text
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8);
       doc.text("BUDGET LEFT", 14 + 2 * (boxWidth + spacing) + 4, 68);
@@ -876,7 +887,7 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
                 <div className="flex items-center justify-between">
                   <Label htmlFor="description">Description</Label>
                   {isCategorizing && (
-                    <div className="flex items-center gap-1 text-[10px] font-medium text-purple-600 dark:text-purple-400 animate-pulse">
+                    <div className="flex items-center gap-1 text-[10px] font-medium text-[var(--accent-primary)] animate-pulse">
                       <Sparkles className="w-3 h-3" />
                       AI Categorizing...
                     </div>
@@ -889,12 +900,12 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
                     placeholder="e.g., Lunch at canteen"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className={`pr-10 transition-all ${isCategorizing ? "border-purple-400 ring-1 ring-purple-400/20" : ""}`}
+                    className={`pr-10 transition-all ${isCategorizing ? "border-[var(--accent-primary)] ring-1 ring-[var(--accent-glow)]" : ""}`}
                     required
                   />
                   {description.length >= 3 && !isCategorizing && (
                     <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                      <Sparkles className="w-4 h-4 text-purple-400 opacity-50" />
+                      <Sparkles className="w-4 h-4 text-[var(--accent-primary)] opacity-50" />
                     </div>
                   )}
                 </div>

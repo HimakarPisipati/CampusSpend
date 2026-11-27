@@ -79,18 +79,18 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
   const { criteria, score, label, colorClass, textColorClass } = checkPasswordStrength(password);
   const showStrengthPanel = isPasswordFocused || password.length > 0;
 
-  const gradient = isEmp ? 'from-blue-600 to-cyan-600' : 'from-purple-600 to-blue-600';
-  const gradientHover = isEmp ? 'hover:from-blue-700 hover:to-cyan-700' : 'hover:from-purple-700 hover:to-blue-700';
-  const iconGradient = isEmp ? 'from-blue-500 to-cyan-500' : 'from-purple-500 to-blue-500';
-  const accentText = isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-purple-600 dark:text-purple-400';
-  const accentHover = isEmp ? 'hover:text-blue-700 dark:hover:text-blue-300' : 'hover:text-purple-700 dark:hover:text-purple-300';
-  const focusRing = isEmp ? 'focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800' : 'focus:border-purple-500 focus:ring-2 focus:ring-purple-200 dark:focus:ring-purple-800';
+  const gradient = isEmp ? 'from-blue-600 to-cyan-600' : 'from-[var(--accent-primary)] to-[var(--accent-hover)]';
+  const gradientHover = isEmp ? 'hover:from-blue-700 hover:to-cyan-700' : 'hover:opacity-90';
+  const iconGradient = isEmp ? 'from-blue-500 to-cyan-500' : 'from-[var(--accent-from)] to-[var(--accent-to)]';
+  const accentText = isEmp ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--accent-primary)]';
+  const accentHover = isEmp ? 'hover:text-blue-700 dark:hover:text-blue-300' : 'hover:text-[var(--accent-primary)] dark:hover:text-[var(--accent-primary)]';
+  const focusRing = isEmp ? 'focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800' : 'focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-glow)] dark:focus:ring-[var(--accent-glow)]';
   const brandName = isEmp ? 'CampusSpend Pro' : 'CampusSpend';
-  const bgGradient = isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-purple-50 via-blue-50 to-green-50';
+  const bgGradient = isEmp ? 'from-blue-50 via-cyan-50 to-green-50' : 'from-[var(--accent-from)]/10 via-[var(--accent-to)]/5 to-transparent';
 
-  const focusRingInput = isEmp ? 'focus:ring-blue-100 dark:focus:ring-blue-900/20' : 'focus:ring-purple-100 dark:focus:ring-purple-900/20';
-  const focusBorderInput = isEmp ? 'focus:border-blue-500' : 'focus:border-purple-500';
-  const focusIconInput = isEmp ? 'group-focus-within:text-blue-500' : 'group-focus-within:text-purple-500';
+  const focusRingInput = isEmp ? 'focus:ring-blue-100 dark:focus:ring-blue-900/20' : 'focus:ring-accent-glow-subtle dark:focus:ring-[var(--accent-glow)]';
+  const focusBorderInput = isEmp ? 'focus:border-blue-500' : 'focus:border-[var(--accent-primary)]';
+  const focusIconInput = isEmp ? 'group-focus-within:text-blue-500' : 'group-focus-within:text-[var(--accent-primary)]';
 
   // OTP State
   const [showOtp, setShowOtp] = useState(false);
@@ -582,12 +582,12 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
                     type="button"
                     onClick={() => setUserMode("student")}
                     className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${userMode === "student"
-                      ? "border-purple-500 bg-purple-50/50 dark:bg-purple-900/30 ring-4 ring-purple-100 dark:ring-purple-900/20"
+                      ? "border-[var(--accent-primary)] bg-accent-glow-subtle/50 dark:bg-accent-glow-subtle ring-4 ring-accent-glow-subtle dark:ring-accent-glow-subtle"
                       : "border-gray-100 dark:border-gray-700 hover:border-gray-200 dark:hover:border-gray-600 bg-gray-50/30 dark:bg-gray-800/50"
                       }`}
                   >
-                    <GraduationCap className={`w-8 h-8 ${userMode === "student" ? "text-purple-600 dark:text-purple-400" : "text-gray-400"}`} />
-                    <span className={`font-bold ${userMode === "student" ? "text-purple-700 dark:text-purple-300" : "text-gray-500 dark:text-gray-400"}`}>Student</span>
+                    <GraduationCap className={`w-8 h-8 ${userMode === "student" ? "text-[var(--accent-primary)]" : "text-gray-400"}`} />
+                    <span className={`font-bold ${userMode === "student" ? "text-[var(--accent-primary)] dark:text-[var(--accent-primary)]" : "text-gray-500 dark:text-gray-400"}`}>Student</span>
                   </motion.button>
                   <motion.button
                     whileHover={{ scale: 1.02 }}
@@ -646,7 +646,7 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
               </div>
 
               <div className="flex items-start gap-3 p-1">
-                <input type="checkbox" id="terms" className={`mt-1 w-5 h-5 rounded-md border-gray-200 ${isEmp ? 'text-blue-600 focus:ring-blue-500' : 'text-purple-600 focus:ring-purple-500'}`} required />
+                <input type="checkbox" id="terms" className={`mt-1 w-5 h-5 rounded-md border-gray-200 ${isEmp ? 'text-blue-600 focus:ring-blue-500' : 'text-[var(--accent-primary)] focus:ring-[var(--accent-glow)]'}`} required />
                 <label htmlFor="terms" className="text-sm text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
                   I agree to the{" "}
                   <button 
