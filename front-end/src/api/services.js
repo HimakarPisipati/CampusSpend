@@ -124,6 +124,29 @@ export const sweepBudgetToGoal = (goalId, amount) => {
   return API.post(`/savings/sweep`, { goalId, amount });
 };
 
+export const setPrimarySavingsGoal = (goalId) => {
+  if (isDemo()) {
+    const goals = demoStore.get('savings');
+    goals.forEach(g => { g.isPrimary = g._id === goalId; });
+    return Promise.resolve({ data: { success: true } });
+  }
+  return API.post(`/savings/goals/${goalId}/set-primary`);
+};
+
+export const checkBudgetRollover = (data = {}) => {
+  if (isDemo()) {
+    return Promise.resolve({ data: { success: false, message: "Demo mode simulated" } });
+  }
+  return API.post(`/budgets/rollover-check`, data);
+};
+
+export const settleBudgetRollover = (data = {}) => {
+  if (isDemo()) {
+    return Promise.resolve({ data: { success: true, message: "Simulated rollover settled", amount: 500 } });
+  }
+  return API.post(`/budgets/settle-rollover`, data);
+};
+
 // ==============================
 // 📋 DUES & DEBTS
 // ==============================

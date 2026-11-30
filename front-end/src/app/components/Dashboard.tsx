@@ -16,7 +16,8 @@ import { motion, AnimatePresence } from "motion/react";
 // ✅ Import Both Services
 import { 
   getTransactions, getBudgets, getDues, getSalaries, getReminders, getUserProfile,
-  getNotifications, markNotificationAsRead, markAllNotificationsAsRead, updateProfile
+  getNotifications, markNotificationAsRead, markAllNotificationsAsRead, updateProfile,
+  checkBudgetRollover
 } from "../../api/services";
 import { TutorialOverlay } from './TutorialOverlay';
 import { CategoryIcon } from './CategoryIcon';
@@ -128,6 +129,26 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
       setShowTutorial(true);
     }
   }, [currentPage, userName]);
+
+  // ✅ Check and settle budget rollover on login / month change
+  const [rolloverBanner, setRolloverBanner] = useState<string | null>(null);
+
+  useEffect(() => {
+    const runRolloverCheck = async () => {
+      if (currentPage === 'dashboard' && localStorage.getItem("isDemo") !== "true") {
+        try {
+          const res = await checkBudgetRollover();
+          if (res?.data?.success && res?.data?.amount > 0) {
+            setRolloverBanner(`🎉 You saved ${getCurrencySymbol()}${Number(res.data.amount).toLocaleString()} last month! It has been automatically added toward your "${res.data.goalName || 'savings'}" goal.`);
+            fetchNotifications();
+          }
+        } catch (err) {
+          // ignore background check errors
+        }
+      }
+    };
+    runRolloverCheck();
+  }, [currentPage]);
 
   // ✅ Fetch Transactions AND Budgets
   useEffect(() => {
@@ -722,6 +743,31 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
         {/* Dashboard Content */}
         {currentPage === 'dashboard' && (
           <main className="p-4 lg:p-8 pb-24 lg:pb-8">
+            {/* Rollover Notification Banner */}
+            {rolloverBanner && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-transparent border border-emerald-500/30 flex items-center justify-between gap-3 shadow-sm backdrop-blur-md"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-gray-900 dark:text-white text-sm">Automated Budget Rollover</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-300 mt-0.5">{rolloverBanner}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setRolloverBanner(null)}
+                  className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </motion.div>
+            )}
             {/* Balance Cards */}
             <div id="tutorial-balance" className="grid md:grid-cols-3 gap-6 mb-8">
               <motion.div whileHover={{ y: -8 }} transition={{ type: "spring", stiffness: 300 }}>

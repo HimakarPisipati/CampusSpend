@@ -7,11 +7,16 @@ const {
   getBudgets, 
   addBudget, 
   updateBudget, 
-  deleteBudget 
+  deleteBudget,
+  checkAndSettleRollover
 } = require('../controllers/budgetController');
 
 // All routes are protected
 router.use(auth);
+
+// ✅ Route: Settle / Check Rollover surplus
+router.post('/rollover-check', checkAndSettleRollover);
+router.post('/settle-rollover', checkAndSettleRollover);
 
 // ✅ Route: GET all budgets & POST new budget
 router.route('/')

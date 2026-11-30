@@ -44,7 +44,7 @@ const renderIcon = (iconName: string, className: string = "w-8 h-8") => {
 };
 
 // Import services
-import { getSavingsGoals, addSavingsGoal, updateSavingsGoal, deleteSavingsGoal, categorizeGoalIcon, getMonthlySavingsStats, sweepBudgetToGoal } from "../../api/services";
+import { getSavingsGoals, addSavingsGoal, updateSavingsGoal, deleteSavingsGoal, categorizeGoalIcon, getMonthlySavingsStats, sweepBudgetToGoal, setPrimarySavingsGoal, checkBudgetRollover } from "../../api/services";
 
 interface SavingsPageProps {
   userMode?: string;
@@ -198,6 +198,21 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
       showAlert("Success", "Goal updated successfully!", "success");
     } catch (error: any) {
       showAlert("Error", error?.response?.data?.message || "Failed to update goal", "error");
+    }
+  };
+
+  const handleSetPrimary = async (goalId: string, currentIsPrimary: boolean) => {
+    try {
+      if (currentIsPrimary) {
+        // Toggle off
+        await updateSavingsGoal(goalId, { isPrimary: false });
+      } else {
+        await setPrimarySavingsGoal(goalId);
+      }
+      loadGoals();
+      showAlert("Auto-Rollover Target", currentIsPrimary ? "Removed auto-rollover priority." : "Goal set as your primary Auto-Rollover Target!", "success");
+    } catch (err: any) {
+      showAlert("Error", err?.response?.data?.message || "Failed to update rollover target", "error");
     }
   };
 
@@ -418,12 +433,37 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
                     {renderIcon(goal.emoji || "Target", "w-8 h-8")}
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white text-lg">{goal.name}</h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-semibold text-gray-900 dark:text-white text-lg">{goal.name}</h3>
+                      {goal.isPrimary && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700">
+                          Auto-Rollover Target
+                        </span>
+                      )}
+                    </div>
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       {getCurrencySymbol()}{current.toLocaleString()} saved • {goal.priorityWeight ?? 100}% Priority
                     </p>
                   </div>
                 </div>
+              </div>
+
+              {/* Auto-Rollover Target Selector Toggle */}
+              <div className="mb-4 pt-1 flex items-center justify-between border-t border-gray-100 dark:border-gray-700/60 text-xs">
+                <span className="text-gray-500 dark:text-gray-400">Surplus Rollover</span>
+                <button
+                  type="button"
+                  onClick={() => handleSetPrimary(goal._id || goal.id, goal.isPrimary)}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium transition-all ${
+                    goal.isPrimary
+                      ? "bg-emerald-500 text-white shadow-xs"
+                      : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600"
+                  }`}
+                  title="Designate this goal to receive unspent monthly budget surplus"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {goal.isPrimary ? "Active Rollover Target" : "Set as Rollover Target"}
+                </button>
               </div>
 
               <div className="space-y-3 mb-4">
@@ -432,9 +472,9 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
                   className="h-3 bg-gray-100 dark:bg-gray-700 [&>div]:bg-gradient-to-r [&>div]:from-green-500 [&>div]:to-teal-500"
                 />
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600 dark:text-gray-400">{Math.round(percentage)}% complete</span>
+                  <span className="text-gray-600 dark:text-gray-400">Current: {getCurrencySymbol()}{current.toLocaleString()} ({Math.round(percentage)}%)</span>
                   <span className="font-semibold text-gray-900 dark:text-white">
-                    Goal: {getCurrencySymbol()}{target.toLocaleString()}
+                    Target: {getCurrencySymbol()}{target.toLocaleString()}
                   </span>
                 </div>
               </div>
@@ -442,7 +482,7 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
               {percentage < 100 ? (
                 <>
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                    {getCurrencySymbol()}{remaining.toLocaleString()} more to reach your goal! 🎯
+                    {getCurrencySymbol()}{remaining.toLocaleString()} left to reach your goal! 🎯
                   </p>
                   <Button
                     onClick={() => setShowContributeModal(goal._id || goal.id)}

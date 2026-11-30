@@ -79,12 +79,12 @@ export function AccentColorPicker({ align = "right", className = "", userMode }:
       {/* Popover Card */}
       {isOpen && (
         <div
-          className={`absolute top-full mt-2.5 z-50 w-72 rounded-2xl bg-gray-900/95 dark:bg-gray-950/95 backdrop-blur-xl border border-gray-800/90 shadow-2xl p-4 text-white animate-in fade-in-0 zoom-in-95 duration-150 ${alignClass}`}
+          className={`absolute top-full mt-2.5 z-50 w-72 h-auto max-h-[380px] overflow-y-auto rounded-2xl bg-gray-900/95 dark:bg-gray-950/95 backdrop-blur-xl border border-gray-800/90 shadow-2xl p-3.5 text-white animate-in fade-in-0 zoom-in-95 duration-150 custom-scrollbar ${alignClass}`}
           role="dialog"
           aria-label="Select accent theme"
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 mb-3 border-b border-gray-800/80">
+          <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-gray-800/80">
             <span className="text-[11px] font-semibold tracking-wider text-gray-400 uppercase">
               ACCENT COLOR
             </span>
@@ -95,8 +95,8 @@ export function AccentColorPicker({ align = "right", className = "", userMode }:
             </span>
           </div>
 
-          {/* Grid: 3 columns x 2 rows */}
-          <div className="grid grid-cols-3 gap-2.5">
+          {/* Grid: 3 columns x 2 rows cleanly laid out without truncation */}
+          <div className="grid grid-cols-3 gap-2 p-1">
             {palettes.map((p) => {
               const isActive = p.id === accent;
               return (
@@ -105,7 +105,7 @@ export function AccentColorPicker({ align = "right", className = "", userMode }:
                   type="button"
                   onClick={() => handleSelectAccent(p.id)}
                   title={p.name}
-                  className={`group flex flex-col items-center justify-center p-2.5 rounded-xl transition-all duration-200 cursor-pointer ${isActive
+                  className={`group flex flex-col items-center justify-center p-2 rounded-xl transition-all duration-200 cursor-pointer ${isActive
                       ? "bg-gray-800/90 shadow-md ring-2 ring-[var(--accent-primary)] border-transparent"
                       : "bg-gray-800/40 hover:bg-gray-800 hover:scale-105 border border-gray-800/60"
                     }`}
@@ -124,7 +124,7 @@ export function AccentColorPicker({ align = "right", className = "", userMode }:
                   </div>
                   {/* Preset Name */}
                   <span
-                    className={`mt-2 text-xs font-medium transition-colors ${isActive ? "text-white font-semibold" : "text-gray-400 group-hover:text-gray-200"
+                    className={`mt-1.5 text-xs font-medium transition-colors ${isActive ? "text-white font-semibold" : "text-gray-400 group-hover:text-gray-200"
                       }`}
                   >
                     {p.name}

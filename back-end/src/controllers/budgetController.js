@@ -127,3 +127,17 @@ exports.deleteBudget = async (req, res) => {
     res.status(500).json({ message: "Server Error" });
   }
 };
+
+// @desc    Check & settle budget rollover surplus for the user
+// @route   POST /api/budgets/rollover-check & /api/budgets/settle-rollover
+exports.checkAndSettleRollover = async (req, res) => {
+  try {
+    const { processUserRollover } = require("../services/rolloverService");
+    const { month, year } = req.body;
+    const result = await processUserRollover(req.user.id, month, year);
+    res.status(200).json(result);
+  } catch (err) {
+    console.error("Rollover Check Error:", err.message);
+    res.status(500).json({ success: false, message: "Server Error", error: err.message });
+  }
+};

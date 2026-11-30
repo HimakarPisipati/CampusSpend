@@ -15,6 +15,8 @@ function mapGoal(row) {
     currentAmount: Number(d.current_amount),
     emoji: d.emoji,
     priorityWeight: d.priority_weight !== undefined && d.priority_weight !== null ? d.priority_weight : 100,
+    isPrimary: d.is_primary === true,
+    isCompleted: d.is_completed === true,
     createdAt: d.created_at,
   };
 }
@@ -86,6 +88,8 @@ exports.updateGoal = async (req, res) => {
     if (req.body.currentAmount !== undefined) { updates.push(`current_amount = $${paramIndex++}`); values.push(encrypt(req.body.currentAmount)); }
     if (req.body.emoji !== undefined) { updates.push(`emoji = $${paramIndex++}`); values.push(encrypt(req.body.emoji)); }
     if (req.body.priorityWeight !== undefined) { updates.push(`priority_weight = $${paramIndex++}`); values.push(req.body.priorityWeight); }
+    if (req.body.isPrimary !== undefined) { updates.push(`is_primary = $${paramIndex++}`); values.push(req.body.isPrimary === true); }
+    if (req.body.isCompleted !== undefined) { updates.push(`is_completed = $${paramIndex++}`); values.push(req.body.isCompleted === true); }
 
     if (updates.length === 0) {
       return res.status(400).json({ msg: "No fields to update" });
@@ -286,5 +290,38 @@ exports.sweepBudget = async (req, res) => {
   } catch (err) {
     console.error("SWEEP Error:", err.message);
     res.status(500).send("Server Error");
+  }
+};
+
+// Set a primary goal for budget surplus rollover
+exports.setPrimaryGoal = async (req, res) => {
+  try {
+    const goalId = req.params.id;
+    const userId = req.user.id;
+
+    // First unset is_primary on all goals of this user
+    await db.query(
+      "UPDATE savings_goals SET is_primary = FALSE WHERE user_id = $1",
+      [userId]
+    );
+
+    // Set chosen goal as primary
+    const { rows } = await db.query(
+      "UPDATE savings_goals SET is_primary = TRUE WHERE id = $1 AND user_id = $2 RETURNING *",
+      [goalId, userId]
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({ msg: "Goal not found" });
+    }
+
+    res.json({
+      success: true,
+      message: "Goal set as primary auto-rollover target",
+      goal: mapGoal(rows[0]),
+    });
+  } catch (err) {
+    console.error("Set Primary Goal Error:", err.message);
+    res.status(500).json({ message: "Server Error", error: err.message });
   }
 };
