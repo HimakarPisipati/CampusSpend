@@ -52,8 +52,8 @@ export function AccentColorPicker({ align = "right", className = "", userMode }:
     align === "right"
       ? "right-0 origin-top-right"
       : align === "left"
-      ? "left-0 origin-top-left"
-      : "left-1/2 -translate-x-1/2 origin-top";
+        ? "left-0 origin-top-left"
+        : "left-1/2 -translate-x-1/2 origin-top";
 
   return (
     <div className={`relative inline-block ${className}`} ref={containerRef}>
@@ -105,11 +105,10 @@ export function AccentColorPicker({ align = "right", className = "", userMode }:
                   type="button"
                   onClick={() => handleSelectAccent(p.id)}
                   title={p.name}
-                  className={`group flex flex-col items-center justify-center p-2.5 rounded-xl transition-all duration-200 cursor-pointer ${
-                    isActive
+                  className={`group flex flex-col items-center justify-center p-2.5 rounded-xl transition-all duration-200 cursor-pointer ${isActive
                       ? "bg-gray-800/90 shadow-md ring-2 ring-[var(--accent-primary)] border-transparent"
                       : "bg-gray-800/40 hover:bg-gray-800 hover:scale-105 border border-gray-800/60"
-                  }`}
+                    }`}
                 >
                   {/* Color Circle with Checkmark on active */}
                   <div
@@ -125,9 +124,8 @@ export function AccentColorPicker({ align = "right", className = "", userMode }:
                   </div>
                   {/* Preset Name */}
                   <span
-                    className={`mt-2 text-xs font-medium transition-colors ${
-                      isActive ? "text-white font-semibold" : "text-gray-400 group-hover:text-gray-200"
-                    }`}
+                    className={`mt-2 text-xs font-medium transition-colors ${isActive ? "text-white font-semibold" : "text-gray-400 group-hover:text-gray-200"
+                      }`}
                   >
                     {p.name}
                   </span>

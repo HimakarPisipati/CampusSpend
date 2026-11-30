@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { AccentColorPicker } from "./ui/AccentColorPicker";
+import { HeroBackgroundSlider } from "./ui/HeroBackgroundSlider";
 import { useAccent } from "../../context/AccentContext";
 import {
   Wallet,
@@ -330,7 +331,10 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
 
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 lg:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Dimmed, Auto-Rotating Background Image Slideshow */}
+        <HeroBackgroundSlider mode={isEmp ? "employee" : "student"} />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center animate-in fade-in slide-in-from-bottom duration-1000">
 
 
