@@ -19,12 +19,13 @@ This project's front-end uses the following open-source software and libraries:
 ## Back-end Libraries and Frameworks
 This project's back-end uses the following open-source software and libraries:
 - Node.js & Express.js (MIT License) - https://expressjs.com/
-- PostgreSQL (PostgreSQL License) - https://www.postgresql.org/
+- PostgreSQL / pg (PostgreSQL License) - https://www.postgresql.org/
 - Google Generative AI (Apache License 2.0) - https://ai.google.dev/
 - jsonwebtoken (MIT License) - https://github.com/auth0/node-jsonwebtoken
 - bcryptjs (MIT License) - https://github.com/dcodeIO/bcrypt.js
 - multer (MIT License) - https://github.com/expressjs/multer
 - node-cron (ISC License) - https://github.com/node-cron/node-cron
+- dotenv (BSD-2-Clause) - https://github.com/motdotla/dotenv
 
 ## Assets, Fonts, and Media
 - Lucide React (Icons) (ISC License) - https://lucide.dev/

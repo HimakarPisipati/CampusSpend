@@ -69,6 +69,15 @@ CampusSpend provides an all-in-one centralized platform to track all sources of 
 - **Dual User Modes (Student & CampusSpend Pro):**
   - **Student Mode:** Tailored for student life with expense tracking, pocket money, dues, savings goals, and personalized budgeting.
   - **Employee Mode (`CampusSpend Pro`):** Tailored for working professionals with salary management, tax/deductions, EMIs, loans, and investment planning.
+- **App Preloader & Instant Cross-Module Sync:**
+  - Full-screen branded loading screen with real initialization progress animation (0% to 100%) and session phase indicators.
+  - Centralized global data caching (`AppDataContext`) enabling instant (0ms delay) navigation across Dashboard, Transactions, Budgets, and Savings without per-page reload spinners.
+  - Optimistic mutations with automatic rollback ensuring real-time cross-module synchronization whenever transactions, budgets, or savings goals are updated.
+- **Automated Budget Rollover to Savings Goals:**
+  - Automated end-of-month unspent budget sweep that transfers leftover funds directly into primary savings goals.
+  - Priority weight allocation system and one-click manual sweep capabilities with real-time celebratory rollover banners.
+- **Responsive Create/Edit Savings Goal Modals:**
+  - Three-zone modal architecture (`Header`, `Scrollable Body`, `Sticky Footer`) with `max-h-[90vh]` bounds, dedicated scrollbars, and compact icon selector grid ensuring controls and actions never cut off on any screen size.
 - **Dynamic Accent Color Picker:** Customize primary theme colors on the fly (Coral, Royal, Electric, Cyan, Emerald, Vibrant) with real-time CSS variable updates across buttons, gradients, glows, and active tabs (exclusive to Student mode; locks to professional blue in Employee mode).
 - **Dynamic Browser Favicon:** Browser tab wallet favicon updates dynamically in real time to match the active accent theme.
 - **Atmospheric Background Image Slideshow:** Curated, auto-rotating hero background slider with mode-aware visuals (student campuses/libraries for Student mode; modern architecture/boardrooms for Employee mode), smooth Ken Burns zoom, and high-contrast scrim overlays.

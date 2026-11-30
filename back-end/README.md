@@ -6,6 +6,7 @@ REST API and backend services for **CampusSpend** and **CampusSpend Pro**. Built
 
 - **Authentication & Security:** JWT authentication, bcryptjs password hashing, role-based access control (Admin/User), and secure OTP verification via Brevo / Resend.
 - **Financial Services:** Transactions management, budget limit tracking, automated threshold utilization alerts, savings contributions, and EMI/dues scheduling.
+- **Budget Rollover Engine:** Automated and on-demand month-end budget rollover service that sweeps unspent budget into target savings goals with priority weighting and migration safety checks.
 - **AI Financial Intelligence (CampusSense):** Google Gemini AI integration for transaction pattern analysis, anomaly detection, and automated smart receipt OCR processing.
 - **Automated Cron Jobs:** Scheduled auto-sweep jobs, reminder notifications, and budget utilization checks.
 
