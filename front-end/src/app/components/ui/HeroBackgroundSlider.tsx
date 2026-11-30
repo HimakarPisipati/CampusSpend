@@ -29,15 +29,15 @@ const EMPLOYEE_IMAGES = [
 ];
 
 export function HeroBackgroundSlider({ mode = "student", className = "" }: HeroBackgroundSliderProps) {
-  const isEmp = mode === "employee";
-  const images = isEmp ? EMPLOYEE_IMAGES : STUDENT_IMAGES;
+  const isEmployee = mode === "employee" || mode === "pro";
+  const images = isEmployee ? EMPLOYEE_IMAGES : STUDENT_IMAGES;
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Auto-rotate every 6.5 seconds
+  // Auto-rotate every 6 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, 6500);
+    }, 6000);
 
     return () => clearInterval(timer);
   }, [images.length]);
@@ -49,32 +49,26 @@ export function HeroBackgroundSlider({ mode = "student", className = "" }: HeroB
 
   return (
     <div
-      className={`absolute inset-0 -z-10 overflow-hidden pointer-events-none select-none ${className}`}
+      className={`absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0 ${className}`}
       aria-hidden="true"
     >
       {/* Stacked background images with Ken Burns zoom & crossfade */}
       {images.map((src, index) => {
         const isActive = index === currentIndex;
         return (
-          <div
+          <img
             key={src}
-            className={`absolute inset-0 transition-opacity duration-1200 ease-in-out ${
+            src={src}
+            alt=""
+            loading="eager"
+            className={`absolute inset-0 w-full h-full object-cover filter contrast-110 saturate-105 transform transition-all duration-1000 ease-in-out motion-reduce:transform-none ${
               isActive
-                ? isEmp
-                  ? "opacity-50 dark:opacity-60"
-                  : "opacity-45 dark:opacity-55"
-                : "opacity-0"
+                ? isEmployee
+                  ? "opacity-60 scale-105"
+                  : "opacity-55 scale-105"
+                : "opacity-0 scale-100"
             }`}
-          >
-            <img
-              src={src}
-              alt=""
-              loading="eager"
-              className={`w-full h-full object-cover filter contrast-110 saturate-105 transform transition-transform duration-[6500ms] ease-out motion-reduce:transform-none ${
-                isActive ? "scale-105" : "scale-100"
-              }`}
-            />
-          </div>
+          />
         );
       })}
 

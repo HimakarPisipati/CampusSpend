@@ -222,7 +222,7 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
       style={!isEmp ? {
         backgroundImage: `linear-gradient(to bottom right, rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.02), transparent)`
       } : undefined}
-      className={`min-h-screen ${isEmp ? 'bg-gradient-to-br from-blue-50 via-cyan-50 to-green-50' : ''} dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300`}
+      className="min-h-screen transition-colors duration-300"
     >
       {/* Navbar */}
       <nav className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800 transition-colors">
