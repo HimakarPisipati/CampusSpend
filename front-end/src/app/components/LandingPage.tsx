@@ -57,6 +57,15 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
     return document.documentElement.classList.contains("dark") ||
       localStorage.getItem("theme") !== "light";
   });
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const isEmp = userMode === 'employee';
 
@@ -225,7 +234,11 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
       className="min-h-screen transition-colors duration-300"
     >
       {/* Navbar */}
-      <nav className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800 transition-colors">
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-gray-200/80 dark:border-white/10 shadow-sm' 
+          : 'bg-white/50 dark:bg-slate-950/40 backdrop-blur-md border-b border-gray-200/40 dark:border-white/10 shadow-xs'
+      }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo Section */}
@@ -252,11 +265,11 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
               </div>
             </div>
 
-            {/* Centered Navigation Links (Nudged slightly right) */}
-            <div className="hidden md:flex flex-1 items-center justify-center gap-8 pl-20">
-              <button onClick={() => onNavigate('features')} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Features</button>
-              <a href="#testimonials" className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Testimonials</a>
-              <button onClick={() => onNavigate('privacy-policy')} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Privacy Policy</button>
+            {/* Centered Navigation Links with whitespace-nowrap preventing wrapping */}
+            <div className="hidden md:flex flex-1 items-center justify-center gap-6 pl-12 lg:pl-20">
+              <button onClick={() => onNavigate('features')} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors font-medium whitespace-nowrap">Features</button>
+              <a href="#testimonials" className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors font-medium whitespace-nowrap">Testimonials</a>
+              <button onClick={() => onNavigate('privacy-policy')} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors font-medium whitespace-nowrap">Privacy Policy</button>
             </div>
 
 
@@ -330,7 +343,7 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
       </nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 lg:py-32">
+      <section className="relative overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-32">
         {/* Dimmed, Auto-Rotating Background Image Slideshow */}
         <HeroBackgroundSlider mode={isEmp ? "employee" : "student"} />
 

@@ -210,36 +210,34 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
                   onSubmit={handleLogin} 
                   className="space-y-6"
                 >
-                  {/* Mode Selection */}
-                  <div className="space-y-3">
+                  {/* Mode Selection - Modern Segmented Control */}
+                  <div className="space-y-2">
                     <Label className="dark:text-gray-300 font-semibold ml-1">Sign in as</Label>
-                    <div className="grid grid-cols-2 gap-4">
-                      <motion.button
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
+                    <div className="flex p-1 bg-gray-100 dark:bg-slate-900/80 border border-gray-200 dark:border-slate-700/60 rounded-2xl gap-1">
+                      <button
                         type="button"
                         onClick={() => setSelectedMode("student")}
-                        className={`p-4 rounded-2xl border-2 transition-all flex items-center gap-3 justify-center ${selectedMode === "student"
-                            ? "border-[var(--accent-primary)] bg-accent-glow-subtle/50 dark:bg-accent-glow-subtle ring-4 ring-accent-glow-subtle dark:ring-accent-glow-subtle"
-                            : "border-gray-100 dark:border-gray-700 hover:border-gray-200 dark:hover:border-gray-600 bg-gray-50/30 dark:bg-gray-800/50"
-                          }`}
+                        className={`flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${
+                          selectedMode === "student"
+                            ? "bg-white dark:bg-slate-800 text-[var(--accent-primary)] shadow-sm border border-gray-200/60 dark:border-[var(--accent-primary)]/40"
+                            : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                        }`}
                       >
-                        <GraduationCap className={`w-6 h-6 ${selectedMode === "student" ? "text-[var(--accent-primary)]" : "text-gray-400"}`} />
-                        <span className={`font-bold ${selectedMode === "student" ? "text-[var(--accent-primary)] dark:text-[var(--accent-primary)]" : "text-gray-500 dark:text-gray-400"}`}>Student</span>
-                      </motion.button>
-                      <motion.button
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
+                        <GraduationCap className={`w-4 h-4 ${selectedMode === "student" ? "text-[var(--accent-primary)]" : "text-gray-400"}`} />
+                        <span>Student</span>
+                      </button>
+                      <button
                         type="button"
                         onClick={() => setSelectedMode("employee")}
-                        className={`p-4 rounded-2xl border-2 transition-all flex items-center gap-3 justify-center ${selectedMode === "employee"
-                            ? "border-blue-500 bg-blue-50/50 dark:bg-blue-900/30 ring-4 ring-blue-100 dark:ring-blue-900/20"
-                            : "border-gray-100 dark:border-gray-700 hover:border-gray-200 dark:hover:border-gray-600 bg-gray-50/30 dark:bg-gray-800/50"
-                          }`}
+                        className={`flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${
+                          selectedMode === "employee"
+                            ? "bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm border border-gray-200/60 dark:border-blue-500/40"
+                            : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                        }`}
                       >
-                        <Briefcase className={`w-6 h-6 ${selectedMode === "employee" ? "text-blue-600 dark:text-blue-400" : "text-gray-400"}`} />
-                        <span className={`font-bold ${selectedMode === "employee" ? "text-blue-700 dark:text-blue-300" : "text-gray-500 dark:text-gray-400"}`}>Employee</span>
-                      </motion.button>
+                        <Briefcase className={`w-4 h-4 ${selectedMode === "employee" ? "text-blue-600 dark:text-blue-400" : "text-gray-400"}`} />
+                        <span>Employee</span>
+                      </button>
                     </div>
                   </div>
 
@@ -251,7 +249,7 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
                         id="email"
                         type="email"
                         placeholder={isEmp ? "name@company.com" : "student@college.edu"}
-                        className={`pl-12 h-14 rounded-2xl dark:bg-gray-700/50 dark:text-white dark:border-gray-600 focus:ring-4 ${focusRing} ${focusBorder} transition-all`}
+                        className={`pl-12 h-14 rounded-2xl bg-white dark:bg-slate-900/60 border border-gray-200 dark:border-slate-700/60 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 focus:outline-none focus:ring-2 ${isEmp ? 'focus:ring-blue-500' : 'focus:ring-[var(--accent-primary)]'} focus:border-transparent transition-all`}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
@@ -267,7 +265,7 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
                         id="password"
                         type={showPassword ? "text" : "password"}
                         placeholder="••••••••"
-                        className={`pl-12 pr-12 h-14 rounded-2xl dark:bg-gray-700/50 dark:text-white dark:border-gray-600 focus:ring-4 ${focusRing} ${focusBorder} transition-all`}
+                        className={`pl-12 pr-12 h-14 rounded-2xl bg-white dark:bg-slate-900/60 border border-gray-200 dark:border-slate-700/60 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 focus:outline-none focus:ring-2 ${isEmp ? 'focus:ring-blue-500' : 'focus:ring-[var(--accent-primary)]'} focus:border-transparent transition-all`}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
