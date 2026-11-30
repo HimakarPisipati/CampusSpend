@@ -1,12 +1,17 @@
 import axios from "axios";
 
-// 1. Create the Axios instance
+// 1. Resolve API base URL ensuring /api prefix is always present
+const rawBaseURL = import.meta.env.VITE_API_URL || "https://campusspend-backend.onrender.com/api";
+const normalizedBaseURL = rawBaseURL.replace(/\/+$/, "").endsWith("/api")
+  ? rawBaseURL.replace(/\/+$/, "")
+  : `${rawBaseURL.replace(/\/+$/, "")}/api`;
+
+// 2. Create the Axios instance
 const API = axios.create({
-  // ✅ Fallback to localhost:5000 if the env variable is missing
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  baseURL: normalizedBaseURL,
 });
 
-// 2. Add the Interceptor
+// 3. Add the Interceptor
 API.interceptors.request.use((req) => {
   const token = localStorage.getItem("token");
 
