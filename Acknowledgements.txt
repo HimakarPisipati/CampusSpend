@@ -27,9 +27,11 @@ This project's back-end uses the following open-source software and libraries:
 - node-cron (ISC License) - https://github.com/node-cron/node-cron
 
 ## Assets, Fonts, and Media
-(Please fill this section if you use any specific images, icons, or fonts that require attribution)
 - Lucide React (Icons) (ISC License) - https://lucide.dev/
 - Material Icons (Apache License 2.0) - https://fonts.google.com/icons
+- Unsplash (Free Photography & Visual Assets) - https://unsplash.com/license
+  - High-resolution student, campus, and modern workplace visuals for the hero background slideshow.
+- Google Fonts (Inter, Roboto) (SIL Open Font License) - https://fonts.google.com/
 
 ## Disclaimer
 All trademarks, logos, and brand names are the property of their respective owners. All company, product, and service names used in this website are for identification purposes only. Use of these names, trademarks, and brands does not imply endorsement.

@@ -66,14 +66,20 @@ CampusSpend provides an all-in-one centralized platform to track all sources of 
 ---
 
 # ✨ Key Features
-- **User Authentication:** Secure JWT-based login and registration.
-- **Transaction Tracking:** Log income and expenses easily.
-- **Budget Management:** Set and track budgets with visual progress indicators.
-- **Smart Receipts:** Upload receipts to automatically extract expense data via OCR.
-- **AI Financial Advisor:** Integrated Google Gemini AI to analyze spending habits and provide personalized advice.
-- **Reminders & Notifications:** Never miss a due date with automated alerts.
-- **Savings & Dues:** Track savings goals and money owed to/by friends.
-- **Admin Dashboard:** Manage users, platform support, and system reviews.
+- **Dual User Modes (Student & CampusSpend Pro):**
+  - **Student Mode:** Tailored for student life with expense tracking, pocket money, dues, savings goals, and personalized budgeting.
+  - **Employee Mode (`CampusSpend Pro`):** Tailored for working professionals with salary management, tax/deductions, EMIs, loans, and investment planning.
+- **Dynamic Accent Color Picker:** Customize primary theme colors on the fly (Coral, Royal, Electric, Cyan, Emerald, Vibrant) with real-time CSS variable updates across buttons, gradients, glows, and active tabs (exclusive to Student mode; locks to professional blue in Employee mode).
+- **Dynamic Browser Favicon:** Browser tab wallet favicon updates dynamically in real time to match the active accent theme.
+- **Atmospheric Background Image Slideshow:** Curated, auto-rotating hero background slider with mode-aware visuals (student campuses/libraries for Student mode; modern architecture/boardrooms for Employee mode), smooth Ken Burns zoom, and high-contrast scrim overlays.
+- **Translucent Glassmorphic Navbar:** Modern floating navigation bar with responsive backdrop blur (`backdrop-blur-md`) and auto-contrast adjustments on scroll.
+- **Modernized Dark Mode Auth Forms:** Unified input styling, browser autofill styling resets, and modern segmented mode selector.
+- **Smart Receipts (OCR):** Upload physical or digital receipts to automatically extract transaction details via OCR (Tesseract.js).
+- **AI Financial Advisor (CampusSense):** Integrated Google Gemini AI to analyze spending patterns, detect anomalies, and offer personalized advice.
+- **Comprehensive Budgeting & Analytics:** Visual budget progress, category spend breakdowns (UPI, Card, Cash with current-month aggregation), and interactive charts (Recharts).
+- **Savings Goals & Dues:** Set savings targets with progress bars and track debts/money owed to friends or colleagues.
+- **Reminders & Push Notifications:** Automated alerts for upcoming bills, EMI dues, and budget threshold milestones.
+- **Admin Management Console:** Dedicated administration portal for user oversight, platform analytics, reviews, and support inquiries.
 
 ---
 
