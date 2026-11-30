@@ -175,7 +175,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
             >
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
-            <AccentColorPicker align="right" />
+            {userMode !== 'employee' && <AccentColorPicker align="right" userMode={userMode} />}
           </div>
         </div>
       </nav>

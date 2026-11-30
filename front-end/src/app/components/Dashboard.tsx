@@ -654,8 +654,8 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
                 )}
               </div>
 
-              {/* Accent Color Picker */}
-              <AccentColorPicker align="right" />
+              {/* Accent Color Picker (Hidden in Employee mode) */}
+              {!isEmployee && <AccentColorPicker align="right" userMode={userMode} />}
 
               <div className="relative group">
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>

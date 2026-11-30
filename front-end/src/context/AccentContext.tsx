@@ -84,6 +84,18 @@ export const ACCENT_PALETTES: Record<AccentId, AccentTheme> = {
   },
 };
 
+export const EMPLOYEE_THEME: AccentTheme = {
+  id: "electric",
+  name: "Employee Blue",
+  primary: "#2563EB",
+  hover: "#1D4ED8",
+  glow: "rgba(37, 99, 235, 0.25)",
+  rgb: "37, 99, 235",
+  gradientFrom: "#2563EB",
+  gradientTo: "#06B6D4",
+  gradient: "linear-gradient(135deg, #2563EB, #06B6D4)",
+};
+
 const STORAGE_KEY = "campusspend_accent_color";
 
 interface AccentContextType {
@@ -91,11 +103,22 @@ interface AccentContextType {
   setAccent: (accent: AccentId) => void;
   currentTheme: AccentTheme;
   palettes: AccentTheme[];
+  isEmployee: boolean;
+  setIsEmployee: (isEmp: boolean) => void;
 }
 
 const AccentContext = createContext<AccentContextType | undefined>(undefined);
 
 export function AccentProvider({ children }: { children: React.ReactNode }) {
+  const [isEmployee, setIsEmployee] = useState<boolean>(() => {
+    try {
+      const mode = localStorage.getItem("userMode") || localStorage.getItem("landingMode");
+      return mode === "employee";
+    } catch {
+      return false;
+    }
+  });
+
   const [accent, setAccentState] = useState<AccentId>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as AccentId;
@@ -108,6 +131,21 @@ export function AccentProvider({ children }: { children: React.ReactNode }) {
     return "coral";
   });
 
+  // Keep isEmployee synced with localStorage
+  useEffect(() => {
+    const handleStorageChange = () => {
+      try {
+        const mode = localStorage.getItem("userMode") || localStorage.getItem("landingMode");
+        setIsEmployee(mode === "employee");
+      } catch {
+        // ignore
+      }
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
+  }, []);
+
   const setAccent = (newAccent: AccentId) => {
     if (ACCENT_PALETTES[newAccent]) {
       setAccentState(newAccent);
@@ -119,26 +157,43 @@ export function AccentProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const currentTheme = useMemo(() => ACCENT_PALETTES[accent] || ACCENT_PALETTES.coral, [accent]);
+  // In employee mode, enforce the standard professional blue theme.
+  // In student mode, use the user's chosen accent.
+  const activeTheme = useMemo(() => {
+    if (isEmployee) {
+      return EMPLOYEE_THEME;
+    }
+    return ACCENT_PALETTES[accent] || ACCENT_PALETTES.coral;
+  }, [isEmployee, accent]);
+
   const palettes = useMemo(() => Object.values(ACCENT_PALETTES), []);
 
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty("--accent-primary", currentTheme.primary);
-    root.style.setProperty("--accent-hover", currentTheme.hover);
-    root.style.setProperty("--accent-glow", currentTheme.glow);
-    root.style.setProperty("--accent-rgb", currentTheme.rgb);
-    root.style.setProperty("--accent-from", currentTheme.gradientFrom);
-    root.style.setProperty("--accent-to", currentTheme.gradientTo);
-    root.style.setProperty("--accent-gradient", currentTheme.gradient);
-    root.setAttribute("data-accent", accent);
+    root.style.setProperty("--accent-primary", activeTheme.primary);
+    root.style.setProperty("--accent-hover", activeTheme.hover);
+    root.style.setProperty("--accent-glow", activeTheme.glow);
+    root.style.setProperty("--accent-rgb", activeTheme.rgb);
+    root.style.setProperty("--accent-from", activeTheme.gradientFrom);
+    root.style.setProperty("--accent-to", activeTheme.gradientTo);
+    root.style.setProperty("--accent-gradient", activeTheme.gradient);
+    root.setAttribute("data-accent", isEmployee ? "employee" : accent);
 
-    // Dynamic browser tab favicon matching selected accent
-    updateFavicon(currentTheme.primary, currentTheme.gradientTo);
-  }, [currentTheme, accent]);
+    // Dynamic browser tab favicon matching active theme
+    updateFavicon(activeTheme.primary, activeTheme.gradientTo);
+  }, [activeTheme, isEmployee, accent]);
 
   return (
-    <AccentContext.Provider value={{ accent, setAccent, currentTheme, palettes }}>
+    <AccentContext.Provider
+      value={{
+        accent,
+        setAccent,
+        currentTheme: activeTheme,
+        palettes,
+        isEmployee,
+        setIsEmployee,
+      }}
+    >
       {children}
     </AccentContext.Provider>
   );

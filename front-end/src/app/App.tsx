@@ -27,9 +27,11 @@ import { AdminPage } from "./components/AdminPage";
 import { AnnouncementsPage } from "./components/AnnouncementsPage";
 import { AboutUsPage } from "./components/AboutUsPage";
 import { login } from "../api/services";
+import { useAccent } from "../context/AccentContext";
 
 export default function App() {
   const token = localStorage.getItem("token");
+  const { setIsEmployee } = useAccent();
 
   const [currentPage, setCurrentPage] = useState<string>(() => {
     if (!token) return "landing";
@@ -77,11 +79,12 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
-  // ✅ Dynamic tab title based on mode
+  // ✅ Dynamic tab title and accent mode sync based on mode
   useEffect(() => {
     const isEmployee = userMode === "employee";
     document.title = isEmployee ? "CampusSpend Pro" : "CampusSpend";
-  }, [userMode]);
+    setIsEmployee(isEmployee);
+  }, [userMode, setIsEmployee]);
 
   const protectedPages = [
     "dashboard",

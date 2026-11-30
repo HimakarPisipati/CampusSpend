@@ -76,7 +76,7 @@ export function AboutUsPage({ onNavigate, userMode = "student", onModeChange }: 
 
             {/* Mode Toggle Switch */}
             <div className="flex items-center gap-3">
-              <AccentColorPicker align="right" />
+              {!isEmp && <AccentColorPicker align="right" userMode={userMode} />}
               <div className="flex items-center bg-white/50 dark:bg-gray-800/50 backdrop-blur-md rounded-full p-1 border border-gray-200/50 dark:border-gray-700/50 shadow-sm">
                 <button
                   onClick={() => toggleMode('student')}

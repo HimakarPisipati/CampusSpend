@@ -104,8 +104,8 @@ export function AnnouncementsPage({ onNavigate, userMode = "student" }: Announce
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
 
-            {/* Accent Color Picker */}
-            <AccentColorPicker align="right" />
+            {/* Accent Color Picker (Hidden in Employee mode) */}
+            {!isEmp && <AccentColorPicker align="right" userMode={userMode} />}
           </div>
         </div>
       </nav>

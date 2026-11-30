@@ -5,12 +5,27 @@ import { useAccent } from "../../../context/AccentContext";
 interface AccentColorPickerProps {
   align?: "left" | "right" | "center";
   className?: string;
+  userMode?: string;
 }
 
-export function AccentColorPicker({ align = "right", className = "" }: AccentColorPickerProps) {
-  const { accent, setAccent, currentTheme, palettes } = useAccent();
+export function AccentColorPicker({ align = "right", className = "", userMode }: AccentColorPickerProps) {
+  const { accent, setAccent, currentTheme, palettes, isEmployee: contextIsEmployee } = useAccent();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const isEmp = userMode ? userMode === "employee" : contextIsEmployee;
+
+  // Auto-close dropdown if open when switching to Employee mode
+  useEffect(() => {
+    if (isEmp && isOpen) {
+      setIsOpen(false);
+    }
+  }, [isEmp, isOpen]);
+
+  // If in employee mode, completely hide and remove Accent Color Picker from DOM
+  if (isEmp) {
+    return null;
+  }
 
   // Close on outside click
   useEffect(() => {

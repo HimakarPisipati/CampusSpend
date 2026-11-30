@@ -603,17 +603,19 @@ export function SettingsPage({ onNavigate, userMode = 'student', onModeChange }:
             <Switch checked={darkMode} onCheckedChange={setDarkMode} />
           </div>
 
-          {/* Accent Color Preset Picker */}
-          <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-xl transition-colors">
-            <div className="flex items-center gap-3">
-              <Palette className="w-5 h-5" style={{ color: "var(--accent-primary)" }} />
-              <div>
-                <p className="font-medium text-gray-900 dark:text-white">Accent Theme</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Choose your favorite primary theme color</p>
+          {/* Accent Color Preset Picker (Hidden in Employee mode) */}
+          {userMode !== 'employee' && (
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-xl transition-colors">
+              <div className="flex items-center gap-3">
+                <Palette className="w-5 h-5" style={{ color: "var(--accent-primary)" }} />
+                <div>
+                  <p className="font-medium text-gray-900 dark:text-white">Accent Theme</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Choose your favorite primary theme color</p>
+                </div>
               </div>
+              <AccentColorPicker align="right" userMode={userMode} />
             </div>
-            <AccentColorPicker align="right" />
-          </div>
+          )}
 
           {/* Notifications Toggle */}
           <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-xl transition-colors">

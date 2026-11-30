@@ -299,8 +299,8 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
                 {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </button>
 
-              {/* Accent Color Picker */}
-              <AccentColorPicker align="right" />
+              {/* Accent Color Picker (Hidden in Employee mode) */}
+              {!isEmp && <AccentColorPicker align="right" userMode={userMode} />}
 
               <Button
                 variant="ghost"
@@ -312,8 +312,12 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
               <Button
                 onClick={() => onNavigate('signup')}
                 style={{
-                  background: 'linear-gradient(135deg, var(--accent-from), var(--accent-to))',
-                  boxShadow: '0 4px 14px var(--accent-glow)'
+                  background: isEmp
+                    ? 'linear-gradient(135deg, #2563EB, #06B6D4)'
+                    : 'linear-gradient(135deg, var(--accent-from), var(--accent-to))',
+                  boxShadow: isEmp
+                    ? '0 4px 14px rgba(37, 99, 235, 0.25)'
+                    : '0 4px 14px var(--accent-glow)'
                 }}
                 className="text-white font-medium hover:opacity-95 transition-all shadow-md active:scale-95"
               >
