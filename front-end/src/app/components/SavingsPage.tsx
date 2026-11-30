@@ -605,166 +605,257 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
 
       {/* Add Goal Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <Card className="w-full max-w-md bg-white dark:bg-gray-800 p-6 dark:text-white">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-semibold">Create Savings Goal</h3>
-              <Button variant="ghost" size="sm" onClick={() => setShowAddModal(false)} className="dark:text-gray-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+          <div className="relative w-full max-w-lg bg-white dark:bg-[#0f172a] border border-gray-200 dark:border-slate-700/60 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden my-auto text-gray-900 dark:text-white">
+            {/* Header */}
+            <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-slate-800 shrink-0">
+              <div className="flex items-center gap-2.5">
+                <div className={`w-9 h-9 rounded-xl ${accentBg} flex items-center justify-center`}>
+                  <Target className={`w-5 h-5 ${motivText}`} />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold">Create Savings Goal</h3>
+                  <p className="text-xs text-gray-500 dark:text-slate-400">Set a target and track your savings</p>
+                </div>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowAddModal(false)}
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-white rounded-xl h-8 w-8 p-0"
+              >
                 <X className="w-5 h-5" />
               </Button>
             </div>
 
-            <div className="space-y-4">
+            {/* Scrollable Form Body */}
+            <div className="p-5 overflow-y-auto space-y-4 text-left custom-scrollbar">
               <div>
-                <Label className="dark:text-gray-300">Goal Name</Label>
+                <Label className="text-sm font-medium text-gray-700 dark:text-slate-300">Goal Name</Label>
                 <Input
-                  placeholder="e.g., New Laptop"
-                  className="mt-2 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  placeholder="e.g., New Laptop, Emergency Fund"
+                  className="mt-1.5 h-10 rounded-xl bg-gray-50 dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 dark:text-white focus:ring-2 focus:ring-blue-500/20"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                 />
               </div>
+
               <div>
-                <Label className="dark:text-gray-300">Target Amount ({getCurrencySymbol()})</Label>
-                <Input
-                  type="number"
-                  placeholder="0"
-                  className="mt-2 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                  value={newTarget}
-                  onChange={(e) => setNewTarget(e.target.value)}
-                />
+                <Label className="text-sm font-medium text-gray-700 dark:text-slate-300">Target Amount ({getCurrencySymbol()})</Label>
+                <div className="relative mt-1.5">
+                  <Input
+                    type="number"
+                    placeholder="0"
+                    className="h-10 rounded-xl bg-gray-50 dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 dark:text-white"
+                    value={newTarget}
+                    onChange={(e) => setNewTarget(e.target.value)}
+                  />
+                </div>
               </div>
+
               <div>
-                <div className="flex items-center justify-between">
-                  <Label className="dark:text-gray-300">Select Icon</Label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <Label className="text-sm font-medium text-gray-700 dark:text-slate-300">Select Icon</Label>
                   {isCategorizing && (
-                    <span className="text-xs text-blue-500 dark:text-blue-400 flex items-center gap-1 animate-pulse">
-                      <Sparkles className="w-3 h-3" /> AI Thinking...
+                    <span className="text-xs text-blue-500 dark:text-blue-400 flex items-center gap-1 animate-pulse font-medium">
+                      <Sparkles className="w-3.5 h-3.5" /> AI Suggesting...
                     </span>
                   )}
                 </div>
-                <div className="grid grid-cols-6 gap-3 mt-2">
+                {/* Compact scrollable icon selector */}
+                <div className="grid grid-cols-6 sm:grid-cols-7 gap-2 p-2.5 max-h-[140px] overflow-y-auto rounded-xl bg-gray-50 dark:bg-slate-900/60 border border-gray-200 dark:border-slate-800 custom-scrollbar">
                   {professionalIcons.map((iconName) => (
                     <button
                       key={iconName}
                       type="button"
                       onClick={() => setNewEmoji(iconName)}
-                      className={`p-3 rounded-xl transition-colors flex items-center justify-center text-gray-600 dark:text-gray-300 ${newEmoji === iconName
-                          ? `${accentBg} border ${accentBorder} text-blue-600 dark:text-blue-400 shadow-sm`
-                          : "hover:bg-gray-100 dark:hover:bg-gray-700 border border-transparent"
-                        }`}
+                      className={`p-2.5 rounded-xl transition-all flex items-center justify-center ${
+                        newEmoji === iconName
+                          ? `${accentBg} border-2 ${accentBorder} text-blue-600 dark:text-blue-400 shadow-sm scale-105`
+                          : "text-gray-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white border border-transparent"
+                      }`}
+                      title={iconName}
                     >
-                      {renderIcon(iconName, "w-6 h-6")}
+                      {renderIcon(iconName, "w-5 h-5")}
                     </button>
                   ))}
                 </div>
               </div>
+
               <div>
-                <Label className="dark:text-gray-300">Priority Level (%)</Label>
-                <div className="flex gap-2 mt-2">
+                <div className="flex items-center justify-between mb-1">
+                  <Label className="text-sm font-medium text-gray-700 dark:text-slate-300">Priority Weight (%)</Label>
+                  <span className="text-xs text-gray-400 dark:text-slate-500 font-mono">{newPriorityWeight || "0"}%</span>
+                </div>
+                <div className="flex gap-2">
                   <Input
                     type="number"
                     placeholder="e.g. 100"
-                    className="dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    className="h-10 rounded-xl bg-gray-50 dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 dark:text-white"
                     value={newPriorityWeight}
                     onChange={(e) => setNewPriorityWeight(e.target.value)}
                   />
-                  <Button variant="outline" type="button" onClick={() => setNewPriorityWeight("0")}>
+                  <Button
+                    variant="outline"
+                    type="button"
+                    onClick={() => setNewPriorityWeight("0")}
+                    className="h-10 px-3 text-xs rounded-xl border-gray-200 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-800"
+                  >
                     Set Later
                   </Button>
                 </div>
-                <p className="text-xs text-gray-500 mt-1">If you have multiple goals, this determines the % of unspent budget it receives.</p>
+                <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  If you have multiple goals, this determines the percentage of unspent budget it receives during monthly rollover.
+                </p>
               </div>
+            </div>
+
+            {/* Sticky / Dedicated Footer */}
+            <div className="p-4 sm:p-5 border-t border-gray-100 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/50 flex items-center justify-end gap-3 shrink-0">
+              <Button
+                variant="outline"
+                type="button"
+                onClick={() => setShowAddModal(false)}
+                className="h-10 px-4 rounded-xl border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800"
+              >
+                Cancel
+              </Button>
               <Button
                 onClick={handleCreateGoal}
-                className={`w-full bg-gradient-to-r ${accentGradient} text-white`}
+                className={`h-10 px-5 rounded-xl bg-gradient-to-r ${accentGradient} text-white font-medium shadow-md shadow-blue-500/20`}
               >
                 Create Goal
               </Button>
             </div>
-          </Card>
+          </div>
         </div>
       )}
 
       {/* Edit Goal Modal */}
       {editGoalId && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <Card className="w-full max-w-md bg-white dark:bg-gray-800 p-6 dark:text-white">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-semibold">Edit Savings Goal</h3>
-              <Button variant="ghost" size="sm" onClick={() => setEditGoalId(null)} className="dark:text-gray-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+          <div className="relative w-full max-w-lg bg-white dark:bg-[#0f172a] border border-gray-200 dark:border-slate-700/60 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden my-auto text-gray-900 dark:text-white">
+            {/* Header */}
+            <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-slate-800 shrink-0">
+              <div className="flex items-center gap-2.5">
+                <div className={`w-9 h-9 rounded-xl ${accentBg} flex items-center justify-center`}>
+                  <Edit2 className={`w-5 h-5 ${motivText}`} />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold">Edit Savings Goal</h3>
+                  <p className="text-xs text-gray-500 dark:text-slate-400">Update goal parameters and priority</p>
+                </div>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setEditGoalId(null)}
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-white rounded-xl h-8 w-8 p-0"
+              >
                 <X className="w-5 h-5" />
               </Button>
             </div>
 
-            <div className="space-y-4">
+            {/* Scrollable Form Body */}
+            <div className="p-5 overflow-y-auto space-y-4 text-left custom-scrollbar">
               <div>
-                <Label className="dark:text-gray-300">Goal Name</Label>
+                <Label className="text-sm font-medium text-gray-700 dark:text-slate-300">Goal Name</Label>
                 <Input
-                  placeholder="e.g., New Laptop"
-                  className="mt-2 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  placeholder="e.g., New Laptop, Emergency Fund"
+                  className="mt-1.5 h-10 rounded-xl bg-gray-50 dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 dark:text-white"
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
                 />
               </div>
+
               <div>
-                <Label className="dark:text-gray-300">Target Amount ({getCurrencySymbol()})</Label>
-                <Input
-                  type="number"
-                  placeholder="0"
-                  className="mt-2 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                  value={editTarget}
-                  onChange={(e) => setEditTarget(e.target.value)}
-                />
+                <Label className="text-sm font-medium text-gray-700 dark:text-slate-300">Target Amount ({getCurrencySymbol()})</Label>
+                <div className="relative mt-1.5">
+                  <Input
+                    type="number"
+                    placeholder="0"
+                    className="h-10 rounded-xl bg-gray-50 dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 dark:text-white"
+                    value={editTarget}
+                    onChange={(e) => setEditTarget(e.target.value)}
+                  />
+                </div>
               </div>
+
               <div>
-                <div className="flex items-center justify-between">
-                  <Label className="dark:text-gray-300">Select Icon</Label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <Label className="text-sm font-medium text-gray-700 dark:text-slate-300">Select Icon</Label>
                   {isCategorizing && (
-                    <span className="text-xs text-blue-500 dark:text-blue-400 flex items-center gap-1 animate-pulse">
-                      <Sparkles className="w-3 h-3" /> AI Thinking...
+                    <span className="text-xs text-blue-500 dark:text-blue-400 flex items-center gap-1 animate-pulse font-medium">
+                      <Sparkles className="w-3.5 h-3.5" /> AI Suggesting...
                     </span>
                   )}
                 </div>
-                <div className="grid grid-cols-6 gap-3 mt-2">
+                {/* Compact scrollable icon selector */}
+                <div className="grid grid-cols-6 sm:grid-cols-7 gap-2 p-2.5 max-h-[140px] overflow-y-auto rounded-xl bg-gray-50 dark:bg-slate-900/60 border border-gray-200 dark:border-slate-800 custom-scrollbar">
                   {professionalIcons.map((iconName) => (
                     <button
                       key={iconName}
                       type="button"
                       onClick={() => setEditEmoji(iconName)}
-                      className={`p-3 rounded-xl transition-colors flex items-center justify-center text-gray-600 dark:text-gray-300 ${editEmoji === iconName
-                          ? `${accentBg} border ${accentBorder} text-blue-600 dark:text-blue-400 shadow-sm`
-                          : "hover:bg-gray-100 dark:hover:bg-gray-700 border border-transparent"
-                        }`}
+                      className={`p-2.5 rounded-xl transition-all flex items-center justify-center ${
+                        editEmoji === iconName
+                          ? `${accentBg} border-2 ${accentBorder} text-blue-600 dark:text-blue-400 shadow-sm scale-105`
+                          : "text-gray-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white border border-transparent"
+                      }`}
+                      title={iconName}
                     >
-                      {renderIcon(iconName, "w-6 h-6")}
+                      {renderIcon(iconName, "w-5 h-5")}
                     </button>
                   ))}
                 </div>
               </div>
+
               <div>
-                <Label className="dark:text-gray-300">Priority Level (%)</Label>
-                <div className="flex gap-2 mt-2">
+                <div className="flex items-center justify-between mb-1">
+                  <Label className="text-sm font-medium text-gray-700 dark:text-slate-300">Priority Weight (%)</Label>
+                  <span className="text-xs text-gray-400 dark:text-slate-500 font-mono">{editPriorityWeight || "0"}%</span>
+                </div>
+                <div className="flex gap-2">
                   <Input
                     type="number"
                     placeholder="e.g. 100"
-                    className="dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    className="h-10 rounded-xl bg-gray-50 dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 dark:text-white"
                     value={editPriorityWeight}
                     onChange={(e) => setEditPriorityWeight(e.target.value)}
                   />
-                  <Button variant="outline" type="button" onClick={() => setEditPriorityWeight("0")}>
+                  <Button
+                    variant="outline"
+                    type="button"
+                    onClick={() => setEditPriorityWeight("0")}
+                    className="h-10 px-3 text-xs rounded-xl border-gray-200 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-800"
+                  >
                     Set Later
                   </Button>
                 </div>
+                <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  Determines the percentage of unspent budget this goal automatically receives.
+                </p>
               </div>
+            </div>
+
+            {/* Sticky / Dedicated Footer */}
+            <div className="p-4 sm:p-5 border-t border-gray-100 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/50 flex items-center justify-end gap-3 shrink-0">
+              <Button
+                variant="outline"
+                type="button"
+                onClick={() => setEditGoalId(null)}
+                className="h-10 px-4 rounded-xl border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800"
+              >
+                Cancel
+              </Button>
               <Button
                 onClick={handleUpdateGoal}
-                className={`w-full bg-gradient-to-r ${accentGradient} text-white`}
+                className={`h-10 px-5 rounded-xl bg-gradient-to-r ${accentGradient} text-white font-medium shadow-md shadow-blue-500/20`}
               >
                 Update Goal
               </Button>
             </div>
-          </Card>
+          </div>
         </div>
       )}
 
