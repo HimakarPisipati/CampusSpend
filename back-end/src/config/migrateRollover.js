@@ -1,5 +1,5 @@
 require("dotenv").config();
-const db = require("./src/config/db");
+const db = require("./db");
 
 async function migrateRollover() {
   console.log("⚡ [Migration] Checking and creating budget rollover tables & columns...");
