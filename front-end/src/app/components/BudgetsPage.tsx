@@ -13,6 +13,7 @@ import { CustomModal } from "./ui/CustomModal";
 
 // ✅ Import API services
 import { getBudgets, addBudget, updateBudget, deleteBudget, getTransactions, getUserProfile } from "../../api/services";
+import { useAppData } from "../../context/AppDataContext";
 
 interface BudgetsPageProps {
   userMode?: string;
@@ -27,10 +28,19 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
   const btnWhiteText = isEmployee ? 'text-blue-600' : 'text-[var(--accent-primary)]';
   const progressBg = isEmployee ? 'bg-blue-800' : 'bg-[var(--accent-primary)]';
 
-  const [budgets, setBudgets] = useState<any[]>([]);
-  const [transactions, setTransactions] = useState<any[]>([]);
+  const {
+    budgets: cachedBudgets,
+    transactions: cachedTransactions,
+    isHydrated,
+    addBudget: ctxAddBudget,
+    updateBudget: ctxUpdateBudget,
+    deleteBudget: ctxDeleteBudget,
+  } = useAppData();
+
+  const [budgets, setBudgets] = useState<any[]>(() => (isHydrated ? cachedBudgets : []));
+  const [transactions, setTransactions] = useState<any[]>(() => (isHydrated ? cachedTransactions : []));
   const [budgetModel] = useState<'new'>('new');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!isHydrated);
 
   // ✅ Modal State
   const [modalConfig, setModalConfig] = useState<{
@@ -68,12 +78,18 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
   const [alertThreshold, setAlertThreshold] = useState("80");
 
   const loadData = async () => {
+    if (isHydrated) {
+      setBudgets(cachedBudgets);
+      setTransactions(cachedTransactions);
+      setLoading(false);
+      return;
+    }
+
     try {
       setLoading(true);
-      const [budgetRes, transRes, profileRes] = await Promise.all([
+      const [budgetRes, transRes] = await Promise.all([
         getBudgets(),
-        getTransactions(),
-        getUserProfile()
+        getTransactions()
       ]);
 
       setBudgets(Array.isArray(budgetRes.data) ? budgetRes.data : []);
@@ -88,8 +104,14 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
   };
 
   useEffect(() => {
-    loadData();
-  }, []);
+    if (isHydrated) {
+      setBudgets(cachedBudgets);
+      setTransactions(cachedTransactions);
+      setLoading(false);
+    } else {
+      loadData();
+    }
+  }, [isHydrated, cachedBudgets, cachedTransactions]);
 
   const getCategorySpending = (catName: string) => {
     if (!transactions || transactions.length === 0) return 0;
@@ -135,17 +157,16 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
       }
 
       if (finalEditingId) {
-        await updateBudget(finalEditingId, budgetData);
+        await ctxUpdateBudget(finalEditingId, budgetData);
         showAlert("Updated!", "Budget has been updated successfully ✅", "success");
       } else {
-        await addBudget(budgetData);
+        await ctxAddBudget(budgetData);
         showAlert("Added!", "New budget has been added successfully ✅", "success");
       }
       setShowAddModal(false);
       setEditingId(null);
       setCategory("General");
       setLimit("");
-      loadData();
     } catch (error: any) {
       showAlert("Error", error?.response?.data?.message || "Failed to save budget", "error");
     }
@@ -157,8 +178,7 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
       "Are you sure you want to delete this budget? This action cannot be undone.",
       async () => {
         try {
-          await deleteBudget(id);
-          loadData();
+          await ctxDeleteBudget(id);
         } catch (error) {
           console.error("Failed to delete budget", error);
         }

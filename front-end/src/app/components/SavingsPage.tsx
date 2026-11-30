@@ -45,6 +45,7 @@ const renderIcon = (iconName: string, className: string = "w-8 h-8") => {
 
 // Import services
 import { getSavingsGoals, addSavingsGoal, updateSavingsGoal, deleteSavingsGoal, categorizeGoalIcon, getMonthlySavingsStats, sweepBudgetToGoal, setPrimarySavingsGoal, checkBudgetRollover } from "../../api/services";
+import { useAppData } from "../../context/AppDataContext";
 
 interface SavingsPageProps {
   userMode?: string;
@@ -65,8 +66,17 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
   const newGoalIconBg = isEmployee ? 'bg-blue-100 dark:bg-blue-900/30' : 'bg-accent-glow-subtle';
   const newGoalIconColor = isEmployee ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--accent-primary)]';
 
-  const [goals, setGoals] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const {
+    savingsGoals: cachedGoals,
+    isHydrated,
+    addGoal: ctxAddGoal,
+    updateGoal: ctxUpdateGoal,
+    deleteGoal: ctxDeleteGoal,
+    contributeToGoal: ctxContributeToGoal,
+  } = useAppData();
+
+  const [goals, setGoals] = useState<any[]>(() => (isHydrated ? cachedGoals : []));
+  const [loading, setLoading] = useState(!isHydrated);
 
   // Filter States
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1);
@@ -187,14 +197,13 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
   const handleUpdateGoal = async () => {
     if (!editName || !editTarget) return showAlert("Wait!", "Please fill in name and target", "warning");
     try {
-      await updateSavingsGoal(editGoalId!, {
+      await ctxUpdateGoal(editGoalId!, {
         name: editName,
         targetAmount: Number(editTarget),
         emoji: editEmoji,
         priorityWeight: Number(editPriorityWeight) || 100
       });
       setEditGoalId(null);
-      loadGoals();
       showAlert("Success", "Goal updated successfully!", "success");
     } catch (error: any) {
       showAlert("Error", error?.response?.data?.message || "Failed to update goal", "error");
@@ -205,11 +214,12 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
     try {
       if (currentIsPrimary) {
         // Toggle off
-        await updateSavingsGoal(goalId, { isPrimary: false });
+        await ctxUpdateGoal(goalId, { isPrimary: false });
       } else {
         await setPrimarySavingsGoal(goalId);
+        // Refresh local cache representation
+        ctxUpdateGoal(goalId, { isPrimary: true });
       }
-      loadGoals();
       showAlert("Auto-Rollover Target", currentIsPrimary ? "Removed auto-rollover priority." : "Goal set as your primary Auto-Rollover Target!", "success");
     } catch (err: any) {
       showAlert("Error", err?.response?.data?.message || "Failed to update rollover target", "error");
@@ -217,6 +227,12 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
   };
 
   const loadGoals = async () => {
+    if (isHydrated) {
+      setGoals(cachedGoals);
+      setLoading(false);
+      return;
+    }
+
     try {
       setLoading(true);
       const res = await getSavingsGoals();
@@ -239,11 +255,16 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
   };
 
   useEffect(() => {
-    loadGoals();
+    if (isHydrated) {
+      setGoals(cachedGoals);
+      setLoading(false);
+    } else {
+      loadGoals();
+    }
     loadMonthlyStats();
-  }, [selectedMonth, selectedYear]);
+  }, [selectedMonth, selectedYear, isHydrated, cachedGoals]);
 
-  const totalSaved = goals.reduce((sum, g) => sum + (Number(g.currentAmount) || 0), 0);
+  const totalSaved = goals.reduce((sum, g) => sum + (Number(g.currentAmount || g.savedAmount) || 0), 0);
   const totalTarget = goals.reduce((sum, g) => sum + (Number(g.targetAmount) || 0), 0);
 
   const handleContribute = async (goalId: string) => {
@@ -252,11 +273,10 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
 
     if (amount > 0 && goal) {
       try {
-        const newAmount = (Number(goal.currentAmount) || 0) + amount;
-        await updateSavingsGoal(goalId, { currentAmount: newAmount });
+        await ctxContributeToGoal(goalId, amount);
         setContributeAmount('');
         setShowContributeModal(null);
-        loadGoals();
+        showAlert("Success", `Contributed ${getCurrencySymbol()}${amount.toLocaleString()} to ${goal.name || 'goal'}!`, "success");
       } catch (error: any) {
         showAlert("Error", error?.response?.data?.message || "Failed to update savings goal", "error");
       }
@@ -266,7 +286,7 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
   const handleCreateGoal = async () => {
     if (!newName || !newTarget) return showAlert("Wait!", "Please fill in name and target", "warning");
     try {
-      await addSavingsGoal({
+      await ctxAddGoal({
         name: newName,
         targetAmount: Number(newTarget),
         currentAmount: 0,
@@ -278,7 +298,6 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
       setNewEmoji("Target");
       setNewPriorityWeight("100");
       setShowAddModal(false);
-      loadGoals();
     } catch (error: any) {
       showAlert("Error", error?.response?.data?.message || "Failed to create goal", "error");
     }
@@ -290,8 +309,7 @@ export function SavingsPage({ userMode = 'student' }: SavingsPageProps) {
       "Are you sure you want to delete this savings goal? This action cannot be undone.",
       async () => {
         try {
-          await deleteSavingsGoal(id);
-          loadGoals();
+          await ctxDeleteGoal(id);
         } catch (error) {
           console.error("Failed to delete goal");
         }

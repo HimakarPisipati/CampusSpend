@@ -28,10 +28,13 @@ import { AnnouncementsPage } from "./components/AnnouncementsPage";
 import { AboutUsPage } from "./components/AboutUsPage";
 import { login } from "../api/services";
 import { useAccent } from "../context/AccentContext";
+import { useAppData } from "../context/AppDataContext";
+import { AppPreloader } from "./components/ui/AppPreloader";
 
 export default function App() {
   const token = localStorage.getItem("token");
   const { setIsEmployee } = useAccent();
+  const { isHydrated, isPreloading, preloadAllData } = useAppData();
 
   const [currentPage, setCurrentPage] = useState<string>(() => {
     if (!token) return "landing";
@@ -142,6 +145,14 @@ export default function App() {
     }
   }, [currentPage]);
 
+  // Preload app financial data when navigating to any protected route
+  useEffect(() => {
+    const currentToken = localStorage.getItem("token");
+    if (protectedPages.includes(currentPage) && currentToken && !isHydrated) {
+      preloadAllData();
+    }
+  }, [currentPage, isHydrated, preloadAllData]);
+
   // Public pages
   if (currentPage === "landing") {
     return <LandingPage onNavigate={handleNavigate} userMode={userMode} onModeChange={handleModeChange} />;
@@ -210,20 +221,23 @@ export default function App() {
 
   // Protected pages layout
   return (
-    <Dashboard onNavigate={handleNavigate} currentPage={currentPage} userMode={userMode}>
-      {/* The Dashboard component handles the "Home" view internally when 
-        currentPage === 'dashboard', so we don't need a child component here.
-      */}
-      {currentPage === "transactions" && <TransactionsPage userMode={userMode} />}
-      {currentPage === "budgets" && <BudgetsPage userMode={userMode} />}
-      {currentPage === "savings" && <SavingsPage userMode={userMode} />}
-      {currentPage === "dues" && <DuesPage userMode={userMode} />}
-      {currentPage === "salary" && <SalaryPage />}
-      {currentPage === "analytics" && <AnalyticsPage userMode={userMode} />}
-      {currentPage === "settings" && <SettingsPage onNavigate={handleNavigate} userMode={userMode} onModeChange={handleModeChange} />}
-      {currentPage === "reminders" && <RemindersPage userMode={userMode} />}
-      {currentPage === "chat" && <ChatPage />}
-      {currentPage === "admin" && <AdminPage />}
-    </Dashboard>
+    <>
+      <AppPreloader />
+      <Dashboard onNavigate={handleNavigate} currentPage={currentPage} userMode={userMode}>
+        {/* The Dashboard component handles the "Home" view internally when 
+          currentPage === 'dashboard', so we don't need a child component here.
+        */}
+        {currentPage === "transactions" && <TransactionsPage userMode={userMode} />}
+        {currentPage === "budgets" && <BudgetsPage userMode={userMode} />}
+        {currentPage === "savings" && <SavingsPage userMode={userMode} />}
+        {currentPage === "dues" && <DuesPage userMode={userMode} />}
+        {currentPage === "salary" && <SalaryPage />}
+        {currentPage === "analytics" && <AnalyticsPage userMode={userMode} />}
+        {currentPage === "settings" && <SettingsPage onNavigate={handleNavigate} userMode={userMode} onModeChange={handleModeChange} />}
+        {currentPage === "reminders" && <RemindersPage userMode={userMode} />}
+        {currentPage === "chat" && <ChatPage />}
+        {currentPage === "admin" && <AdminPage />}
+      </Dashboard>
+    </>
   );
 }

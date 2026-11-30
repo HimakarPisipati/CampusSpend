@@ -23,6 +23,7 @@ import { TutorialOverlay } from './TutorialOverlay';
 import { CategoryIcon } from './CategoryIcon';
 import { AccentColorPicker } from "./ui/AccentColorPicker";
 import { useAccent } from "../../context/AccentContext";
+import { useAppData } from "../../context/AppDataContext";
 
 interface DashboardProps {
   onNavigate: (page: string) => void;
@@ -41,6 +42,18 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
   });
   const { currentTheme } = useAccent();
   const accentColor = isAdmin ? 'slate' : (isEmployee ? 'blue' : currentTheme.id);
+
+  // Global cached data
+  const {
+    transactions: cachedTransactions,
+    budgets: cachedBudgets,
+    totalBudget: cachedTotalBudget,
+    dues: cachedDues,
+    salaries: cachedSalaries,
+    reminders: cachedReminders,
+    userProfile: cachedProfile,
+    isHydrated,
+  } = useAppData();
 
   // Theme colors based on mode and role
   const theme = useMemo(() => {
@@ -152,6 +165,23 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
 
   // ✅ Fetch Transactions AND Budgets
   useEffect(() => {
+    // If global cache is already hydrated, sync state immediately with 0ms delay!
+    if (isHydrated) {
+      setTransactions(cachedTransactions);
+      setTotalBudget(cachedTotalBudget);
+      setDuesData(cachedDues);
+      if (isEmployee && cachedSalaries.length > 0) {
+        setSalaryData(cachedSalaries[0]);
+      }
+      const upcoming = (cachedReminders || [])
+        .filter((r: any) => !r.isPaid)
+        .sort((a: any, b: any) => new Date(a.reminderDate).getTime() - new Date(b.reminderDate).getTime())
+        .slice(0, 3);
+      setRemindersData(upcoming);
+      setLoading(false);
+      return;
+    }
+
     const loadData = async () => {
       if (currentPage === 'dashboard') {
         try {
@@ -212,7 +242,7 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
     };
 
     loadData();
-  }, [currentPage]);
+  }, [currentPage, isHydrated, cachedTransactions, cachedTotalBudget, cachedDues, cachedSalaries, cachedReminders]);
 
   // ✅ Fetch Notifications
   const fetchNotifications = async () => {

@@ -35,6 +35,7 @@ import { categories, getCategoryIcon, getCategoryColor, getCategories } from "..
 import { addTransaction, getTransactions, getBudgets, deleteTransaction, updateTransaction, scanReceipt, categorizeExpense } from "../../api/services";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
+import { useAppData } from "../../context/AppDataContext";
 
 type BackendTransaction = {
   _id: string;
@@ -73,8 +74,16 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
   const [timeFilter, setTimeFilter] = useState<"all" | "24h" | "3d" | "1w" | "1m">("all");
 
   // Backend data
-  const [transactions, setTransactions] = useState<BackendTransaction[]>([]);
-  const [loading, setLoading] = useState(true);
+  const {
+    transactions: cachedTransactions,
+    isHydrated,
+    addTransaction: ctxAddTransaction,
+    updateTransaction: ctxUpdateTransaction,
+    deleteTransaction: ctxDeleteTransaction,
+  } = useAppData();
+
+  const [transactions, setTransactions] = useState<BackendTransaction[]>(() => (isHydrated ? (cachedTransactions as any) : []));
+  const [loading, setLoading] = useState(!isHydrated);
   const [userData, setUserData] = useState<{name: string, email: string, _id: string} | null>(null);
   const [globalBudget, setGlobalBudget] = useState(0);
 
@@ -249,6 +258,12 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
 
   const loadTransactions = async () => {
+    if (isHydrated && cachedTransactions.length >= 0) {
+      setTransactions(cachedTransactions as any);
+      setLoading(false);
+      return;
+    }
+
     try {
       setLoading(true);
       const res = await getTransactions();
@@ -264,8 +279,13 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
   };
 
   useEffect(() => {
-    loadTransactions();
-  }, []);
+    if (isHydrated) {
+      setTransactions(cachedTransactions as any);
+      setLoading(false);
+    } else {
+      loadTransactions();
+    }
+  }, [isHydrated, cachedTransactions]);
 
   // ✅ New Delete Handler
   const handleDeleteTransaction = (id: string) => {
@@ -276,8 +296,8 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
         try {
           // Optimistically remove from UI first for speed
           setTransactions((prev) => prev.filter((t) => t._id !== id));
-          // Call backend
-          await deleteTransaction(id);
+          // Call context mutation (updates both cache and backend)
+          await ctxDeleteTransaction(id);
         } catch (err: any) {
           console.log(err);
           showAlert("Error", err?.response?.data?.message || "Failed to delete transaction ❌", "error");
@@ -370,12 +390,12 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
       console.log("DEBUG: final payload:", payload);
 
       if (editingTransaction) {
-        // UPDATE existing transaction
-        await updateTransaction(editingTransaction._id, payload);
+        // UPDATE existing transaction via context
+        await ctxUpdateTransaction(editingTransaction._id, payload);
         showAlert("Updated!", "Transaction has been updated successfully ✅", "success");
       } else {
-        // ADD new transaction
-        await addTransaction(payload);
+        // ADD new transaction via context
+        await ctxAddTransaction(payload);
         showAlert("Added!", "New transaction has been added successfully ✅", "success");
       }
 
@@ -389,9 +409,6 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
       setPaymentMethod("UPI");
       setTransactionType("expense");
       setDate(new Date().toISOString().split("T")[0]);
-
-      // Reload from backend
-      await loadTransactions();
     } catch (err: any) {
       console.log(err);
       showAlert("Error", err?.response?.data?.message || "Failed to save transaction ❌", "error");
