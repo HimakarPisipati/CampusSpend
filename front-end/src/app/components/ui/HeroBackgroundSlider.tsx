@@ -58,14 +58,14 @@ export function HeroBackgroundSlider({ mode = "student", className = "" }: HeroB
           <div
             key={src}
             className={`absolute inset-0 transition-opacity duration-1500 ease-in-out ${
-              isActive ? "opacity-25 dark:opacity-20" : "opacity-0"
+              isActive ? "opacity-45 dark:opacity-55" : "opacity-0"
             }`}
           >
             <img
               src={src}
               alt=""
               loading="eager"
-              className={`w-full h-full object-cover filter blur-[1.5px] transform transition-transform duration-[7000ms] ease-out motion-reduce:transform-none ${
+              className={`w-full h-full object-cover filter contrast-110 saturate-110 transform transition-transform duration-[7000ms] ease-out motion-reduce:transform-none ${
                 isActive ? "scale-105" : "scale-100"
               }`}
             />
@@ -74,12 +74,12 @@ export function HeroBackgroundSlider({ mode = "student", className = "" }: HeroB
       })}
 
       {/* Dimming gradient layers ensuring top-tier text readability and contrast in both themes */}
-      {/* Light theme scrim: softly darkens and smooths contrast */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/85 to-white dark:hidden" />
+      {/* Light theme scrim: gentle ambient gradient that lets details shine through with crisp text */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-white/60 to-white pointer-events-none dark:hidden" />
 
-      {/* Dark theme scrim: dark atmospheric radial & linear blend into background */}
-      <div className="absolute inset-0 hidden dark:block bg-gradient-to-b from-slate-950/75 via-slate-950/90 to-slate-950" />
-      <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-slate-950/60 to-slate-950/95" />
+      {/* Dark theme scrim: refined radial & linear gradient for clear visibility and smooth edges */}
+      <div className="absolute inset-0 hidden dark:block bg-gradient-to-b from-[#0b0f17]/40 via-[#0b0f17]/70 to-[#0b0f17] pointer-events-none" />
+      <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#0b0f17]/60 to-[#0b0f17] pointer-events-none" />
     </div>
   );
 }

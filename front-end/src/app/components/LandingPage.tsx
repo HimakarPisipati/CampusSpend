@@ -338,7 +338,7 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
           <div className="text-center animate-in fade-in slide-in-from-bottom duration-1000">
 
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 drop-shadow-sm dark:drop-shadow-md">
               {isEmp ? 'Manage your salary.' : 'Track every rupee.'}
               <br />
               <span
@@ -355,7 +355,7 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
               </span>
             </h1>
 
-            <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-700 dark:text-gray-300 mb-10 max-w-2xl mx-auto drop-shadow-xs dark:drop-shadow-sm font-medium">
               Experience the future of finance with <strong style={{ color: isEmp ? '#2563EB' : 'var(--accent-primary)' }}>CampusSense</strong>.
               Scan bills instantly, chat with your expenses, and build better habits with AI-powered predictions.
             </p>
