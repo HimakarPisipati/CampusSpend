@@ -3,9 +3,10 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Card } from "./ui/card";
-import { Mail, Lock, ArrowLeft, ShieldCheck, KeyRound, Check, Eye, EyeOff } from "lucide-react";
+import { Mail, Lock, ArrowLeft, ShieldCheck, KeyRound, Check, Eye, EyeOff, AlertCircle } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { forgotPassword, resetPassword, resendOtp } from "../../api/services";
+import { toast } from "sonner";
 
 const checkPasswordStrength = (pass: string) => {
   const criteria = [
@@ -63,6 +64,7 @@ export function ForgotPasswordPage({ onNavigate, userMode }: ForgotPasswordPageP
     const [resendCooldown, setResendCooldown] = useState(0);
     const [isPasswordFocused, setIsPasswordFocused] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState("");
     const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
     const isEmp = userMode === 'employee';
@@ -89,18 +91,23 @@ export function ForgotPasswordPage({ onNavigate, userMode }: ForgotPasswordPageP
     const handleSendOtp = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
+        setError("");
         try {
             await forgotPassword({ email });
             setStep("otp");
             setResendCooldown(60);
+            toast.info("Password reset OTP sent to your email!");
         } catch (err: any) {
-            alert(err?.response?.data?.message || "Failed to send OTP ❌");
+            const msg = err?.response?.data?.message || "Failed to send OTP ❌";
+            setError(msg);
+            toast.error(msg);
         } finally {
             setLoading(false);
         }
     };
 
     const handleOtpChange = (index: number, value: string) => {
+        setError("");
         if (value.length > 1) {
             const chars = value.replace(/\D/g, "").split("").slice(0, 6);
             const newOtp = [...otp];
@@ -130,26 +137,37 @@ export function ForgotPasswordPage({ onNavigate, userMode }: ForgotPasswordPageP
     const handleVerifyOtp = () => {
         const otpString = otp.join("");
         if (otpString.length !== 6) {
-            return alert("Please enter the full 6-digit code");
+            setError("Please enter the full 6-digit code");
+            toast.warning("Please enter the full 6-digit code");
+            return;
         }
+        setError("");
         setStep("newPassword");
     };
 
     const handleResetPassword = async (e: React.FormEvent) => {
         e.preventDefault();
+        setError("");
         if (newPassword !== confirmPassword) {
-            return alert("Passwords don't match");
+            setError("Passwords don't match");
+            toast.error("Passwords don't match");
+            return;
         }
         if (newPassword.length < 6) {
-            return alert("Password must be at least 6 characters");
+            setError("Password must be at least 6 characters");
+            toast.error("Password must be at least 6 characters");
+            return;
         }
 
         setLoading(true);
         try {
             await resetPassword({ email, otp: otp.join(""), newPassword });
             setStep("success");
+            toast.success("Password reset successfully! 🎉");
         } catch (err: any) {
-            alert(err?.response?.data?.message || "Failed to reset password ❌");
+            const msg = err?.response?.data?.message || "Failed to reset password ❌";
+            setError(msg);
+            toast.error(msg);
         } finally {
             setLoading(false);
         }
@@ -160,9 +178,12 @@ export function ForgotPasswordPage({ onNavigate, userMode }: ForgotPasswordPageP
         try {
             await forgotPassword({ email });
             setResendCooldown(60);
-            alert("OTP resent to your email ✅");
+            setError("");
+            toast.success("OTP resent to your email ✅");
         } catch (err: any) {
-            alert(err?.response?.data?.message || "Failed to resend OTP ❌");
+            const msg = err?.response?.data?.message || "Failed to resend OTP ❌";
+            setError(msg);
+            toast.error(msg);
         }
     };
 
@@ -184,6 +205,12 @@ export function ForgotPasswordPage({ onNavigate, userMode }: ForgotPasswordPageP
                         </div>
 
                         <form onSubmit={handleSendOtp} className="space-y-5">
+                            {error && (
+                                <div className="flex items-start gap-2.5 p-3 text-sm text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-xl">
+                                    <AlertCircle className="w-5 h-5 flex-shrink-0 text-red-500 dark:text-red-400 mt-0.5" />
+                                    <span>{error}</span>
+                                </div>
+                            )}
                             <div className="space-y-2">
                                 <Label htmlFor="email" className="dark:text-gray-300">Email Address</Label>
                                 <div className="relative group">
@@ -231,6 +258,14 @@ export function ForgotPasswordPage({ onNavigate, userMode }: ForgotPasswordPageP
                             <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">We sent a 6-digit code to</p>
                             <p className={`text-sm font-semibold ${accentText}`}>{email}</p>
                         </div>
+
+                        {/* OTP Inline Error */}
+                        {error && (
+                            <div className="flex items-center gap-2 p-3 mb-6 text-sm text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-xl">
+                                <AlertCircle className="w-5 h-5 flex-shrink-0 text-red-500 dark:text-red-400" />
+                                <span>{error}</span>
+                            </div>
+                        )}
 
                         <div className="flex justify-center gap-3 mb-8">
                             {otp.map((digit, index) => (
@@ -297,6 +332,12 @@ export function ForgotPasswordPage({ onNavigate, userMode }: ForgotPasswordPageP
                         </div>
 
                         <form onSubmit={handleResetPassword} className="space-y-5">
+                            {error && (
+                                <div className="flex items-start gap-2.5 p-3 text-sm text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-xl">
+                                    <AlertCircle className="w-5 h-5 flex-shrink-0 text-red-500 dark:text-red-400 mt-0.5" />
+                                    <span>{error}</span>
+                                </div>
+                            )}
                             <div className="space-y-2">
                                 <Label htmlFor="newPassword" className="dark:text-gray-300">New Password</Label>
                                 <div className="relative group">

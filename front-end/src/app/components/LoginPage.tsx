@@ -3,9 +3,10 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Card } from "./ui/card";
-import { Wallet, Mail, Lock, ArrowLeft, GraduationCap, Briefcase, Coins, Sparkles, TrendingUp, Eye, EyeOff } from "lucide-react";
+import { Wallet, Mail, Lock, ArrowLeft, GraduationCap, Briefcase, Coins, Sparkles, TrendingUp, Eye, EyeOff, AlertCircle } from "lucide-react";
 import { login, adminVerifyOtp } from "../../api/services";
 import { motion, AnimatePresence } from "motion/react";
+import { toast } from "sonner";
 
 interface LoginPageProps {
   onNavigate: (page: string) => void;
@@ -19,6 +20,7 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [selectedMode, setSelectedMode] = useState<'student' | 'employee'>((userMode === 'student' || userMode === 'employee') ? userMode : landingMode);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const [showAdminOTP, setShowAdminOTP] = useState(false);
   const [adminOTP, setAdminOTP] = useState("");
 
@@ -41,6 +43,7 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
     try {
       const res = await login({ email, password, user_mode: selectedMode });
@@ -48,14 +51,21 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
       if (res.data.requiresAdminOTP) {
         setShowAdminOTP(true);
         setLoading(false);
+        toast.info("Admin verification required. Please enter the OTP sent to your email.");
         return;
       }
 
       // 🔥 Save token and user
       saveUserData(res.data);
+      toast.success(`Welcome back, ${res.data.name || "User"}! 🎉`);
       onNavigate(localStorage.getItem("pendingAction") === "writeReview" ? "landing" : "dashboard");
     } catch (err: any) {
-      alert(err?.response?.data?.message || "Login failed ❌");
+      const message =
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        "Invalid email or password. Please try again.";
+      setError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -64,13 +74,17 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
   const handleAdminOTPVerify = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
     try {
       const res = await adminVerifyOtp({ email, otp: adminOTP });
       saveUserData(res.data);
+      toast.success("Admin verification successful! 🛡️");
       onNavigate("dashboard");
     } catch (err: any) {
-      alert(err?.response?.data?.message || "Invalid Admin OTP ❌");
+      const message = err?.response?.data?.message || "Invalid Admin OTP ❌";
+      setError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -216,7 +230,7 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
                     <div className="flex p-1 bg-gray-100 dark:bg-slate-900/80 border border-gray-200 dark:border-slate-700/60 rounded-2xl gap-1">
                       <button
                         type="button"
-                        onClick={() => setSelectedMode("student")}
+                        onClick={() => { setSelectedMode("student"); setError(""); }}
                         className={`flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${
                           selectedMode === "student"
                             ? "bg-white dark:bg-slate-800 text-[var(--accent-primary)] shadow-sm border border-gray-200/60 dark:border-[var(--accent-primary)]/40"
@@ -228,7 +242,7 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setSelectedMode("employee")}
+                        onClick={() => { setSelectedMode("employee"); setError(""); }}
                         className={`flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${
                           selectedMode === "employee"
                             ? "bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm border border-gray-200/60 dark:border-blue-500/40"
@@ -241,6 +255,14 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
                     </div>
                   </div>
 
+                  {/* Sleek In-Form Error Banner */}
+                  {error && (
+                    <div className="flex items-start gap-2.5 p-3.5 text-sm text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-xl transition-all">
+                      <AlertCircle className="w-5 h-5 flex-shrink-0 text-red-500 dark:text-red-400 mt-0.5" />
+                      <span className="leading-snug">{error}</span>
+                    </div>
+                  )}
+
                   <div className="space-y-2">
                     <Label htmlFor="email" className="dark:text-gray-300 font-semibold ml-1">Email</Label>
                     <div className="relative group">
@@ -249,9 +271,13 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
                         id="email"
                         type="email"
                         placeholder={isEmp ? "name@company.com" : "student@college.edu"}
-                        className={`pl-12 h-14 rounded-2xl bg-white dark:bg-slate-900/60 border border-gray-200 dark:border-slate-700/60 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 focus:outline-none focus:ring-2 ${isEmp ? 'focus:ring-blue-500' : 'focus:ring-[var(--accent-primary)]'} focus:border-transparent transition-all`}
+                        className={`pl-12 h-14 rounded-2xl bg-white dark:bg-slate-900/60 border ${
+                          error
+                            ? "border-red-500 dark:border-red-500/80 focus:ring-red-500/30"
+                            : `border-gray-200 dark:border-slate-700/60 ${isEmp ? 'focus:ring-blue-500' : 'focus:ring-[var(--accent-primary)]'}`
+                        } text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:border-transparent transition-all`}
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => { setEmail(e.target.value); setError(""); }}
                         required
                       />
                     </div>
@@ -265,9 +291,13 @@ export function LoginPage({ onNavigate, userMode }: LoginPageProps) {
                         id="password"
                         type={showPassword ? "text" : "password"}
                         placeholder="••••••••"
-                        className={`pl-12 pr-12 h-14 rounded-2xl bg-white dark:bg-slate-900/60 border border-gray-200 dark:border-slate-700/60 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 focus:outline-none focus:ring-2 ${isEmp ? 'focus:ring-blue-500' : 'focus:ring-[var(--accent-primary)]'} focus:border-transparent transition-all`}
+                        className={`pl-12 pr-12 h-14 rounded-2xl bg-white dark:bg-slate-900/60 border ${
+                          error
+                            ? "border-red-500 dark:border-red-500/80 focus:ring-red-500/30"
+                            : `border-gray-200 dark:border-slate-700/60 ${isEmp ? 'focus:ring-blue-500' : 'focus:ring-[var(--accent-primary)]'}`
+                        } text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:border-transparent transition-all`}
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}
+                        onChange={(e) => { setPassword(e.target.value); setError(""); }}
                         required
                       />
                       <button

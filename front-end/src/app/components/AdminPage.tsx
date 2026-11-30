@@ -1,4 +1,5 @@
 import React, { useEffect, useState, Component, ErrorInfo, ReactNode } from "react";
+import { toast } from "sonner";
 import { 
   Users, 
   TrendingUp, 
@@ -171,9 +172,9 @@ export const AdminPage = () => {
     try {
       await deleteAdminUser(id);
       setUsers(users.filter(u => u.id !== id));
-      alert("User deleted successfully");
+      toast.success("User deleted successfully");
     } catch (error: any) {
-      alert(error?.response?.data?.message || "Failed to delete user");
+      toast.error(error?.response?.data?.message || "Failed to delete user");
     }
   };
 
@@ -186,7 +187,7 @@ export const AdminPage = () => {
         window.location.href = "/dashboard";
       }
     } catch (error: any) {
-      alert(error?.response?.data?.message || "Failed to impersonate");
+      toast.error(error?.response?.data?.message || "Failed to impersonate");
     }
   };
 
@@ -196,10 +197,10 @@ export const AdminPage = () => {
     setIsBroadcasting(true);
     try {
       await broadcastNotification(broadcastData);
-      alert("Broadcast sent successfully to all users!");
+      toast.success("Broadcast sent successfully to all users! 📢");
       setBroadcastData({ title: "", message: "", type: "info" });
     } catch (error) {
-      alert("Failed to send broadcast");
+      toast.error("Failed to send broadcast");
     } finally {
       setIsBroadcasting(false);
     }
@@ -209,9 +210,9 @@ export const AdminPage = () => {
     try {
       await respondToSupport(id, { response, status: 'resolved' });
       setSupportTickets(supportTickets.map(t => t.id === id ? { ...t, admin_response: response, status: 'resolved' } : t));
-      alert("Response sent successfully");
+      toast.success("Response sent successfully ✅");
     } catch (error) {
-      alert("Failed to send response");
+      toast.error("Failed to send response");
     }
   };
 

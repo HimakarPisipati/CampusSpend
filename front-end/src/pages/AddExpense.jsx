@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { addTransaction } from "../api/services";
+import { toast } from "sonner";
 
 export default function AddExpense() {
   const [amount, setAmount] = useState("");
@@ -26,7 +27,7 @@ export default function AddExpense() {
 
       const res = await addTransaction(payload);
 
-      alert("Expense Added ✅");
+      toast.success("Expense Added ✅");
       console.log(res.data);
 
       // reset form
@@ -36,7 +37,7 @@ export default function AddExpense() {
       setNote("");
     } catch (err) {
       console.log(err);
-      alert(err.response?.data?.message || "Failed to add expense ❌");
+      toast.error(err.response?.data?.message || "Failed to add expense ❌");
     }
   };
 

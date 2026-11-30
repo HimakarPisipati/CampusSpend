@@ -34,6 +34,7 @@ import {
 
 
 import { getReviews, addReview, updateReview, deleteReview } from "../../api/services";
+import { toast } from "sonner";
 
 import {
   Dialog,
@@ -179,7 +180,7 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
     e.preventDefault();
     const token = localStorage.getItem("token");
     if (!token) {
-      alert("Please login to write a review!");
+      toast.warning("Please login to write a review!");
       localStorage.setItem("pendingAction", "writeReview");
       onNavigate("login");
       return;
@@ -189,10 +190,10 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
     try {
       if (editingReview) {
         await updateReview(editingReview.id, { rating, comment });
-        alert("Review updated! ⭐");
+        toast.success("Review updated! ⭐");
       } else {
         await addReview({ rating, comment });
-        alert("Thank you for your review! ⭐");
+        toast.success("Thank you for your review! ⭐");
       }
       setIsReviewModalOpen(false);
       setEditingReview(null);
@@ -200,7 +201,7 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
       setRating(5);
       fetchReviews(); // Refresh list
     } catch (err: any) {
-      alert(err?.response?.data?.message || "Failed to submit review");
+      toast.error(err?.response?.data?.message || "Failed to submit review");
     } finally {
       setSubmitting(false);
     }
@@ -211,9 +212,9 @@ export function LandingPage({ onNavigate, userMode = "student", onModeChange }: 
     try {
       await deleteReview(id);
       fetchReviews();
-      alert("Review deleted");
+      toast.success("Review deleted");
     } catch (err: any) {
-      alert(err?.response?.data?.message || "Failed to delete review");
+      toast.error(err?.response?.data?.message || "Failed to delete review");
     }
   };
 

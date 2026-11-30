@@ -630,9 +630,10 @@ export function TransactionsPage({ userMode = 'student' }: TransactionsPageProps
       }
 
       doc.save(`CampusSpend_Report_${now.toISOString().split("T")[0]}.pdf`);
+      showAlert("PDF Downloaded", "Your financial statement PDF has been downloaded successfully! 📄", "success");
     } catch (error: any) {
       console.error("PDF Generation Error:", error);
-      alert(`Failed to generate PDF: ${error.message || "Unknown error"}`);
+      showAlert("Export Failed", `Failed to generate PDF: ${error.message || "Unknown error"}`, "error");
     }
   };
 

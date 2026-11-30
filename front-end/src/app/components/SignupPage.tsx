@@ -3,9 +3,10 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Card } from "./ui/card";
-import { Wallet, Mail, Lock, User, ArrowLeft, ShieldCheck, GraduationCap, Briefcase, Globe, Coins, Sparkles, TrendingUp, Eye, EyeOff, Check } from "lucide-react";
+import { Wallet, Mail, Lock, User, ArrowLeft, ShieldCheck, GraduationCap, Briefcase, Globe, Coins, Sparkles, TrendingUp, Eye, EyeOff, Check, AlertCircle } from "lucide-react";
 import { COUNTRY_CURRENCY_MAP, CURRENCY_SYMBOLS } from "../../utils/currency";
 import { motion, AnimatePresence } from "motion/react";
+import { toast } from "sonner";
 
 // ✅ import your signup + OTP API services
 import { signup, verifyOtp, resendOtp } from "../../api/services";
@@ -69,6 +70,8 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
   const [country, setCountry] = useState("India");
   const [currency, setCurrency] = useState("INR");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [otpError, setOtpError] = useState("");
 
   const handleCountryChange = (selectedCountry: string) => {
     setCountry(selectedCountry);
@@ -109,6 +112,7 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
     try {
       const res = await signup({ name, email, password, user_mode: userMode, country, currency });
@@ -117,6 +121,7 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
         // OTP was sent — show verification screen
         setShowOtp(true);
         setResendCooldown(60);
+        toast.info("Verification code sent to your email!");
       } else if (res.data.token) {
         // Email confirmation disabled — log in directly
         localStorage.setItem("token", res.data.token);
@@ -127,6 +132,7 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
           email: res.data.email,
           tutorialCompleted: res.data.tutorialCompleted || false,
         }));
+        toast.success(`Account created! Welcome, ${res.data.name || "User"} 🎉`);
         const pending = localStorage.getItem("pendingAction");
         if (pending === "writeReview") {
           onNavigate("landing");
@@ -137,7 +143,9 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
       }
     } catch (err: any) {
       console.log(err);
-      alert(err?.response?.data?.message || "Signup failed ❌");
+      const msg = err?.response?.data?.message || err?.response?.data?.error || "Signup failed. Please try again.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -178,16 +186,19 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
   const handleVerifyOtp = async () => {
     const otpString = otp.join("");
     if (otpString.length !== 6) {
-      return alert("Please enter the full 6-digit code");
+      setOtpError("Please enter the full 6-digit code");
+      toast.warning("Please enter the full 6-digit code");
+      return;
     }
 
     setLoading(true);
+    setOtpError("");
     try {
       const res = await verifyOtp({ email, otp: otpString });
 
       // If auto-login failed but account was created, redirect to login
       if (res.data.requiresLogin) {
-        alert(res.data.message || "Account created! Please sign in.");
+        toast.success(res.data.message || "Account created! Please sign in.");
         onNavigate("login");
         return;
       }
@@ -201,6 +212,8 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
         tutorialCompleted: res.data.tutorialCompleted || false,
       }));
 
+      toast.success("Email verified successfully! 🎉");
+
       const pending = localStorage.getItem("pendingAction");
       if (pending === "writeReview") {
         onNavigate("landing");
@@ -210,7 +223,9 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
 
     } catch (err: any) {
       console.log(err);
-      alert(err?.response?.data?.message || "Invalid OTP ❌");
+      const msg = err?.response?.data?.message || "Invalid OTP ❌";
+      setOtpError(msg);
+      toast.error(msg);
       setOtp(["", "", "", "", "", ""]);
       inputRefs.current[0]?.focus();
     } finally {
@@ -224,9 +239,12 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
     try {
       await resendOtp({ email });
       setResendCooldown(60);
-      alert("OTP resent to your email ✅");
+      setOtpError("");
+      toast.success("OTP resent to your email ✅");
     } catch (err: any) {
-      alert(err?.response?.data?.message || "Failed to resend OTP ❌");
+      const msg = err?.response?.data?.message || "Failed to resend OTP ❌";
+      setOtpError(msg);
+      toast.error(msg);
     }
   };
 
@@ -258,6 +276,14 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
               </p>
               <p className={`text-lg font-bold ${accentText} mt-1`}>{email}</p>
             </div>
+
+            {/* OTP Inline Error */}
+            {otpError && (
+              <div className="flex items-center gap-2 p-3 mb-6 text-sm text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-xl">
+                <AlertCircle className="w-5 h-5 flex-shrink-0 text-red-500 dark:text-red-400" />
+                <span>{otpError}</span>
+              </div>
+            )}
 
             {/* OTP Input */}
             <div className="flex justify-center gap-3 mb-10">
@@ -450,6 +476,14 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
             </div>
 
             <form onSubmit={handleSignup} className="space-y-6">
+              {/* Sleek In-Form Error Banner */}
+              {error && (
+                <div className="flex items-start gap-2.5 p-3.5 text-sm text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-xl transition-all">
+                  <AlertCircle className="w-5 h-5 flex-shrink-0 text-red-500 dark:text-red-400 mt-0.5" />
+                  <span className="leading-snug">{error}</span>
+                </div>
+              )}
+
               <div className="space-y-2">
                 <Label htmlFor="name" className="dark:text-gray-300 font-semibold ml-1">Full Name</Label>
                 <div className="relative group">
@@ -461,7 +495,7 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
                     className={`pl-12 h-14 rounded-2xl dark:bg-gray-700/50 dark:text-white dark:border-gray-600 focus:ring-4 ${focusRingInput} ${focusBorderInput} transition-all`}
                     required
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => { setName(e.target.value); setError(""); }}
                   />
                 </div>
               </div>
@@ -474,10 +508,12 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
                     id="email"
                     type="email"
                     placeholder={isEmp ? 'name@company.com' : 'student@college.edu'}
-                    className={`pl-12 h-14 rounded-2xl dark:bg-gray-700/50 dark:text-white dark:border-gray-600 focus:ring-4 ${focusRingInput} ${focusBorderInput} transition-all`}
+                    className={`pl-12 h-14 rounded-2xl dark:bg-gray-700/50 dark:text-white ${
+                      error ? "border-red-500 dark:border-red-500/80 focus:ring-red-500/30" : "dark:border-gray-600"
+                    } focus:ring-4 ${focusRingInput} ${focusBorderInput} transition-all`}
                     required
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => { setEmail(e.target.value); setError(""); }}
                   />
                 </div>
               </div>
@@ -490,11 +526,13 @@ export function SignupPage({ onNavigate, userMode: userModeProp }: SignupPagePro
                     id="password"
                     type={showPassword ? "text" : "password"}
                     placeholder="••••••••"
-                    className={`pl-12 pr-12 h-14 rounded-2xl dark:bg-gray-700/50 dark:text-white dark:border-gray-600 focus:ring-4 ${focusRingInput} ${focusBorderInput} transition-all`}
+                    className={`pl-12 pr-12 h-14 rounded-2xl dark:bg-gray-700/50 dark:text-white ${
+                      error ? "border-red-500 dark:border-red-500/80 focus:ring-red-500/30" : "dark:border-gray-600"
+                    } focus:ring-4 ${focusRingInput} ${focusBorderInput} transition-all`}
                     required
                     minLength={6}
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => { setPassword(e.target.value); setError(""); }}
                     onFocus={() => setIsPasswordFocused(true)}
                     onBlur={() => setIsPasswordFocused(false)}
                   />

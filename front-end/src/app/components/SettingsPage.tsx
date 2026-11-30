@@ -16,6 +16,7 @@ import { motion, AnimatePresence } from "motion/react";
 // ✅ Import updateProfile here
 import { changePassword, deleteAccount, updateProfile, getUserProfile, forgotPassword, resetPassword, switchMode, getReviews, getMyReviews, addReview, updateReview, deleteReview, requestEmailChange, verifyEmailChange } from "../../api/services";
 import { Textarea } from "./ui/textarea";
+import { toast } from "sonner";
 
 const checkPasswordStrength = (pass: string) => {
   const criteria = [
@@ -400,13 +401,17 @@ export function SettingsPage({ onNavigate, userMode = 'student', onModeChange }:
 
   // --- FORGOT PASSWORD HANDLERS ---
   const handleStartForgotPassword = async () => {
-    if (!email) return alert("Email not found. Please update your profile first.");
+    if (!email) {
+      toast.error("Email not found. Please update your profile first.");
+      return;
+    }
     setLoading(true);
     try {
       await forgotPassword({ email });
       setForgotMode(true);
       setForgotStep("otp");
       setResendCooldown(60);
+      toast.info("Password reset code sent to your email!");
     } catch (err: any) {
       showAlert("Error", err?.response?.data?.message || "Failed to send OTP ❌", "error");
     } finally {
@@ -435,12 +440,19 @@ export function SettingsPage({ onNavigate, userMode = 'student', onModeChange }:
   };
 
   const handleVerifyAndReset = async () => {
-    if (resetNewPassword !== resetConfirmPassword) return alert("Passwords don't match!");
-    if (resetNewPassword.length < 6) return alert("Password must be at least 6 characters");
+    if (resetNewPassword !== resetConfirmPassword) {
+      toast.error("Passwords don't match!");
+      return;
+    }
+    if (resetNewPassword.length < 6) {
+      toast.error("Password must be at least 6 characters");
+      return;
+    }
     setLoading(true);
     try {
       await resetPassword({ email, otp: otp.join(""), newPassword: resetNewPassword });
       setForgotStep("success");
+      toast.success("Password updated successfully! 🎉");
     } catch (err: any) {
       showAlert("Error", err?.response?.data?.message || "Failed to reset password ❌", "error");
     } finally {
@@ -971,7 +983,10 @@ export function SettingsPage({ onNavigate, userMode = 'student', onModeChange }:
 
                 <Button
                   onClick={() => {
-                    if (otp.join("").length !== 6) return alert("Please enter the full 6-digit code");
+                    if (otp.join("").length !== 6) {
+                      toast.warning("Please enter the full 6-digit code");
+                      return;
+                    }
                     setForgotStep("newPassword");
                   }}
                   disabled={otp.join("").length !== 6}
@@ -1175,7 +1190,10 @@ export function SettingsPage({ onNavigate, userMode = 'student', onModeChange }:
                 </Button>
                 <Button
                   onClick={async () => {
-                    if (switchConfirmText !== 'SWITCH') return alert('Please type "SWITCH" to confirm');
+                    if (switchConfirmText !== 'SWITCH') {
+                      toast.warning('Please type "SWITCH" to confirm');
+                      return;
+                    }
                     setSwitchLoading(true);
                     try {
                       await switchMode({ newMode: pendingMode });
@@ -1184,9 +1202,9 @@ export function SettingsPage({ onNavigate, userMode = 'student', onModeChange }:
                       setShowModeSwitchModal(false);
                       setPendingMode(null);
                       setSwitchConfirmText("");
-                      alert(`✅ Switched to ${pendingMode === 'employee' ? 'Employee' : 'Student'} mode! All previous data has been cleared.`);
+                      toast.success(`Switched to ${pendingMode === 'employee' ? 'Employee' : 'Student'} mode! All previous data has been cleared.`);
                     } catch (err: any) {
-                      alert(err?.response?.data?.message || 'Failed to switch mode ❌');
+                      toast.error(err?.response?.data?.message || 'Failed to switch mode ❌');
                     } finally {
                       setSwitchLoading(false);
                     }

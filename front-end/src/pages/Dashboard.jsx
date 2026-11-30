@@ -12,7 +12,7 @@ export default function Dashboard() {
       setTransactions(res.data);
     } catch (err) {
       console.log(err);
-      alert(err.response?.data?.message || "Failed to load transactions ❌");
+      toast.error(err.response?.data?.message || "Failed to load transactions ❌");
     } finally {
       setLoading(false);
     }
@@ -60,3 +60,4 @@ export default function Dashboard() {
     </div>
   );
 }
+

@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { submitSupportTicket, getUserSupportTickets } from "../../api/services";
 import { Badge } from "./ui/badge";
+import { toast } from "sonner";
 
 interface ContactUsPageProps {
   onNavigate: (page: string) => void;
@@ -109,6 +110,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
     try {
       await submitSupportTicket(formData);
       setIsSubmitted(true);
+      toast.success("Message sent successfully! Our team will respond shortly.");
       const userStr = localStorage.getItem("user");
       const user = userStr ? JSON.parse(userStr) : null;
       setFormData({ 
@@ -119,7 +121,7 @@ export function ContactUsPage({ onNavigate, userMode = "student" }: ContactUsPag
         user_id: user?._id || user?.id || ""
       });
     } catch (error: any) {
-      alert(error?.response?.data?.message || "Failed to send message. Please try again later.");
+      toast.error(error?.response?.data?.message || "Failed to send message. Please try again later.");
     } finally {
       setIsSubmitting(false);
     }
