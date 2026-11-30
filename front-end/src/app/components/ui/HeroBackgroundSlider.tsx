@@ -18,25 +18,26 @@ const STUDENT_IMAGES = [
 ];
 
 const EMPLOYEE_IMAGES = [
-  // High-rise city financial architecture
-  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80",
-  // Sleek collaborative corporate workspace
+  // Modern Tech Office / Architecture
   "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80",
-  // Executive financial meeting room
+  // Glass Skyscrapers & Financial District
+  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80",
+  // Executive Desk / Workstation
   "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1920&q=80",
-  // Tech office overlooking evening skyline
-  "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1920&q=80",
+  // Collaborative Boardroom / Team Space
+  "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1920&q=80",
 ];
 
 export function HeroBackgroundSlider({ mode = "student", className = "" }: HeroBackgroundSliderProps) {
-  const images = mode === "employee" ? EMPLOYEE_IMAGES : STUDENT_IMAGES;
+  const isEmp = mode === "employee";
+  const images = isEmp ? EMPLOYEE_IMAGES : STUDENT_IMAGES;
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Auto-rotate every 7 seconds
+  // Auto-rotate every 6.5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, 7000);
+    }, 6500);
 
     return () => clearInterval(timer);
   }, [images.length]);
@@ -57,15 +58,19 @@ export function HeroBackgroundSlider({ mode = "student", className = "" }: HeroB
         return (
           <div
             key={src}
-            className={`absolute inset-0 transition-opacity duration-1500 ease-in-out ${
-              isActive ? "opacity-45 dark:opacity-55" : "opacity-0"
+            className={`absolute inset-0 transition-opacity duration-1200 ease-in-out ${
+              isActive
+                ? isEmp
+                  ? "opacity-50 dark:opacity-60"
+                  : "opacity-45 dark:opacity-55"
+                : "opacity-0"
             }`}
           >
             <img
               src={src}
               alt=""
               loading="eager"
-              className={`w-full h-full object-cover filter contrast-110 saturate-110 transform transition-transform duration-[7000ms] ease-out motion-reduce:transform-none ${
+              className={`w-full h-full object-cover filter contrast-110 saturate-105 transform transition-transform duration-[6500ms] ease-out motion-reduce:transform-none ${
                 isActive ? "scale-105" : "scale-100"
               }`}
             />
