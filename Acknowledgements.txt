@@ -16,6 +16,7 @@ This project's front-end uses the following open-source software and libraries:
 - Tesseract.js (Apache License 2.0) - https://tesseract.projectnaptha.com/
 - jsPDF & jsPDF-AutoTable (MIT License) - https://parall.ax/products/jspdf
 - DOMPurify (Apache-2.0 / MPL-2.0) - https://github.com/cure53/DOMPurify
+- Sonner (MIT License) - https://sonner.emilkowal.ski/
 
 ## Back-end Libraries and Frameworks
 This project's back-end uses the following open-source software and libraries:

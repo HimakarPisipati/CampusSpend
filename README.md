@@ -82,10 +82,13 @@ CampusSpend provides an all-in-one centralized platform to track all sources of 
 - **Dynamic Browser Favicon:** Browser tab wallet favicon updates dynamically in real time to match the active accent theme.
 - **Atmospheric Background Image Slideshow:** Curated, auto-rotating hero background slider with mode-aware visuals (student campuses/libraries for Student mode; modern architecture/boardrooms for Employee mode), smooth Ken Burns zoom, and high-contrast scrim overlays.
 - **Translucent Glassmorphic Navbar:** Modern floating navigation bar with responsive backdrop blur (`backdrop-blur-md`) and auto-contrast adjustments on scroll.
-- **Modernized Dark Mode Auth Forms:** Unified input styling, browser autofill styling resets, and modern segmented mode selector.
+- **Modernized Dark Mode Auth Forms & Passwordless OTP Login:**
+  - Unified input styling, browser autofill styling resets, and modern segmented Student/Employee selector.
+  - Passwordless Email OTP sign-in option for registered users (`Password` / `Email OTP` switcher with 6-digit verification and cooldown resend).
+  - Sleek in-form error alert banners, input error highlighting, and global `Sonner` toast notifications replacing native browser alerts.
 - **Smart Receipts (OCR):** Upload physical or digital receipts to automatically extract transaction details via OCR (Tesseract.js).
 - **AI Financial Advisor (CampusSense):** Integrated Google Gemini AI to analyze spending patterns, detect anomalies, and offer personalized advice.
-- **Comprehensive Budgeting & Analytics:** Visual budget progress, category spend breakdowns (UPI, Card, Cash with current-month aggregation), and interactive charts (Recharts).
+- **Monthly Budgeting & Analytics:** Current-month scoped budget utilization and analytics insights with Month/Year selectors, category spend breakdowns (UPI, Card, Cash), and interactive Recharts visualizations.
 - **Savings Goals & Dues:** Set savings targets with progress bars and track debts/money owed to friends or colleagues.
 - **Reminders & Push Notifications:** Automated alerts for upcoming bills, EMI dues, and budget threshold milestones.
 - **Admin Management Console:** Dedicated administration portal for user oversight, platform analytics, reviews, and support inquiries.
@@ -240,8 +243,10 @@ VITE_API_URL=http://localhost:5000/api
 
 | Method | Endpoint | Description | Auth |
 | ------ | -------- | ----------- | ---- |
-| `POST` | `/api/auth/register` | Register a new user | No |
-| `POST` | `/api/auth/login` | Login user | No |
+| `POST` | `/api/auth/signup` | Register a new user | No |
+| `POST` | `/api/auth/login` | Login user with password | No |
+| `POST` | `/api/auth/request-login-otp` | Request passwordless Email OTP for registered user | No |
+| `POST` | `/api/auth/verify-login-otp` | Verify Email OTP and sign in | No |
 | `GET`  | `/api/transactions` | Get user transactions | Yes |
 | `POST` | `/api/transactions` | Add new transaction | Yes |
 | `GET`  | `/api/budgets` | Get user budgets | Yes |
