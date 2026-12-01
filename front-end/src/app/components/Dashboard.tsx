@@ -53,6 +53,7 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
     reminders: cachedReminders,
     userProfile: cachedProfile,
     isHydrated,
+    resetAppData,
   } = useAppData();
 
   // Theme colors based on mode and role
@@ -426,6 +427,7 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
     localStorage.removeItem("isDemo");
     sessionStorage.removeItem("demo_db");
     sessionStorage.removeItem("tutorial_completed");
+    resetAppData();
     onNavigate('landing');
   };
 

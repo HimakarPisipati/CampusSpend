@@ -329,6 +329,94 @@ exports.verifyAdminLoginOtp = async (req, res) => {
   } catch (err) { res.status(500).json({ message: "Server Error" }); }
 };
 
+// @desc    Request passwordless Email OTP for a registered user
+// @route   POST /api/auth/request-login-otp
+exports.requestLoginOtp = async (req, res) => {
+  try {
+    const { email, user_mode } = req.body;
+    if (!email) {
+      return res.status(400).json({ message: "Please provide your registered email address" });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const { rows } = await db.query("SELECT * FROM users WHERE email = $1", [normalizedEmail]);
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "No account found with this email. Please sign up first." });
+    }
+
+    const user = rows[0];
+
+    if (user_mode && user.user_mode && user_mode !== user.user_mode) {
+      const registeredMode = user.user_mode === "employee" ? "Employee" : "Student";
+      return res.status(400).json({
+        message: `This account is registered as ${registeredMode} mode. Please select ${registeredMode} to sign in.`,
+      });
+    }
+
+    const otpKey = `login_otp:${normalizedEmail}`;
+    const otp = otpStore.setPending(otpKey, { userId: user.id, email: normalizedEmail });
+
+    const emailResult = await sendOtpEmail(user.email, otp, user.name);
+    if (!emailResult.success) {
+      otpStore.deletePending(otpKey);
+      return res.status(500).json({ message: "Failed to send OTP email. Please try again." });
+    }
+
+    res.status(200).json({
+      message: "Verification code sent to your email.",
+      email: user.email,
+      requiresOTP: true,
+    });
+  } catch (err) {
+    console.error("Request Login OTP Error:", err);
+    res.status(500).json({ message: "Server Error" });
+  }
+};
+
+// @desc    Verify Email OTP and log in registered user
+// @route   POST /api/auth/verify-login-otp
+exports.verifyLoginOtp = async (req, res) => {
+  try {
+    const { email, otp } = req.body;
+    if (!email || !otp) {
+      return res.status(400).json({ message: "Email and verification code are required" });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const otpKey = `login_otp:${normalizedEmail}`;
+    const pending = otpStore.verifyOtp(otpKey, String(otp).trim());
+
+    if (!pending) {
+      return res.status(400).json({ message: "Invalid or expired verification code. Please try again." });
+    }
+
+    const { rows } = await db.query("SELECT * FROM users WHERE id = $1", [pending.userId]);
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "User account not found" });
+    }
+
+    const user = rows[0];
+    const token = generateToken(user);
+
+    res.status(200).json({
+      _id: user.id,
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
+      country: user.country || "India",
+      currency: user.currency || "INR",
+      userMode: user.user_mode || "student",
+      role: user.role || "user",
+      budgetModel: user.budget_model || "old",
+      tutorialCompleted: user.tutorial_completed || false,
+      token,
+    });
+  } catch (err) {
+    console.error("Verify Login OTP Error:", err);
+    res.status(500).json({ message: "Server Error" });
+  }
+};
+
 exports.resendOtp = async (req, res) => {
   try {
     const { email } = req.body;

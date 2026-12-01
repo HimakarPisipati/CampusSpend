@@ -13,6 +13,8 @@ export const resendOtp = (data) => API.post("/auth/resend-otp", data);
 export const forgotPassword = (data) => API.post("/auth/forgot-password", data);
 export const resetPassword = (data) => API.post("/auth/reset-password", data);
 export const adminVerifyOtp = (data) => API.post("/auth/admin-verify-otp", data);
+export const requestLoginOtp = (data) => API.post("/auth/request-login-otp", data);
+export const verifyLoginOtp = (data) => API.post("/auth/verify-login-otp", data);
 
 // ✅ NEW: Profile Management
 export const changePassword = (data) => {

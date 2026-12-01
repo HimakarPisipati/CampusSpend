@@ -15,7 +15,9 @@ const {
   switchMode,
   requestEmailChange,
   verifyEmailChange,
-  verifyAdminLoginOtp
+  verifyAdminLoginOtp,
+  requestLoginOtp,
+  verifyLoginOtp
 } = require("../controllers/authController");
 
 // Public Routes
@@ -26,6 +28,8 @@ router.post("/resend-otp", resendOtp);
 router.post("/forgot-password", forgotPassword);
 router.post("/reset-password", resetPassword);
 router.post("/admin-verify-otp", verifyAdminLoginOtp);
+router.post("/request-login-otp", requestLoginOtp);
+router.post("/verify-login-otp", verifyLoginOtp);
 
 // Protected Routes
 router.put("/change-password", auth, changePassword);

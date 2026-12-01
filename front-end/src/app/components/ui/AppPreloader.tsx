@@ -1,5 +1,5 @@
-import React from "react";
-import { Wallet, Sparkles, Shield, CheckCircle2 } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Wallet, Sparkles, Shield } from "lucide-react";
 import { useAppData } from "../../../context/AppDataContext";
 import { useAccent } from "../../../context/AccentContext";
 
@@ -9,9 +9,56 @@ interface AppPreloaderProps {
 
 export function AppPreloader({ forceShow = false }: AppPreloaderProps) {
   const { isPreloading, loadingProgress, loadingStatus } = useAppData();
-  const { currentTheme, isEmployee } = useAccent();
+  const { isEmployee } = useAccent();
 
-  if (!isPreloading && !forceShow) {
+  // Strictly initialize visual progress at 0 and interpolate smoothly
+  const [displayProgress, setDisplayProgress] = useState<number>(0);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (isPreloading || forceShow) {
+      setIsVisible(true);
+    }
+  }, [isPreloading, forceShow]);
+
+  // Reset displayProgress back to 0 whenever a new preloading cycle begins
+  useEffect(() => {
+    if (loadingProgress === 0 && isPreloading) {
+      setDisplayProgress(0);
+    }
+  }, [loadingProgress, isPreloading]);
+
+  // Smooth micro-stepper interpolating displayProgress -> loadingProgress
+  useEffect(() => {
+    if (!isVisible) return;
+
+    const target = forceShow ? 100 : loadingProgress;
+    if (displayProgress >= target) return;
+
+    const interval = setInterval(() => {
+      setDisplayProgress((prev) => {
+        if (prev < target) {
+          return Math.min(prev + 2, target);
+        }
+        return prev;
+      });
+    }, 20);
+
+    return () => clearInterval(interval);
+  }, [loadingProgress, displayProgress, isVisible, forceShow]);
+
+  // Fade out smoothly only after visual progress reaches 100% and preloading finishes
+  useEffect(() => {
+    if (!isPreloading && !forceShow && displayProgress >= 100 && isVisible) {
+      const timer = setTimeout(() => {
+        setIsVisible(false);
+        setDisplayProgress(0);
+      }, 350);
+      return () => clearTimeout(timer);
+    }
+  }, [isPreloading, forceShow, displayProgress, isVisible]);
+
+  if (!isVisible && !isPreloading && !forceShow) {
     return null;
   }
 
@@ -29,11 +76,12 @@ export function AppPreloader({ forceShow = false }: AppPreloaderProps) {
     ? "rgba(59, 130, 246, 0.25)"
     : "rgba(99, 102, 241, 0.25)";
 
+  const fadingOut = !isPreloading && !forceShow && displayProgress >= 100;
+
   return (
     <div
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0b0f17] text-white select-none transition-opacity duration-500 ${
-        isPreloading ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-      }`}
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0b0f17] text-white select-none transition-opacity duration-500 ${fadingOut ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"
+        }`}
     >
       {/* Background ambient lighting */}
       <div
@@ -47,11 +95,10 @@ export function AppPreloader({ forceShow = false }: AppPreloaderProps) {
         {/* Animated Glowing Logo */}
         <div className="relative mb-6">
           <div
-            className={`w-20 h-20 rounded-2xl flex items-center justify-center shadow-2xl relative transition-transform duration-700 ${
-              isEmployee
+            className={`w-20 h-20 rounded-2xl flex items-center justify-center shadow-2xl relative transition-transform duration-700 ${isEmployee
                 ? "bg-gradient-to-tr from-blue-600 to-cyan-500 shadow-blue-500/20"
                 : "bg-gradient-to-tr from-[var(--accent-from)] to-[var(--accent-to)] shadow-indigo-500/20"
-            }`}
+              }`}
           >
             <Wallet className="w-10 h-10 text-white animate-pulse" />
             <div className="absolute -top-1.5 -right-1.5 p-1 bg-white dark:bg-slate-900 rounded-full shadow-md text-amber-400">
@@ -82,18 +129,18 @@ export function AppPreloader({ forceShow = false }: AppPreloaderProps) {
         {/* Progress bar container */}
         <div className="w-full bg-slate-800/80 p-1 rounded-full border border-slate-700/60 shadow-inner mb-3">
           <div
-            className={`h-2.5 rounded-full bg-gradient-to-r ${progressGradient} transition-all duration-300 ease-out shadow-lg`}
-            style={{ width: `${Math.min(100, Math.max(8, loadingProgress))}%` }}
+            className={`h-2.5 rounded-full bg-gradient-to-r ${progressGradient} transition-all duration-150 ease-out shadow-lg`}
+            style={{ width: `${Math.min(100, Math.max(0, displayProgress))}%` }}
           />
         </div>
 
         {/* Status text & Percentage */}
         <div className="w-full flex items-center justify-between text-xs px-1 text-slate-400 font-mono">
           <span className="truncate max-w-[200px] text-left text-slate-300 font-sans text-xs">
-            {loadingStatus}
+            {displayProgress >= 100 ? "Ready!" : loadingStatus}
           </span>
           <span className="font-semibold text-white/90">
-            {loadingProgress}%
+            {displayProgress}%
           </span>
         </div>
 

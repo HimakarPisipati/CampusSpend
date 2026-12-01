@@ -83,6 +83,7 @@ export interface AppDataContextType {
   // Manual & automatic preloading
   preloadAllData: (force?: boolean) => Promise<void>;
   refreshAllData: () => Promise<void>;
+  resetAppData: () => void;
 
   // Instant / Optimistic Transaction mutations
   addTransaction: (tx: any) => Promise<any>;
@@ -134,7 +135,24 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     return budgets.reduce((sum: number, b: any) => sum + (Number(b.amount) || Number(b.limit) || 0), 0);
   }, [budgets]);
 
-  // Main parallel data preloader with stepped progress
+  // Reset cached state cleanly on logout
+  const resetAppData = useCallback(() => {
+    preloadingRef.current = false;
+    setTransactions([]);
+    setBudgets([]);
+    setSavingsGoals([]);
+    setDues([]);
+    setSalaries([]);
+    setReminders([]);
+    setUserProfile(null);
+    setIsHydrated(false);
+    setIsLoading(false);
+    setIsPreloading(false);
+    setLoadingProgress(0);
+    setLoadingStatus("Initializing...");
+  }, []);
+
+  // Main parallel data preloader with real milestone-driven progress (0 -> 100)
   const preloadAllData = useCallback(async (force = false) => {
     const token = localStorage.getItem("token");
     if (!token) {
@@ -147,46 +165,55 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     if (isHydrated && !force) return;
 
     preloadingRef.current = true;
+    setLoadingProgress(0);
+    setLoadingStatus("Initializing session...");
     setIsPreloading(true);
     setIsLoading(true);
 
     try {
+      // Allow initial 0% frame to paint before advancing
+      await new Promise((r) => setTimeout(r, 40));
+
       // Step 1: 15% - Session Authentication
       setLoadingProgress(15);
       setLoadingStatus("Authenticating session...");
-      await new Promise((r) => setTimeout(r, 120));
 
-      // Step 2: 35% - User Profile & Accounts
-      setLoadingProgress(35);
+      try {
+        const profileRes = await getUserProfile();
+        if (profileRes?.data) {
+          setUserProfile(profileRes.data);
+          try {
+            const existing = JSON.parse(localStorage.getItem("user") || "{}");
+            localStorage.setItem("user", JSON.stringify({ ...existing, ...profileRes.data }));
+          } catch (_) {}
+        }
+      } catch (_) {
+        // Proceed with cached localStorage user if profile check fails
+      }
+
+      // Step 2: 30% - Financial Accounts & Setup
+      setLoadingProgress(30);
       setLoadingStatus("Loading financial accounts...");
-      
-      const profilePromise = getUserProfile()
-        .then((res) => {
-          if (res?.data) {
-            setUserProfile(res.data);
-            try {
-              const existing = JSON.parse(localStorage.getItem("user") || "{}");
-              localStorage.setItem("user", JSON.stringify({ ...existing, ...res.data }));
-            } catch (_) {}
-          }
-          return res?.data;
-        })
-        .catch(() => null);
-
-      // Step 3: 65% - Parallel data fetching
-      setLoadingProgress(65);
-      setLoadingStatus("Syncing transactions and budgets...");
 
       const isEmployee = localStorage.getItem("userMode") === "employee";
 
+      // Advance smoothly from 30% -> 90% as each parallel call settles
+      let settledCount = 0;
+      const trackStep = <T,>(promise: Promise<T>, nextStatus: string): Promise<T> =>
+        promise.finally(() => {
+          settledCount += 1;
+          const stepPct = Math.min(90, 30 + settledCount * 12);
+          setLoadingProgress((prev) => Math.max(prev, stepPct));
+          setLoadingStatus(nextStatus);
+        });
+
       const [transRes, budgetRes, savingsRes, duesRes, remindersRes, salaryRes] = await Promise.allSettled([
-        getTransactions(),
-        getBudgets(),
-        getSavingsGoals(),
-        getDues(),
-        getReminders(),
+        trackStep(getTransactions(), "Syncing transactions..."),
+        trackStep(getBudgets(), "Syncing monthly budgets..."),
+        trackStep(getSavingsGoals(), "Calculating savings and goals..."),
+        trackStep(getDues(), "Loading dues and reminders..."),
+        trackStep(getReminders(), "Finalizing workspace..."),
         isEmployee ? getSalaries() : Promise.resolve({ data: [] }),
-        profilePromise,
       ]);
 
       // Set transactions
@@ -204,10 +231,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
         setBudgets(bList);
       }
 
-      // Step 4: 85% - Savings & Goals
-      setLoadingProgress(85);
-      setLoadingStatus("Calculating savings and goals...");
-
+      // Set savings goals
       if (savingsRes.status === "fulfilled" && savingsRes.value?.data) {
         const sList = Array.isArray(savingsRes.value.data) ? savingsRes.value.data : [];
         setSavingsGoals(sList);
@@ -225,10 +249,10 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
         setSalaries(Array.isArray((salaryRes.value as any).data) ? (salaryRes.value as any).data : []);
       }
 
-      // Step 5: 100% - Ready!
+      // Final Step: 100% - Ready!
       setLoadingProgress(100);
       setLoadingStatus("Ready!");
-      await new Promise((r) => setTimeout(r, 200));
+      await new Promise((r) => setTimeout(r, 150));
 
       setIsHydrated(true);
     } catch (err) {
@@ -238,11 +262,8 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       setIsHydrated(true);
     } finally {
       setIsLoading(false);
-      // Give a tiny moment for smooth visual fade out
-      setTimeout(() => {
-        setIsPreloading(false);
-        preloadingRef.current = false;
-      }, 400);
+      setIsPreloading(false);
+      preloadingRef.current = false;
     }
   }, [isHydrated]);
 
@@ -562,6 +583,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
         isPreloading,
         preloadAllData,
         refreshAllData,
+        resetAppData,
         addTransaction,
         updateTransaction,
         deleteTransaction,
