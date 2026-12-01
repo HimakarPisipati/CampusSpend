@@ -314,10 +314,9 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
 
         if (tDate.getMonth() === currentMonth && tDate.getFullYear() === currentYear) {
           monthExpense += amount;
+          if (!catMap[t.category]) catMap[t.category] = 0;
+          catMap[t.category] += amount;
         }
-
-        if (!catMap[t.category]) catMap[t.category] = 0;
-        catMap[t.category] += amount;
 
         const dayName = tDate.toLocaleDateString('en-IN', { weekday: 'short' });
         const diffTime = Math.abs(now.getTime() - tDate.getTime());
@@ -1050,6 +1049,7 @@ export function Dashboard({ onNavigate, currentPage, userMode = 'student', child
               <Card className="p-6 bg-white/80 dark:bg-gray-800 backdrop-blur-sm border-0 shadow-lg dark:text-white">
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Spending by Category</h3>
+                  <span className="text-xs font-medium text-gray-400 dark:text-gray-500">This Month</span>
                 </div>
                 <ResponsiveContainer width="100%" height={300}>
                   {categoryData.length > 0 ? (

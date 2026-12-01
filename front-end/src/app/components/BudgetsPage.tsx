@@ -42,6 +42,15 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
   const [budgetModel] = useState<'new'>('new');
   const [loading, setLoading] = useState(!isHydrated);
 
+  // Month/Year filter (defaults to current calendar month)
+  const [selectedMonth, setSelectedMonth] = useState<number>(new Date().getMonth() + 1);
+  const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
+
+  const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+
   // ✅ Modal State
   const [modalConfig, setModalConfig] = useState<{
     title: string;
@@ -113,20 +122,31 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
     }
   }, [isHydrated, cachedBudgets, cachedTransactions]);
 
+  // Filter transactions strictly to the selected calendar month & year (defaults to current month)
+  const monthlyTransactions = useMemo(() => {
+    if (!transactions || transactions.length === 0) return [];
+    return transactions.filter((t) => {
+      if (!t.date) return false;
+      const d = new Date(t.date);
+      if (isNaN(d.getTime())) return false;
+      return d.getMonth() + 1 === selectedMonth && d.getFullYear() === selectedYear;
+    });
+  }, [transactions, selectedMonth, selectedYear]);
+
   const getCategorySpending = (catName: string) => {
-    if (!transactions || transactions.length === 0) return 0;
+    if (!monthlyTransactions || monthlyTransactions.length === 0) return 0;
 
     if (catName === "General") {
       const budgetedCategories = budgets
         .filter(b => b.category?.toLowerCase() !== "general")
         .map(b => b.category?.toLowerCase());
 
-      return transactions
+      return monthlyTransactions
         .filter(t => t.type === 'expense' && (t.category?.toLowerCase() === "general" || !budgetedCategories.includes(t.category?.toLowerCase())))
         .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
     }
 
-    return transactions
+    return monthlyTransactions
       .filter(t => t.type === 'expense' && t.category?.toLowerCase() === catName.toLowerCase())
       .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
   };
@@ -205,7 +225,7 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
     .reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
 
   const unallocatedLimit = Math.max(0, globalLimit - totalAllocated);
-  const totalSpent = transactions
+  const totalSpent = monthlyTransactions
     .filter(t => t.type === 'expense')
     .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
 
@@ -267,9 +287,11 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
  
             <motion.div whileHover={{ y: -5 }} className="h-full">
               <Card className="p-6 bg-white dark:bg-gray-800 border-0 shadow-lg h-full">
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Total Spending</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+                  {months[selectedMonth - 1]} Spending
+                </p>
                 <h4 className={`text-2xl font-bold ${totalSpent > globalLimit ? 'text-red-500' : 'text-green-500'}`}>{getCurrencySymbol()}{totalSpent.toLocaleString()}</h4>
-                <p className="text-xs text-gray-400 mt-2">Out of {getCurrencySymbol()}{globalLimit.toLocaleString()} total pool</p>
+                <p className="text-xs text-gray-400 mt-2">Out of {getCurrencySymbol()}{globalLimit.toLocaleString()} monthly pool</p>
               </Card>
             </motion.div>
           </div>
@@ -382,15 +404,43 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
       {/* Header Card */}
       <Card className={`p-6 bg-gradient-to-r ${gradient} text-white border-0 shadow-xl overflow-hidden relative`}>
         <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl" />
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <h2 className="text-3xl font-bold">Budgets</h2>
             </div>
-            <p className={`${accentLight} mt-1`}>
-              Total Spending: {getCurrencySymbol()}{totalSpent.toLocaleString()} / {getCurrencySymbol()}{totalBudgetLimit.toLocaleString()}
+            <p className="text-white/90 mt-1">
+              {months[selectedMonth - 1]} {selectedYear} Spending: {getCurrencySymbol()}{totalSpent.toLocaleString()} / {getCurrencySymbol()}{totalBudgetLimit.toLocaleString()}
             </p>
           </div>
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+            <select
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(Number(e.target.value))}
+              aria-label="Select Month"
+              className="px-3 py-2 rounded-xl bg-white/15 text-white border border-white/25 backdrop-blur-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/40 [color-scheme:dark]"
+            >
+              {months.map((m, i) => (
+                <option key={m} value={i + 1} className="bg-slate-900 text-white">
+                  {m}
+                </option>
+              ))}
+            </select>
+            <select
+              value={selectedYear}
+              onChange={(e) => setSelectedYear(Number(e.target.value))}
+              aria-label="Select Year"
+              className="px-3 py-2 rounded-xl bg-white/15 text-white border border-white/25 backdrop-blur-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/40 [color-scheme:dark]"
+            >
+              {[...Array(5)].map((_, i) => {
+                const yr = new Date().getFullYear() - i;
+                return (
+                  <option key={yr} value={yr} className="bg-slate-900 text-white">
+                    {yr}
+                  </option>
+                );
+              })}
+            </select>
             <Button
               onClick={() => {
                 if (globalBudgetEntry) {
@@ -407,11 +457,12 @@ export function BudgetsPage({ userMode = 'student' }: BudgetsPageProps) {
               <Save className="w-4 h-4 mr-2" />
               {globalBudgetEntry ? 'Edit Global Pool' : 'Set Global Pool'}
             </Button>
+          </div>
         </div>
 
         <div className="mt-6 relative z-10">
           <div className="flex justify-between text-sm mb-2">
-            <span>Overall Usage</span>
+            <span>{months[selectedMonth - 1]} Usage</span>
             <span>{totalBudgetLimit > 0 ? Math.round((totalSpent / totalBudgetLimit) * 100) : 0}%</span>
           </div>
           <Progress
